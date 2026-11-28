@@ -29,6 +29,7 @@ export function CardHeader({
     <div className="shade-azure shade-wash flex flex-wrap items-start justify-between gap-4 rounded-t-[inherit] border-b border-border px-5 py-4">
       <div className="min-w-0">
         <h2 className="flex items-center gap-2 text-[15px] font-bold text-fg">
+          <span aria-hidden="true" className="size-2 shrink-0 rotate-45 bg-[var(--brass)]" />
           {title}
           {count != null ? (
             <span className="shade-soft k-cut k-sm grid h-6 min-w-6 place-items-center px-2 text-xs font-bold tabular-nums">

@@ -61,7 +61,7 @@ export function RoomConcierge({
         <span aria-hidden="true" className="texture-grain [--grain-opacity:0.12]" />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -end-14 -top-16 size-48 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--brass)_40%,transparent),transparent_70%)]"
+          className="pointer-events-none absolute -end-14 -top-16 hidden size-48 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--brass)_40%,transparent),transparent_70%)]"
         />
         {hotel ? (
           <div className="relative mb-4 flex items-center gap-3 border-b border-white/10 pb-4">

@@ -9,6 +9,8 @@ import { forwardRef } from "react";
 import type { LucideIcon, LucideProps } from "lucide-react";
 
 function kashi(name: string, paths: string[]): LucideIcon {
+  /** The first closed shape is glazed (lightly filled, globals.css): Kâshi icons are two-tone. */
+  const glaze = paths.findIndex((d) => /z\s*$/i.test(d));
   const Icon = forwardRef<SVGSVGElement, LucideProps>(function Icon(
     { size = 24, strokeWidth, absoluteStrokeWidth: _a, className, color = "currentColor", children, ...rest },
     ref,
@@ -28,8 +30,8 @@ function kashi(name: string, paths: string[]): LucideIcon {
         className={["lucide kashi", `lucide-${name}`, className].filter(Boolean).join(" ")}
         {...rest}
       >
-        {paths.map((d) => (
-          <path key={d} d={d} />
+        {paths.map((d, i) => (
+          <path key={d} d={d} className={i === glaze ? "k-glz" : undefined} />
         ))}
         {children}
       </svg>

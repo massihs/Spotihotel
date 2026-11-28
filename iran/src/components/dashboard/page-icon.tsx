@@ -105,7 +105,10 @@ const ICON_OF: Record<string, LucideIcon> = {
   settings: Settings,
 };
 
-/** The current page's section icon in a tile of its blue (nothing outside the hotel panel). */
+/**
+ * The current page's section icon in a khatam medallion (the eight-point star of two squares,
+ * lightly glazed, a brass outline) — nothing outside the hotel panel.
+ */
 export function PageIcon() {
   const parts = usePathname().split("/").filter(Boolean);
   const i = parts.indexOf("dashboard");
@@ -114,10 +117,24 @@ export function PageIcon() {
   if (!Icon) return null;
   return (
     <span
-      className="shade-fill k-cut grid size-11 shrink-0 place-items-center sm:size-12 [&_svg]:size-5 sm:[&_svg]:size-[22px]"
+      className="relative grid size-12 shrink-0 place-items-center text-[var(--shade,var(--accent))] sm:size-14"
       aria-hidden="true"
     >
-      <Icon />
+      <svg viewBox="0 0 48 48" className="absolute inset-0 size-full" fill="none">
+        <path
+          d="M10 10h28v28H10z"
+          fill="color-mix(in oklch, currentColor 10%, transparent)"
+          stroke="var(--brass)"
+          strokeWidth="1.25"
+        />
+        <path
+          d="M24 4.2 43.8 24 24 43.8 4.2 24z"
+          fill="color-mix(in oklch, currentColor 10%, transparent)"
+          stroke="var(--brass)"
+          strokeWidth="1.25"
+        />
+      </svg>
+      <Icon className="relative size-5 sm:size-[22px]" />
     </span>
   );
 }

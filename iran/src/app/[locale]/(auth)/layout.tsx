@@ -24,7 +24,7 @@ export default async function AuthLayout({ children }: LayoutProps<"/[locale]">)
         </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -end-40 -top-40 -z-10 size-[28rem] rounded-full bg-accent/12 blur-3xl lg:hidden"
+          className="pointer-events-none absolute -end-40 -top-40 -z-10 hidden size-[28rem] rounded-full bg-accent/12 blur-3xl lg:hidden"
         />
         <header className="relative mx-auto flex w-full max-w-md items-center justify-between py-6">
           <Link href="/" aria-label="Spotihotel">

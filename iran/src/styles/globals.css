@@ -1585,3 +1585,149 @@ input[type="radio"] {
     0 5px
   );
 }
+
+/* ── Kâshi 2: glaze, not gloss ────────────────────────────────────────────────────────────
+ * Glazed tile is flat colour: no gradients, glows or floating shadows (the look of generated
+ * dashboards). Palette held to lapis (the brand), turquoise, ochre and terracotta. Unlayered and
+ * more specific than the tokens above, so it wins everywhere.
+ */
+html:root,
+html:root[data-brand],
+html [data-brand] {
+  /* Flat colour, still an image: inline backgrounds that name these keep working. */
+  --brand-gradient: linear-gradient(var(--accent), var(--accent));
+  --brass-gradient: linear-gradient(var(--brass), var(--brass));
+}
+html:root,
+html [data-brand],
+html:root:not([data-theme="light"]),
+html:root[data-theme="dark"] {
+  --shadow-card: 0 1px 0 hsl(var(--shadow-color) / 0.07);
+  --shadow-soft: 0 1px 0 hsl(var(--shadow-color) / 0.06);
+  --shadow-accent: none;
+  --shadow-accent-sm: none;
+  --brass-glow: transparent;
+  /* Turquoise, ochre, terracotta beside the lapis: the colours of Isfahan tiles. */
+  --shade-cyan: oklch(0.52 0.085 195);
+  --shade-sky: oklch(0.58 0.08 205);
+  --shade-periwinkle: oklch(0.5 0.08 185);
+  --shade-indigo: oklch(0.55 0.1 68);
+  --tone-indigo: oklch(0.4 0.08 250);
+  --tone-violet: oklch(0.47 0.075 222);
+  --tone-fuchsia: oklch(0.55 0.12 38);
+  --tone-sky: oklch(0.57 0.08 205);
+  --tone-lime: oklch(0.56 0.08 118);
+}
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]),
+  html:root:not([data-theme="light"]) [data-brand] {
+    --shade-cyan: oklch(0.72 0.085 195);
+    --shade-sky: oklch(0.78 0.075 205);
+    --shade-periwinkle: oklch(0.72 0.075 185);
+    --shade-indigo: oklch(0.76 0.1 72);
+    --tone-indigo: oklch(0.68 0.09 262);
+    --tone-violet: oklch(0.72 0.07 222);
+    --tone-fuchsia: oklch(0.72 0.11 40);
+    --tone-sky: oklch(0.76 0.075 205);
+    --tone-lime: oklch(0.76 0.08 118);
+  }
+}
+html:root[data-theme="dark"],
+html:root[data-theme="dark"] [data-brand] {
+  --shade-cyan: oklch(0.72 0.085 195);
+  --shade-sky: oklch(0.78 0.075 205);
+  --shade-periwinkle: oklch(0.72 0.075 185);
+  --shade-indigo: oklch(0.76 0.1 72);
+  --tone-indigo: oklch(0.68 0.09 262);
+  --tone-violet: oklch(0.72 0.07 222);
+  --tone-fuchsia: oklch(0.72 0.11 40);
+  --tone-sky: oklch(0.76 0.075 205);
+  --tone-lime: oklch(0.76 0.08 118);
+}
+/* Figures side by side: lapis, turquoise, ochre, deep lapis. */
+.grid > .stat-auto:nth-child(4n + 2),
+:where(.grid > :nth-child(4n + 2)) :is(.stat-auto, .card-head) {
+  --shade: var(--shade-cyan);
+}
+.grid > .stat-auto:nth-child(4n + 3),
+:where(.grid > :nth-child(4n + 3)) :is(.stat-auto, .card-head) {
+  --shade: var(--shade-indigo);
+}
+.grid > .stat-auto:nth-child(4n + 4),
+:where(.grid > :nth-child(4n + 4)) :is(.stat-auto, .card-head) {
+  --shade: var(--shade-navy);
+}
+/* Flat glaze. */
+.shade-fill {
+  background-image: none;
+  box-shadow: none;
+}
+.shade-wash {
+  background-image: none;
+  background-color: color-mix(in oklch, var(--shade, var(--accent)) 6%, var(--surface));
+}
+.shade-bar {
+  background-image: none;
+  background-color: var(--shade, var(--accent));
+}
+.title-ink,
+[dir="rtl"] .title-ink {
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--shade-navy);
+}
+.home-hero-glow {
+  display: none;
+}
+/* Key-figure tiles: no coloured band on top; a fine inner frame, like the border of a tile. */
+.kpi {
+  background-image: none;
+  box-shadow:
+    inset 0 0 0 4px var(--surface),
+    inset 0 0 0 5px color-mix(in oklch, var(--shade, var(--accent)) 22%, transparent);
+}
+.kpi::before {
+  display: none;
+}
+/* Icons: the first closed shape of each is glazed (a light fill of its colour). */
+.kashi .k-glz {
+  fill: currentColor;
+  fill-opacity: 0.16;
+}
+/* A frieze of tile diamonds, under page headers. */
+.k-frieze {
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 5 5 0l5 5-5 5zM10 5l5-5 5 5-5 5z' fill='none' stroke='%23b8862b' stroke-width='1'/%3E%3Cpath d='M5 3.6 6.4 5 5 6.4 3.6 5z' fill='%23b8862b'/%3E%3C/svg%3E");
+  background-size: 20px 10px;
+  background-repeat: repeat-x;
+  opacity: 0.55;
+}
+/* Guest tiles and sections: a flat glaze and the inner tile frame, no wash, no band on top. */
+.guest-tile {
+  background-image: none;
+  background-color: color-mix(in oklch, var(--shade) 7%, var(--surface));
+  box-shadow:
+    inset 0 0 0 4px color-mix(in oklch, var(--shade) 7%, var(--surface)),
+    inset 0 0 0 5px color-mix(in oklch, var(--shade) 20%, transparent);
+}
+.guest-section {
+  background-image: none;
+  border-top-width: 1px;
+  box-shadow:
+    inset 0 0 0 4px var(--surface),
+    inset 0 0 0 5px color-mix(in oklch, var(--shade) 18%, transparent);
+}
+/* No glows: a plain ground (the tile pattern is the decoration), a flat sidebar. */
+html:root,
+html:root:not([data-theme="light"]),
+html:root[data-theme="dark"],
+html [data-kind] {
+  --canvas: none;
+}
+.brand-glow {
+  display: none;
+}
+html [data-kind="hotel"] .sidebar-shade {
+  background: oklch(0.22 max(calc(var(--brand-c) * 0.8), 0.05) var(--brand-h));
+}

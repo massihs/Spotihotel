@@ -255,11 +255,13 @@ export function PageHeader({
   icon?: ReactNode | false;
 }) {
   return (
-    <div className="page-hero relative isolate mb-5 overflow-hidden rounded-2xl border border-border bg-surface px-4 py-4 shadow-[var(--shadow-card)] sm:px-6 sm:py-5 lg:mb-7 print:mb-4 print:border-0 print:p-0 print:shadow-none">
+    <div className="page-hero relative isolate mb-5 overflow-hidden rounded-2xl border border-border bg-surface px-4 pt-4 pb-6 shadow-[var(--shadow-card)] sm:px-6 sm:pt-5 sm:pb-7 lg:mb-7 print:mb-4 print:border-0 print:p-0 print:shadow-none">
       <span
         aria-hidden="true"
         className="texture-khatam texture-fade-corner [--tex-color:var(--shade,var(--accent))] [--tex-opacity:0.1] [--tex-size:56px] print:hidden"
       />
+      {/* A frieze of tile diamonds along the bottom edge. */}
+      <span aria-hidden="true" className="k-frieze absolute inset-x-0 bottom-0 print:hidden" />
       <span
         aria-hidden="true"
         className="home-hero-glow pointer-events-none absolute -end-28 -top-32 size-80 rounded-full print:hidden"

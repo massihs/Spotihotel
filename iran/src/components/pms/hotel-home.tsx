@@ -171,11 +171,12 @@ export async function HotelHome({ ctx, money }: { ctx: RestaurantContext; money:
   return (
     <>
       {/* Greeting: the business day, its state, tonight in one sentence, the main actions. */}
-      <section className="home-hero relative isolate mb-5 overflow-hidden rounded-2xl border border-border bg-surface px-5 py-5 shadow-[var(--shadow-card)] sm:px-7 sm:py-6">
+      <section className="home-hero relative isolate mb-5 overflow-hidden rounded-2xl border border-border bg-surface px-5 pt-5 pb-7 shadow-[var(--shadow-card)] sm:px-7 sm:pt-6 sm:pb-8">
         <span
           aria-hidden="true"
           className="texture-khatam texture-fade-corner [--tex-color:var(--shade,var(--accent))] [--tex-opacity:0.1] [--tex-size:58px]"
         />
+        <span aria-hidden="true" className="k-frieze absolute inset-x-0 bottom-0" />
         <span
           aria-hidden="true"
           className="home-hero-glow pointer-events-none absolute -end-28 -top-32 size-80 rounded-full"

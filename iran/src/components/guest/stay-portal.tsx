@@ -138,7 +138,7 @@ export function StayPortal({
         <span aria-hidden="true" className="texture-grain [--grain-opacity:0.12]" />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -end-16 -top-20 size-56 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--brass)_45%,transparent),transparent_70%)]"
+          className="pointer-events-none absolute -end-16 -top-20 hidden size-56 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--brass)_45%,transparent),transparent_70%)]"
         />
         <p className="relative text-xs font-semibold text-[var(--brass)] ltr:tracking-[0.18em]">
           {hotelName}
