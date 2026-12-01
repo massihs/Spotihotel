@@ -3,7 +3,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
 import { DayBars, lastDays } from "@/components/dashboard/day-bars";
 import { Card, CardHeader, StatCard } from "@/components/ui/card";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requirePlatform } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { getAudience } from "@/server/modules/ops/audience";
 
@@ -16,7 +16,7 @@ export default function AdminAudiencePage() {
 }
 
 async function Audience() {
-  await requireSuperAdmin();
+  await requirePlatform("audience");
   const [t, format, locale, a] = await Promise.all([
     getTranslations("admin.audience"),
     getFormatter(),

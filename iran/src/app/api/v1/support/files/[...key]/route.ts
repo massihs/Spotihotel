@@ -1,3 +1,4 @@
+import { canPlatform } from "@/lib/platform-roles";
 import type { NextRequest } from "next/server";
 import { db } from "@/server/db/client";
 import { storage } from "@/server/infra/storage";
@@ -28,7 +29,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ key:
     allowed = true;
   if (!allowed) {
     const session = await getCurrentSession();
-    if (session?.user.isSuperAdmin && thread.channel === "platform") allowed = true;
+    if (canPlatform(session?.user, "support") && thread.channel === "platform") allowed = true;
     else if (session)
       allowed = await loadRestaurantContext(db, session.user, thread.restaurantId).then(
         () => true,

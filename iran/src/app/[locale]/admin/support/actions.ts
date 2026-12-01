@@ -6,6 +6,7 @@ import { db } from "@/server/db/client";
 import { runAction } from "@/server/actions";
 import { requireUser } from "@/server/auth/current";
 import { notFound } from "@/server/errors";
+import { canPlatform } from "@/lib/platform-roles";
 import {
   deleteArticle,
   platformClose,
@@ -19,7 +20,7 @@ import {
 
 async function admin() {
   const user = await requireUser();
-  if (!user.isSuperAdmin) throw notFound();
+  if (!canPlatform(user, "support")) throw notFound();
   return user;
 }
 

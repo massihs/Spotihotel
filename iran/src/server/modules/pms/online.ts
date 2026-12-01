@@ -186,6 +186,7 @@ function websiteContext(hotel: NonNullable<Awaited<ReturnType<typeof onlineHotel
       fullName: "website",
       locale: null,
       isSuperAdmin: false,
+      platformRole: null,
     },
     restaurant: hotel,
     role: "staff",

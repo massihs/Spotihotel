@@ -13,6 +13,7 @@ export type SessionUser = {
   fullName: string;
   locale: string | null;
   isSuperAdmin: boolean;
+  platformRole: string | null;
 };
 
 export type ValidatedSession = {
@@ -58,6 +59,7 @@ export async function validateAuthSession(
         fullName: users.fullName,
         locale: users.locale,
         isSuperAdmin: users.isSuperAdmin,
+        platformRole: users.platformRole,
         status: users.status,
         deletedAt: users.deletedAt,
       },

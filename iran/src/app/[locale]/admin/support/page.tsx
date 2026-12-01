@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
 import { PlatformConsole } from "@/components/support/platform-console";
 import { ArticlesEditor } from "@/components/support/articles-editor";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requirePlatform } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { listArticles } from "@/server/modules/support/service";
 
@@ -16,7 +16,7 @@ export default function AdminSupportPage() {
 }
 
 async function AdminSupport() {
-  const admin = await requireSuperAdmin();
+  const admin = await requirePlatform("support");
   const [t, articles] = await Promise.all([getTranslations("support"), listArticles(db, admin)]);
   return (
     <>

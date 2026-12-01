@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { centsToInput } from "@/lib/money";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requirePlatform } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { adminListPlans, billingCurrency, billingEnabled } from "@/server/modules/billing/service";
 import { updatePlanAction } from "../actions";
@@ -19,7 +19,7 @@ export default function AdminPlansPage() {
 }
 
 async function Plans() {
-  await requireSuperAdmin();
+  await requirePlatform("plans");
   const [t, locale, plans] = await Promise.all([
     getTranslations("admin.plans"),
     getLocale(),

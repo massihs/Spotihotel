@@ -1,3 +1,4 @@
+import { canPlatform } from "@/lib/platform-roles";
 import { db } from "@/server/db/client";
 import { getCurrentSession } from "@/server/auth/current";
 import { isAppError } from "@/server/errors";
@@ -6,7 +7,8 @@ import { setCover } from "@/server/modules/music/service";
 /** Super admin sets the artwork of a track or a station (multipart: file, kind=track|theme, id). */
 export async function POST(req: Request) {
   const session = await getCurrentSession();
-  if (!session?.user.isSuperAdmin) return Response.json({ error: "forbidden" }, { status: 403 });
+  if (!session || !canPlatform(session.user, "music"))
+    return Response.json({ error: "forbidden" }, { status: 403 });
   if (Number(req.headers.get("content-length") ?? 0) > 8 * 1024 * 1024 + 64 * 1024)
     return Response.json({ error: "image_size" }, { status: 413 });
   try {

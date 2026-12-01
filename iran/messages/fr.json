@@ -598,7 +598,8 @@
     "expandAll": "Tout déplier",
     "collapseAll": "Tout replier",
     "support": "Support",
-    "adminSupport": "Support"
+    "adminSupport": "Support",
+    "adminTeam": "Équipe"
   },
   "dashboard": {
     "welcome": "Bonjour {name}",
@@ -879,6 +880,49 @@
       "referrersHint": "Sites d’où viennent les visiteurs (Instagram, Google…).",
       "empty": "Aucune visite enregistrée.",
       "noReferrer": "Pas encore de provenance connue."
+    },
+    "team": {
+      "title": "Équipe Spotihotel",
+      "subtitle": "Qui peut accéder à l'administration de la plateforme, et avec quels droits.",
+      "access": {
+        "super": "Super admin",
+        "support": "Support",
+        "sales": "Commercial"
+      },
+      "rights": {
+        "super": "Tout : entrer dans chaque hôtel, forfaits, suspensions, équipe.",
+        "support": "Console de support, erreurs, liste des hôtels et utilisateurs (lecture seule). N'entre jamais dans un hôtel.",
+        "sales": "Hôtels (suspendre/réactiver), forfaits, musique, audience. N'entre jamais dans un hôtel."
+      },
+      "add": "Ajouter un admin",
+      "email": "Email",
+      "fullName": "Nom complet",
+      "password": "Mot de passe initial",
+      "accessLabel": "Accès",
+      "accessHint": "Donnez le minimum nécessaire : Support ou Commercial suffisent la plupart du temps.",
+      "newAccountHint": "Si ce compte n'existe pas encore, indiquez son nom et un mot de passe initial (10 caractères min.) à lui transmettre de vive voix.",
+      "members": "Membres",
+      "remove": "Retirer l'accès",
+      "save": "Enregistrer",
+      "you": "vous",
+      "disabled": "Désactivé",
+      "lastLogin": "Dernière connexion :",
+      "never": "jamais",
+      "none": "aucun",
+      "journal": "Journal",
+      "journalHint": "Les 60 dernières actions de l'équipe : accès, suspensions, forfaits, musique.",
+      "journalEmpty": "Aucune action enregistrée.",
+      "system": "Système",
+      "actions": {
+        "platform_admin_added": "a ajouté un admin",
+        "platform_admin_changed": "a changé l'accès de",
+        "platform_admin_removed": "a retiré l'accès de",
+        "admin_restaurant_suspended": "a suspendu",
+        "admin_restaurant_reactivated": "a réactivé",
+        "admin_plan_granted": "a attribué un forfait",
+        "admin_plan_updated": "a modifié un forfait",
+        "music_theme_created": "a créé un thème musical"
+      }
     }
   },
   "errors": {
@@ -1125,7 +1169,10 @@
     "folio_due": "Note {folio} : {amount} reste dû (les nuitées sont portées au départ). Encaissez d'abord ce montant.",
     "scan_expired": "Le délai de 30 minutes pour commander est écoulé. Scannez à nouveau le QR code pour commander.",
     "message_empty": "Le message est vide.",
-    "title_required": "Un titre est requis."
+    "title_required": "Un titre est requis.",
+    "already_admin": "Cette personne a déjà un accès administrateur : changez son accès dans la liste.",
+    "account_deleted": "Ce compte a été supprimé.",
+    "last_super_admin": "Impossible : il doit toujours rester au moins un super admin actif."
   },
   "tables": {
     "title": "Tables & QR codes",

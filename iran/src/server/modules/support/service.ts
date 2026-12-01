@@ -1,3 +1,4 @@
+import { canPlatform, type PlatformUser } from "@/lib/platform-roles";
 import { and, asc, count, desc, eq, gt, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { randomBytes } from "node:crypto";
@@ -622,12 +623,12 @@ async function close(db: DbOrTx, t: Thread, userId: string) {
   return { ok: true };
 }
 
-function assertPlatform(user: { isSuperAdmin: boolean }) {
-  if (!user.isSuperAdmin) throw notFound();
+function assertPlatform(user: PlatformUser) {
+  if (!canPlatform(user, "support")) throw notFound();
 }
 
 /** Every hotel's conversation with the team: waiting for a person first. */
-export async function platformInbox(db: DbOrTx, user: { isSuperAdmin: boolean }): Promise<InboxRow[]> {
+export async function platformInbox(db: DbOrTx, user: PlatformUser): Promise<InboxRow[]> {
   assertPlatform(user);
   return db
     .select({
@@ -670,7 +671,7 @@ async function platformThreadRow(db: DbOrTx, id: string) {
 }
 
 /** A conversation with the hotel's file beside it, so the team need not ask. */
-export async function platformConversation(db: DbOrTx, user: { isSuperAdmin: boolean }, id: string) {
+export async function platformConversation(db: DbOrTx, user: PlatformUser, id: string) {
   assertPlatform(user);
   const t = await platformThreadRow(db, id);
   await db.update(supportThreads).set({ agentReadAt: new Date() }).where(eq(supportThreads.id, t.id));
@@ -722,7 +723,7 @@ export async function platformConversation(db: DbOrTx, user: { isSuperAdmin: boo
 
 export async function platformReply(
   db: Database,
-  user: { id: string; isSuperAdmin: boolean },
+  user: PlatformUser & { id: string },
   id: string,
   input: { body?: string; image?: File | null },
 ) {
@@ -730,7 +731,7 @@ export async function platformReply(
   return reply(db, await platformThreadRow(db, id), user.id, input);
 }
 
-export async function platformClose(db: DbOrTx, user: { id: string; isSuperAdmin: boolean }, id: string) {
+export async function platformClose(db: DbOrTx, user: PlatformUser & { id: string }, id: string) {
   assertPlatform(user);
   return close(db, await platformThreadRow(db, id), user.id);
 }
@@ -756,7 +757,7 @@ export const articleSchema = z.object({
   published: z.boolean(),
 });
 
-export async function listArticles(db: DbOrTx, user: { isSuperAdmin: boolean }) {
+export async function listArticles(db: DbOrTx, user: PlatformUser) {
   assertPlatform(user);
   await ensureArticles(db);
   return db
@@ -767,7 +768,7 @@ export async function listArticles(db: DbOrTx, user: { isSuperAdmin: boolean }) 
 
 export async function saveArticle(
   db: DbOrTx,
-  user: { isSuperAdmin: boolean },
+  user: PlatformUser,
   id: string | null,
   raw: z.input<typeof articleSchema>,
 ) {
@@ -787,7 +788,7 @@ export async function saveArticle(
   return row!;
 }
 
-export async function deleteArticle(db: DbOrTx, user: { isSuperAdmin: boolean }, id: string) {
+export async function deleteArticle(db: DbOrTx, user: PlatformUser, id: string) {
   assertPlatform(user);
   await db.delete(supportArticles).where(eq(supportArticles.id, id));
 }

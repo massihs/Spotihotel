@@ -598,7 +598,8 @@
     "expandAll": "فتح الكل",
     "collapseAll": "طي الكل",
     "support": "الدعم",
-    "adminSupport": "الدعم"
+    "adminSupport": "الدعم",
+    "adminTeam": "الفريق"
   },
   "dashboard": {
     "welcome": "مرحبًا {name}",
@@ -879,6 +880,49 @@
       "referrersHint": "المواقع التي يأتي منها الزوار (إنستغرام، غوغل…).",
       "empty": "لا زيارات مسجلة.",
       "noReferrer": "لا مصدر معروف بعد."
+    },
+    "team": {
+      "title": "فريق سبوتي‌هوتيل",
+      "subtitle": "من يمكنه الوصول إلى إدارة المنصة، وبأي صلاحيات.",
+      "access": {
+        "super": "مدير عام",
+        "support": "الدعم",
+        "sales": "المبيعات"
+      },
+      "rights": {
+        "super": "كل شيء: دخول أي فندق، الخطط، الإيقاف، الفريق.",
+        "support": "وحدة الدعم، الأخطاء، قائمة الفنادق والمستخدمين (للقراءة فقط). لا يدخل أي فندق.",
+        "sales": "الفنادق (إيقاف/إعادة تفعيل)، الخطط، الموسيقى، الجمهور. لا يدخل أي فندق."
+      },
+      "add": "إضافة مدير",
+      "email": "البريد الإلكتروني",
+      "fullName": "الاسم الكامل",
+      "password": "كلمة المرور الأولية",
+      "accessLabel": "الصلاحية",
+      "accessHint": "امنح الحد الأدنى اللازم: الدعم أو المبيعات يكفيان غالبًا.",
+      "newAccountHint": "إن لم يكن الحساب موجودًا بعد، أدخل الاسم وكلمة مرور أولية (10 أحرف على الأقل) وسلّمها شخصيًا.",
+      "members": "الأعضاء",
+      "remove": "سحب الصلاحية",
+      "save": "حفظ",
+      "you": "أنت",
+      "disabled": "معطّل",
+      "lastLogin": "آخر دخول:",
+      "never": "أبدًا",
+      "none": "لا شيء",
+      "journal": "السجل",
+      "journalHint": "آخر 60 إجراءً للفريق: الصلاحيات، الإيقاف، الخطط، الموسيقى.",
+      "journalEmpty": "لا توجد إجراءات مسجلة.",
+      "system": "النظام",
+      "actions": {
+        "platform_admin_added": "أضاف مديرًا",
+        "platform_admin_changed": "غيّر صلاحية",
+        "platform_admin_removed": "سحب صلاحية",
+        "admin_restaurant_suspended": "أوقف",
+        "admin_restaurant_reactivated": "أعاد تفعيل",
+        "admin_plan_granted": "منح خطة",
+        "admin_plan_updated": "عدّل خطة",
+        "music_theme_created": "أنشأ نمطًا موسيقيًا"
+      }
     }
   },
   "errors": {
@@ -1125,7 +1169,10 @@
     "folio_due": "الفاتورة {folio}: يتبقى {amount} (تُسجَّل الليالي عند المغادرة). استلم هذا المبلغ أولاً.",
     "scan_expired": "انتهت مهلة الطلب البالغة 30 دقيقة. امسح رمز QR مرة أخرى للطلب.",
     "message_empty": "الرسالة فارغة.",
-    "title_required": "العنوان مطلوب."
+    "title_required": "العنوان مطلوب.",
+    "already_admin": "هذا الشخص لديه صلاحية إدارية بالفعل: غيّرها من القائمة.",
+    "account_deleted": "تم حذف هذا الحساب.",
+    "last_super_admin": "غير ممكن: يجب أن يبقى مدير عام نشط واحد على الأقل."
   },
   "tables": {
     "title": "الطاولات ورموز QR",
@@ -2481,20 +2528,12 @@
       "weekly": {
         "name": "قائمة أسبوعية",
         "body": "A fresh playlist every Saturday.",
-        "features": [
-          "30 new tracks every week",
-          "No tiring repeats",
-          "Plays on any device"
-        ]
+        "features": ["30 new tracks every week", "No tiring repeats", "Plays on any device"]
       },
       "monthly": {
         "name": "قائمة شهرية",
         "body": "A fresh playlist every month.",
-        "features": [
-          "30 new tracks every month",
-          "Ideal for calm venues",
-          "Plays on any device"
-        ]
+        "features": ["30 new tracks every month", "Ideal for calm venues", "Plays on any device"]
       }
     },
     "status": {

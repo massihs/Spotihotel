@@ -72,6 +72,14 @@ export function toSessionUser(u: {
   fullName: string;
   locale: string | null;
   isSuperAdmin: boolean;
+  platformRole?: string | null;
 }): SessionUser {
-  return { id: u.id, email: u.email, fullName: u.fullName, locale: u.locale, isSuperAdmin: u.isSuperAdmin };
+  return {
+    id: u.id,
+    email: u.email,
+    fullName: u.fullName,
+    locale: u.locale,
+    isSuperAdmin: u.isSuperAdmin,
+    platformRole: u.platformRole ?? null,
+  };
 }

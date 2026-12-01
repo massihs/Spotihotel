@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/dashboard/app-shell";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requirePlatform } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { listUsersForAdmin } from "@/server/modules/admin/service";
 
@@ -21,7 +21,7 @@ async function UsersTable({
 }: {
   searchParams: PageProps<"/[locale]/admin/users">["searchParams"];
 }) {
-  await requireSuperAdmin();
+  await requirePlatform("users");
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 100) : undefined;
   const [t, tc, format, rows] = await Promise.all([

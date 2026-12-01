@@ -7,6 +7,7 @@ import { db } from "@/server/db/client";
 import { isAppError } from "@/server/errors";
 import { loadRestaurantContext, type RestaurantContext } from "@/server/tenancy";
 import type { Permission } from "./permissions";
+import { canPlatform, type PlatformCap } from "@/lib/platform-roles";
 import { SESSION_COOKIE, sessionCookieOptions } from "./cookies";
 import { createAuthSession, revokeAuthSession, validateAuthSession } from "./sessions";
 
@@ -31,6 +32,13 @@ export async function requireUser() {
 export async function requireSuperAdmin() {
   const user = await requireUser();
   if (!user.isSuperAdmin) notFound();
+  return user;
+}
+
+/** A member of the Spotihotel team holding `cap` (any platform access when omitted); 404 otherwise. */
+export async function requirePlatform(cap?: PlatformCap) {
+  const user = await requireUser();
+  if (!canPlatform(user, cap)) notFound();
   return user;
 }
 

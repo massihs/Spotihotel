@@ -6,7 +6,7 @@ import { CoverEdit, ThemeFlags, TrackRow, TrackUploader } from "@/components/mus
 import { Card, CardHeader } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { fmtDuration } from "@/lib/duration";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requirePlatform } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { getThemeForAdmin } from "@/server/modules/music/service";
 import { orNotFound } from "@/server/not-found";
@@ -20,7 +20,7 @@ export default function AdminThemePage({ params }: PageProps<"/[locale]/admin/mu
 }
 
 async function AdminTheme({ params }: Pick<PageProps<"/[locale]/admin/music/[themeId]">, "params">) {
-  const admin = await requireSuperAdmin();
+  const admin = await requirePlatform("music");
   const { themeId } = await params;
   const [t, { theme, tracks }] = await orNotFound(
     Promise.all([getTranslations("music.admin"), getThemeForAdmin(db, admin, themeId)]),

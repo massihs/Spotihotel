@@ -23,6 +23,8 @@ export const users = pgTable(
     fullName: varchar({ length: 160 }).notNull(),
     locale: varchar({ length: 8 }),
     isSuperAdmin: boolean().notNull().default(false),
+    /** Limited platform team role ('support' | 'sales'); super admins have every right regardless. */
+    platformRole: varchar({ length: 16 }),
     status: userStatus().notNull().default("active"),
     lastLoginAt: tstz(),
     ...timestamps,

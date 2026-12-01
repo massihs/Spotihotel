@@ -1,3 +1,4 @@
+import { canPlatform } from "@/lib/platform-roles";
 import { db } from "@/server/db/client";
 import { getCurrentSession } from "@/server/auth/current";
 import { isAppError } from "@/server/errors";
@@ -9,7 +10,8 @@ export async function POST(
   { params }: RouteContext<"/api/v1/admin/music/themes/[themeId]/tracks">,
 ) {
   const session = await getCurrentSession();
-  if (!session?.user.isSuperAdmin) return Response.json({ error: "forbidden" }, { status: 403 });
+  if (!session || !canPlatform(session.user, "music"))
+    return Response.json({ error: "forbidden" }, { status: 403 });
   const { themeId } = await params;
   const length = Number(req.headers.get("content-length") ?? 0);
   if (length > MAX_TRACK_BYTES + 64 * 1024) return Response.json({ error: "audio_size" }, { status: 413 });

@@ -414,6 +414,13 @@
       "when": 1795628321014,
       "tag": "0058_support",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1796163398457,
+      "tag": "0059_platform_roles",
+      "breakpoints": true
     }
   ]
 }

@@ -598,7 +598,8 @@
     "expandAll": "Expand all",
     "collapseAll": "Collapse all",
     "support": "Support",
-    "adminSupport": "Support"
+    "adminSupport": "Support",
+    "adminTeam": "Team"
   },
   "dashboard": {
     "welcome": "Hello {name}",
@@ -879,6 +880,49 @@
       "referrersHint": "Sites visitors come from (Instagram, Google…).",
       "empty": "No visit recorded.",
       "noReferrer": "No known referrer yet."
+    },
+    "team": {
+      "title": "Spotihotel team",
+      "subtitle": "Who can reach the platform administration, and with which rights.",
+      "access": {
+        "super": "Super admin",
+        "support": "Support",
+        "sales": "Sales"
+      },
+      "rights": {
+        "super": "Everything: enter any hotel, plans, suspensions, team.",
+        "support": "Support console, errors, hotel and user lists (read only). Never enters a hotel.",
+        "sales": "Hotels (suspend/reactivate), plans, music, audience. Never enters a hotel."
+      },
+      "add": "Add an admin",
+      "email": "Email",
+      "fullName": "Full name",
+      "password": "Initial password",
+      "accessLabel": "Access",
+      "accessHint": "Give the least needed: Support or Sales are enough most of the time.",
+      "newAccountHint": "If this account does not exist yet, enter a name and an initial password (10+ characters) to hand over in person.",
+      "members": "Members",
+      "remove": "Remove access",
+      "save": "Save",
+      "you": "you",
+      "disabled": "Disabled",
+      "lastLogin": "Last sign-in:",
+      "never": "never",
+      "none": "none",
+      "journal": "Log",
+      "journalHint": "The team's last 60 actions: access, suspensions, plans, music.",
+      "journalEmpty": "No action recorded.",
+      "system": "System",
+      "actions": {
+        "platform_admin_added": "added an admin",
+        "platform_admin_changed": "changed the access of",
+        "platform_admin_removed": "removed the access of",
+        "admin_restaurant_suspended": "suspended",
+        "admin_restaurant_reactivated": "reactivated",
+        "admin_plan_granted": "granted a plan",
+        "admin_plan_updated": "edited a plan",
+        "music_theme_created": "created a music theme"
+      }
     }
   },
   "errors": {
@@ -1125,7 +1169,10 @@
     "folio_due": "Bill {folio}: {amount} still due (room nights are posted at check-out). Take this payment first.",
     "scan_expired": "Your 30-minute ordering window has ended. Scan the QR code again to order.",
     "message_empty": "The message is empty.",
-    "title_required": "A title is required."
+    "title_required": "A title is required.",
+    "already_admin": "This person already has admin access: change it in the list.",
+    "account_deleted": "This account was deleted.",
+    "last_super_admin": "Not possible: at least one active super admin must remain."
   },
   "tables": {
     "title": "Tables & QR codes",
@@ -2481,20 +2528,12 @@
       "weekly": {
         "name": "Weekly playlist",
         "body": "A fresh playlist every Saturday.",
-        "features": [
-          "30 new tracks every week",
-          "No tiring repeats",
-          "Plays on any device"
-        ]
+        "features": ["30 new tracks every week", "No tiring repeats", "Plays on any device"]
       },
       "monthly": {
         "name": "Monthly playlist",
         "body": "A fresh playlist every month.",
-        "features": [
-          "30 new tracks every month",
-          "Ideal for calm venues",
-          "Plays on any device"
-        ]
+        "features": ["30 new tracks every month", "Ideal for calm venues", "Plays on any device"]
       }
     },
     "status": {

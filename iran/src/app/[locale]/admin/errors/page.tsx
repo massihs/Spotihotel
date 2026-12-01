@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/dashboard/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requirePlatform } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { listErrors } from "@/server/modules/ops/errors";
 import { resolveErrorAction } from "../actions";
@@ -18,7 +18,7 @@ export default function AdminErrorsPage() {
 }
 
 async function Errors() {
-  await requireSuperAdmin();
+  await requirePlatform("errors");
   const [t, format, rows] = await Promise.all([getTranslations("admin"), getFormatter(), listErrors(db)]);
   const open = rows.filter((r) => !r.resolvedAt).length;
   return (

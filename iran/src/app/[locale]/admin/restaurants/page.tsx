@@ -6,7 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requirePlatform } from "@/server/auth/current";
+import { platformCaps } from "@/lib/platform-roles";
 import { db } from "@/server/db/client";
 import { listRestaurantsForAdmin } from "@/server/modules/admin/service";
 import { grantPlanAction, setRestaurantStatusAction } from "../actions";
@@ -25,7 +26,8 @@ async function RestaurantsTable({
 }: {
   searchParams: PageProps<"/[locale]/admin/restaurants">["searchParams"];
 }) {
-  await requireSuperAdmin();
+  const me = await requirePlatform("restaurants");
+  const caps = platformCaps(me);
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 100) : undefined;
   const status = sp.status === "active" || sp.status === "suspended" ? sp.status : undefined;
@@ -82,76 +84,85 @@ async function RestaurantsTable({
             <li key={r.id}>
               <Card className="flex h-full flex-col gap-4 p-4">
                 <div className="flex items-start justify-between gap-3">
-                  <Link href={`/dashboard/${r.id}`} className="min-w-0 hover:underline">
+                  <div className="min-w-0">
                     <p className="truncate font-semibold">{r.name}</p>
                     <p className="truncate text-xs text-fg-subtle">
                       {r.organizationName} | /{r.slug} ·{" "}
                       {format.dateTime(r.createdAt, { dateStyle: "medium" })}
                     </p>
-                  </Link>
+                  </div>
                   <Badge tone={r.status === "active" ? "success" : "danger"}>{t(`status.${r.status}`)}</Badge>
                 </div>
                 <p className="text-sm">
                   <span className="text-fg-muted">{t("plans.current")}</span> {subLine(r.organizationId)}
                 </p>
-                <details className="rounded-xl bg-surface-2 p-3 text-sm">
-                  <summary className="cursor-pointer font-medium">{t("plans.grant")}</summary>
-                  <form action={grantPlanAction} className="mt-3 grid gap-2 sm:grid-cols-3">
-                    <input type="hidden" name="restaurantId" value={r.id} />
-                    <select
-                      name="planCode"
-                      className="h-10 rounded-lg border border-border bg-surface px-2"
-                      aria-label={t("plans.title")}
-                    >
-                      {plans.map((p) => (
-                        <option key={p.id} value={p.code}>
-                          {p.name}
-                        </option>
-                      ))}
-                    </select>
-                    <select
-                      name="months"
-                      defaultValue="1"
-                      className="h-10 rounded-lg border border-border bg-surface px-2"
-                      aria-label={t("plans.months")}
-                    >
-                      <option value="0">{t("plans.noEnd")}</option>
-                      {[1, 3, 6, 12].map((m) => (
-                        <option key={m} value={m}>
-                          {t("plans.monthsN", { count: m })}
-                        </option>
-                      ))}
-                    </select>
-                    <Input
-                      name="amount"
-                      inputMode="numeric"
-                      placeholder={t("plans.amount")}
-                      className="h-10"
-                    />
-                    <Button type="submit" size="sm" variant="secondary" className="sm:col-span-3">
-                      {t("plans.apply")}
-                    </Button>
-                  </form>
-                </details>
+                {caps.has("plans") ? (
+                  <details className="rounded-xl bg-surface-2 p-3 text-sm">
+                    <summary className="cursor-pointer font-medium">{t("plans.grant")}</summary>
+                    <form action={grantPlanAction} className="mt-3 grid gap-2 sm:grid-cols-3">
+                      <input type="hidden" name="restaurantId" value={r.id} />
+                      <select
+                        name="planCode"
+                        className="h-10 rounded-lg border border-border bg-surface px-2"
+                        aria-label={t("plans.title")}
+                      >
+                        {plans.map((p) => (
+                          <option key={p.id} value={p.code}>
+                            {p.name}
+                          </option>
+                        ))}
+                      </select>
+                      <select
+                        name="months"
+                        defaultValue="1"
+                        className="h-10 rounded-lg border border-border bg-surface px-2"
+                        aria-label={t("plans.months")}
+                      >
+                        <option value="0">{t("plans.noEnd")}</option>
+                        {[1, 3, 6, 12].map((m) => (
+                          <option key={m} value={m}>
+                            {t("plans.monthsN", { count: m })}
+                          </option>
+                        ))}
+                      </select>
+                      <Input
+                        name="amount"
+                        inputMode="numeric"
+                        placeholder={t("plans.amount")}
+                        className="h-10"
+                      />
+                      <Button type="submit" size="sm" variant="secondary" className="sm:col-span-3">
+                        {t("plans.apply")}
+                      </Button>
+                    </form>
+                  </details>
+                ) : null}
                 <div className="mt-auto flex items-center gap-2">
                   <span className="text-sm text-fg-muted">
                     {t("restaurants.orders")}{" "}
                     <span className="font-semibold text-fg tabular-nums">{r.ordersCount}</span>
                   </span>
-                  <form action={setRestaurantStatusAction} className="ms-auto">
-                    <input type="hidden" name="restaurantId" value={r.id} />
-                    <input
-                      type="hidden"
-                      name="status"
-                      value={r.status === "active" ? "suspended" : "active"}
-                    />
-                    <Button type="submit" size="sm" variant={r.status === "active" ? "ghost" : "secondary"}>
-                      {r.status === "active" ? t("restaurants.suspend") : t("restaurants.reactivate")}
-                    </Button>
-                  </form>
-                  <Link href={`/dashboard/${r.id}`} className={buttonClasses("primary", "sm")}>
-                    {t("restaurants.open")}
-                  </Link>
+                  {caps.has("restaurants.status") ? (
+                    <form action={setRestaurantStatusAction} className="ms-auto">
+                      <input type="hidden" name="restaurantId" value={r.id} />
+                      <input
+                        type="hidden"
+                        name="status"
+                        value={r.status === "active" ? "suspended" : "active"}
+                      />
+                      <Button type="submit" size="sm" variant={r.status === "active" ? "ghost" : "secondary"}>
+                        {r.status === "active" ? t("restaurants.suspend") : t("restaurants.reactivate")}
+                      </Button>
+                    </form>
+                  ) : null}
+                  {me.isSuperAdmin ? (
+                    <Link
+                      href={`/dashboard/${r.id}`}
+                      className={`${caps.has("restaurants.status") ? "" : "ms-auto"}${buttonClasses("primary", "sm")}`}
+                    >
+                      {t("restaurants.open")}
+                    </Link>
+                  ) : null}
                 </div>
               </Card>
             </li>

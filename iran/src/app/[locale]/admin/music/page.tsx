@@ -8,7 +8,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { fmtDuration } from "@/lib/duration";
 import { formatMoney } from "@/lib/money";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requirePlatform } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { listSubscriptionsForAdmin, listThemesForAdmin } from "@/server/modules/music/service";
 import { edition } from "@/config/edition";
@@ -22,7 +22,7 @@ export default function AdminMusicPage() {
 }
 
 async function AdminMusic() {
-  const admin = await requireSuperAdmin();
+  const admin = await requirePlatform("music");
   const [t, format, locale, themes, subs] = await Promise.all([
     getTranslations("music"),
     getFormatter(),

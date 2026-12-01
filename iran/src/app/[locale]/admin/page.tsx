@@ -15,7 +15,7 @@ import { Suspense } from "react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
 import { Card, CardHeader, StatCard } from "@/components/ui/card";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requirePlatform } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { getGrowthMetrics, getPlatformStats } from "@/server/modules/admin/service";
 import { DayBars, lastDays } from "@/components/dashboard/day-bars";
@@ -31,7 +31,7 @@ export default function AdminOverviewPage() {
 }
 
 async function AdminOverview() {
-  await requireSuperAdmin();
+  const me = await requirePlatform("overview");
   const [t, stats, growth, format] = await Promise.all([
     getTranslations("admin"),
     getPlatformStats(db),
@@ -133,9 +133,13 @@ async function AdminOverview() {
             ) : null}
             {growth.atRisk.map((r) => (
               <li key={r.id} className="flex items-center justify-between gap-3 px-5 py-2.5 text-sm">
-                <Link href={`/dashboard/${r.id}`} className="font-medium hover:underline">
-                  {r.name}
-                </Link>
+                {me.isSuperAdmin ? (
+                  <Link href={`/dashboard/${r.id}`} className="font-medium hover:underline">
+                    {r.name}
+                  </Link>
+                ) : (
+                  <span className="font-medium">{r.name}</span>
+                )}
                 <span className="text-fg-muted">
                   {t("growth.lastOrder", { time: format.relativeTime(r.lastOrderAt) })}
                 </span>

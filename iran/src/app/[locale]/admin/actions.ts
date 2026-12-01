@@ -3,7 +3,7 @@
 import { refresh } from "next/cache";
 import { z } from "zod";
 import { db } from "@/server/db/client";
-import { requestMeta, requireSuperAdmin } from "@/server/auth/current";
+import { requestMeta, requirePlatform } from "@/server/auth/current";
 import { recordAudit } from "@/server/audit";
 import { setRestaurantStatus } from "@/server/modules/restaurants/service";
 import { resolveError } from "@/server/modules/ops/errors";
@@ -16,7 +16,7 @@ const statusSchema = z.object({
 });
 
 export async function setRestaurantStatusAction(formData: FormData) {
-  const admin = await requireSuperAdmin();
+  const admin = await requirePlatform("restaurants.status");
   const input = statusSchema.parse({
     restaurantId: formData.get("restaurantId"),
     status: formData.get("status"),
@@ -40,7 +40,7 @@ export async function setRestaurantStatusAction(formData: FormData) {
 }
 
 export async function resolveErrorAction(formData: FormData) {
-  await requireSuperAdmin();
+  await requirePlatform("errors");
   const id = z.uuid().parse(formData.get("id"));
   await resolveError(db, id);
   refresh();
@@ -52,7 +52,7 @@ const limitField = (v: FormDataEntryValue | null) => {
 };
 
 export async function updatePlanAction(formData: FormData) {
-  const admin = await requireSuperAdmin();
+  const admin = await requirePlatform("plans");
   const planId = z.uuid().parse(formData.get("planId"));
   const price = parseMoneyInput(String(formData.get("price") ?? "0"), billingCurrency());
   await adminUpdatePlan(db, admin.id, planId, {
@@ -68,7 +68,7 @@ export async function updatePlanAction(formData: FormData) {
 }
 
 export async function grantPlanAction(formData: FormData) {
-  const admin = await requireSuperAdmin();
+  const admin = await requirePlatform("plans");
   const input = z
     .object({
       restaurantId: z.uuid(),
