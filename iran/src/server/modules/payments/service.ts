@@ -26,7 +26,7 @@ import {
   offerableOnlineProviders,
   type ProviderCode,
 } from "@/server/infra/payments/registry";
-import { assertCan, type RestaurantContext } from "@/server/tenancy";
+import { assertCan, can, type RestaurantContext } from "@/server/tenancy";
 import { isUuid, randomToken } from "@/lib/ids";
 import type { GuestContext } from "@/server/modules/guest/sessions";
 
@@ -1125,8 +1125,13 @@ export async function getPaymentSettingsView(db: Database, ctx: RestaurantContex
     .from(restaurantSettings)
     .where(eq(restaurantSettings.restaurantId, ctx.restaurant.id));
   const entitlements = await getEntitlements(db, ctx.restaurant.id);
+  // The merchant id identifies the hotel's gateway account: only those who may change it see it whole.
+  const merchant = settings!.zarinpalMerchantId;
+  const zarinpalMerchantId =
+    merchant && !can(ctx, "restaurant.manage") ? `••••••••${merchant.slice(-4)}` : merchant;
   return {
     ...settings!,
+    zarinpalMerchantId,
     planAllowsOnline: hasFeature(entitlements, "online_payments"),
     // Zarinpal is listed even before a merchant id is entered: the form asks for it.
     availableOnline: offerableOnlineProviders().filter((c): c is OnlineCode =>

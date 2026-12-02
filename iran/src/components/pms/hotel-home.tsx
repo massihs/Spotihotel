@@ -157,6 +157,48 @@ export async function HotelHome({ ctx, money }: { ctx: RestaurantContext; money:
     { key: "firstBooking", done: home.setup.bookings > 0, href: `${base}/stays/new` },
   ] as const;
   const doneCount = steps.filter((s) => s.done).length;
+  // A new hotel cannot take a booking before its rooms and rates exist: the checklist leads the page.
+  const setupFirst = home.setup.roomTypes === 0 || !home.setup.roomsTyped || home.setup.ratePlans === 0;
+  const setupCard =
+    doneCount < steps.length ? (
+      <Card className={setupFirst ? "mb-5" : "mt-4"}>
+        <CardHeader
+          title={t("setupTitle")}
+          description={t("setupSubtitle")}
+          action={
+            <span className="k-cut k-sm bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent-text tabular-nums">
+              {doneCount}/{steps.length}
+            </span>
+          }
+        />
+        <ol className="grid gap-1 p-3 sm:grid-cols-2 xl:grid-cols-4">
+          {steps.map((s, i) => (
+            <li key={s.key}>
+              <Link
+                href={s.href}
+                className={cn(
+                  "flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-surface-2",
+                  !s.done && "font-medium",
+                )}
+              >
+                <span
+                  className={cn(
+                    "grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold",
+                    s.done ? "bg-accent text-accent-fg" : "text-fg-muted ring-1 ring-border-strong",
+                  )}
+                  aria-hidden="true"
+                >
+                  {s.done ? <Check className="size-4" strokeWidth={3} /> : i + 1}
+                </span>
+                <span className={cn("text-sm", s.done && "text-fg-muted line-through")}>
+                  {t(`setup.${s.key}`)}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </Card>
+    ) : null;
   const maxAhead = Math.max(1, ...home.ahead.map((d) => d.occupancyPct));
 
   const settled = home.departures.filter((s) => s.balanceCents <= 0).length;
@@ -242,6 +284,8 @@ export async function HotelHome({ ctx, money }: { ctx: RestaurantContext; money:
           </div>
         </div>
       </section>
+
+      {setupFirst ? setupCard : null}
 
       {/* Tonight, and what needs doing */}
       <section className="grid gap-4 lg:grid-cols-[1.55fr_1fr]">
@@ -461,45 +505,7 @@ export async function HotelHome({ ctx, money }: { ctx: RestaurantContext; money:
         </div>
       </Card>
 
-      {doneCount < steps.length ? (
-        <Card className="mt-4">
-          <CardHeader
-            title={t("setupTitle")}
-            description={t("setupSubtitle")}
-            action={
-              <span className="k-cut k-sm bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent-text tabular-nums">
-                {doneCount}/{steps.length}
-              </span>
-            }
-          />
-          <ol className="grid gap-1 p-3 sm:grid-cols-2 xl:grid-cols-4">
-            {steps.map((s, i) => (
-              <li key={s.key}>
-                <Link
-                  href={s.href}
-                  className={cn(
-                    "flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-surface-2",
-                    !s.done && "font-medium",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold",
-                      s.done ? "bg-accent text-accent-fg" : "text-fg-muted ring-1 ring-border-strong",
-                    )}
-                    aria-hidden="true"
-                  >
-                    {s.done ? <Check className="size-4" strokeWidth={3} /> : i + 1}
-                  </span>
-                  <span className={cn("text-sm", s.done && "text-fg-muted line-through")}>
-                    {t(`setup.${s.key}`)}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </Card>
-      ) : null}
+      {setupCard && !setupFirst ? setupCard : null}
 
       {/* The day's lists */}
       <div className="mt-4 grid gap-4 lg:grid-cols-2">

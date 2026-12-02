@@ -281,7 +281,7 @@ export function WaiterApp({
                   const r = rounds[tb.id] ?? [];
                   const hasDraft = drafts.includes(tb.id);
                   return (
-                    <li key={tb.id}>
+                    <li key={tb.id} className="min-w-0">
                       <button
                         type="button"
                         onClick={() => open(tb.id)}
@@ -294,10 +294,13 @@ export function WaiterApp({
                               : "border-accent bg-accent-soft",
                         )}
                       >
-                        <span className="flex items-start justify-between gap-1">
-                          <span className="text-3xl leading-none font-black tabular-nums">{tb.label}</span>
+                        <span className="flex min-w-0 items-start justify-between gap-1">
+                          {/* Three cards per row on a phone: the label must shrink, never push the page sideways. */}
+                          <span className="min-w-0 truncate text-2xl leading-none font-black tabular-nums sm:text-3xl">
+                            {tb.label}
+                          </span>
                           {tb.capacity ? (
-                            <span className="inline-flex items-center gap-0.5 text-xs text-fg-muted">
+                            <span className="inline-flex shrink-0 items-center gap-0.5 text-xs text-fg-muted">
                               <Users className="size-3" aria-hidden="true" />
                               {tb.capacity}
                             </span>

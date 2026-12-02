@@ -3,7 +3,11 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { SignupForm } from "../auth-forms";
 
-export const metadata: Metadata = { robots: { index: false } };
+export async function generateMetadata({ params }: PageProps<"/[locale]/signup">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "auth" });
+  return { title: t("signupTitle"), description: t("signupSubtitle"), robots: { index: false } };
+}
 
 export default async function SignupPage({ params }: PageProps<"/[locale]/signup">) {
   const { locale } = await params;

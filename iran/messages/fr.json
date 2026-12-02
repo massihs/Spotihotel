@@ -930,7 +930,12 @@
     "notFoundBody": "Cette page n'existe pas ou n'est plus disponible.",
     "forbiddenTitle": "Accès refusé",
     "forbiddenBody": "Vous n'avez pas les droits nécessaires pour accéder à cette page.",
-    "home": "Retour à l'accueil"
+    "home": "Retour à l'accueil",
+    "errorTag": "Erreur",
+    "errorTitle": "Un problème est survenu",
+    "errorBody": "Cette page n'a pas pu se charger à cause d'une erreur temporaire. Réessayez ; si cela se reproduit, contactez le support.",
+    "retry": "Réessayer",
+    "errorCode": "Code d'erreur"
   },
   "errorCodes": {
     "validation": "Merci de vérifier les champs du formulaire.",
@@ -5540,7 +5545,9 @@
     "promoCode": "Code promo",
     "promoApplied": "Code {code} appliqué",
     "promoInvalid": "Ce code n'est pas valable.",
-    "restricted": "Pas disponible pour ces dates d'arrivée ou de départ"
+    "restricted": "Pas disponible pour ces dates d'arrivée ou de départ",
+    "metaTitleHotel": "Réserver une chambre à {name}",
+    "metaDescription": "Réservez en direct à {name} {city} : prix et chambres libres, réservation en ligne."
   },
   "concierge": {
     "title": "Votre chambre",

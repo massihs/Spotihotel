@@ -930,7 +930,12 @@
     "notFoundBody": "This page does not exist or is no longer available.",
     "forbiddenTitle": "Access denied",
     "forbiddenBody": "You don't have permission to access this page.",
-    "home": "Back to home"
+    "home": "Back to home",
+    "errorTag": "Error",
+    "errorTitle": "Something went wrong",
+    "errorBody": "This page could not load because of a temporary error. Try again; if it happens again, contact support.",
+    "retry": "Try again",
+    "errorCode": "Error code"
   },
   "errorCodes": {
     "validation": "Please check the form fields.",
@@ -5532,7 +5537,9 @@
     "promoCode": "Promo code",
     "promoApplied": "Code {code} applied",
     "promoInvalid": "This code is not valid.",
-    "restricted": "Not available for these arrival or departure dates"
+    "restricted": "Not available for these arrival or departure dates",
+    "metaTitleHotel": "Book a room at {name}",
+    "metaDescription": "Book directly at {name} {city}: see prices and free rooms and book online."
   },
   "concierge": {
     "title": "Your room",

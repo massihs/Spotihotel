@@ -1,7 +1,5 @@
 "use server";
 
-import { canPlatform } from "@/lib/platform-roles";
-
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/server/db/client";
@@ -11,6 +9,8 @@ import { isAppError } from "@/server/errors";
 import { enforceRateLimit } from "@/server/infra/rate-limit";
 import { loginSchema, signupSchema } from "@/server/modules/auth/schemas";
 import { authenticate, registerOwner } from "@/server/modules/auth/service";
+import { canPlatform } from "@/lib/platform-roles";
+import { safeNext } from "@/lib/safe-next";
 
 /** Actions return error *codes*; the client translates them. */
 export type AuthFormState = {
@@ -26,12 +26,6 @@ function fieldErrors(error: z.ZodError): Record<string, string> {
     out[key] ??= issue.message === "password_too_short" ? "password_too_short" : "validation";
   }
   return out;
-}
-
-/** Only allow same-origin relative redirects. */
-function safeNext(value: FormDataEntryValue | null): string | null {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//")) return null;
-  return value;
 }
 
 export async function loginAction(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {

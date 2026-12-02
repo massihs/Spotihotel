@@ -6,13 +6,25 @@ import { getTranslations } from "next-intl/server";
 import { db } from "@/server/db/client";
 import { onlineHotel } from "@/server/modules/pms/online";
 import { getPmsSettings } from "@/server/modules/pms/setup";
+import { logoUrl } from "@/server/modules/restaurants/settings";
 import { OnlineBooking } from "@/components/pms/online-booking";
 
 type Props = PageProps<"/[locale]/h/[slug]">;
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("onlineBooking");
-  return { title: t("metaTitle") };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const [t, hotel] = await Promise.all([getTranslations("onlineBooking"), onlineHotel(db, slug)]);
+  if (!hotel) return { title: t("metaTitle") };
+  // Shared on messengers and found on search engines under the hotel's own name.
+  const title = t("metaTitleHotel", { name: hotel.name });
+  const description = t("metaDescription", { name: hotel.name, city: hotel.city ?? "" }).trim();
+  const logo = logoUrl(hotel.logoKey, "512");
+  return {
+    title,
+    description,
+    alternates: { canonical: `/h/${hotel.slug}` },
+    openGraph: { title, description, type: "website", ...(logo ? { images: [{ url: logo }] } : {}) },
+  };
 }
 
 export default function HotelBookingPage({ params }: Props) {
