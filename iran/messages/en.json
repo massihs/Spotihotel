@@ -503,6 +503,21 @@
       "validation": "Please check the form fields.",
       "password_too_short": "Password must be at least 10 characters.",
       "unknown": "Something went wrong. Please try again."
+    },
+    "forgot": {
+      "link": "Forgot your password?",
+      "title": "Reset your password",
+      "subtitle": "Enter the mobile number verified on your account and we'll text you a reset code.",
+      "phone": "Mobile number",
+      "phoneHint": "The number verified in “My account”.",
+      "send": "Send code",
+      "sent": "If this number ({phone}) belongs to an account, a reset code is on its way by SMS.",
+      "code": "6-digit code",
+      "newPassword": "New password",
+      "passwordHint": "At least 10 characters.",
+      "save": "Save and sign in",
+      "resend": "No code? Try again",
+      "back": "Back to sign in"
     }
   },
   "nav": {
@@ -1177,7 +1192,11 @@
     "title_required": "A title is required.",
     "already_admin": "This person already has admin access: change it in the list.",
     "account_deleted": "This account was deleted.",
-    "last_super_admin": "Not possible: at least one active super admin must remain."
+    "last_super_admin": "Not possible: at least one active super admin must remain.",
+    "code_invalid": "Wrong code.",
+    "code_expired": "The code expired: request a new one.",
+    "phone_taken": "This number is linked to another account.",
+    "wrong_password": "The current password is wrong."
   },
   "tables": {
     "title": "Tables & QR codes",
@@ -6732,5 +6751,33 @@
       "save": "Save",
       "cancel": "Cancel"
     }
+  },
+  "me": {
+    "title": "My account",
+    "back": "Back",
+    "phoneTitle": "Mobile number",
+    "phoneHint": "To reset your password by SMS. Saved only once confirmed with a code.",
+    "phone": "Mobile number",
+    "sendCode": "Send code",
+    "codeSent": "Code texted to {phone}.",
+    "code": "6-digit code",
+    "confirm": "Confirm",
+    "otherNumber": "Other number",
+    "verified": "Verified",
+    "change": "Change number",
+    "cancel": "Cancel",
+    "nameTitle": "Name",
+    "name": "Full name",
+    "save": "Save",
+    "saved": "Saved.",
+    "passwordTitle": "Change password",
+    "passwordHintCard": "Your other devices will be signed out.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "passwordRule": "At least 10 characters.",
+    "changePassword": "Change password",
+    "passwordChanged": "Password changed.",
+    "reminder": "Verify your mobile number so you can reset your password by SMS if you forget it.",
+    "reminderCta": "Add mobile"
   }
 }

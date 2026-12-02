@@ -81,5 +81,6 @@ export function toSessionUser(u: {
     locale: u.locale,
     isSuperAdmin: u.isSuperAdmin,
     platformRole: u.platformRole ?? null,
+    phoneVerified: false,
   };
 }

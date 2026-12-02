@@ -25,12 +25,41 @@ export const users = pgTable(
     isSuperAdmin: boolean().notNull().default(false),
     /** Limited platform team role ('support' | 'sales'); super admins have every right regardless. */
     platformRole: varchar({ length: 16 }),
+    /** Mobile (09XXXXXXXXX), only stored once proven by an SMS code: it can reset the password. */
+    phone: varchar({ length: 16 }),
+    phoneVerifiedAt: tstz(),
     status: userStatus().notNull().default("active"),
     lastLoginAt: tstz(),
     ...timestamps,
     ...softDelete,
   },
-  (t) => [uniqueIndex("users_email_lower_uq").on(sql`lower(${t.email})`)],
+  (t) => [
+    uniqueIndex("users_email_lower_uq").on(sql`lower(${t.email})`),
+    uniqueIndex("users_phone_uq")
+      .on(t.phone)
+      .where(sql`${t.phone} is not null and ${t.deletedAt} is null`),
+  ],
+);
+
+/** One-time SMS codes of platform accounts: proving a new mobile number, or resetting the password. */
+export const userOtps = pgTable(
+  "user_otps",
+  {
+    id: pk(),
+    userId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** 'verify_phone' | 'reset_password' */
+    purpose: varchar({ length: 16 }).notNull(),
+    phone: varchar({ length: 16 }).notNull(),
+    /** HMAC of the code with the server secret: never the code itself. */
+    codeHash: varchar({ length: 64 }).notNull(),
+    attempts: integer().notNull().default(0),
+    expiresAt: tstz().notNull(),
+    consumedAt: tstz(),
+    createdAt: timestamps.createdAt,
+  },
+  (t) => [index("user_otps_lookup_idx").on(t.phone, t.purpose, t.createdAt)],
 );
 
 export const authSessions = pgTable(

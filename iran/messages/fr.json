@@ -503,6 +503,21 @@
       "validation": "Merci de vérifier les champs du formulaire.",
       "password_too_short": "Le mot de passe doit contenir au moins 10 caractères.",
       "unknown": "Une erreur est survenue. Réessayez."
+    },
+    "forgot": {
+      "link": "Mot de passe oublié ?",
+      "title": "Réinitialiser le mot de passe",
+      "subtitle": "Indiquez le mobile vérifié sur votre compte : un code vous sera envoyé par SMS.",
+      "phone": "Numéro de mobile",
+      "phoneHint": "Le numéro vérifié dans « Mon compte ».",
+      "send": "Envoyer le code",
+      "sent": "Si ce numéro ({phone}) est lié à un compte, un code arrive par SMS.",
+      "code": "Code à 6 chiffres",
+      "newPassword": "Nouveau mot de passe",
+      "passwordHint": "10 caractères minimum.",
+      "save": "Enregistrer et se connecter",
+      "resend": "Pas de code ? Réessayer",
+      "back": "Retour à la connexion"
     }
   },
   "nav": {
@@ -1177,7 +1192,11 @@
     "title_required": "Un titre est requis.",
     "already_admin": "Cette personne a déjà un accès administrateur : changez son accès dans la liste.",
     "account_deleted": "Ce compte a été supprimé.",
-    "last_super_admin": "Impossible : il doit toujours rester au moins un super admin actif."
+    "last_super_admin": "Impossible : il doit toujours rester au moins un super admin actif.",
+    "code_invalid": "Code incorrect.",
+    "code_expired": "Code expiré : demandez-en un nouveau.",
+    "phone_taken": "Ce numéro est lié à un autre compte.",
+    "wrong_password": "Le mot de passe actuel est incorrect."
   },
   "tables": {
     "title": "Tables & QR codes",
@@ -6740,5 +6759,33 @@
       "save": "Enregistrer",
       "cancel": "Annuler"
     }
+  },
+  "me": {
+    "title": "Mon compte",
+    "back": "Retour",
+    "phoneTitle": "Numéro de mobile",
+    "phoneHint": "Pour réinitialiser votre mot de passe par SMS. Enregistré seulement après confirmation par code.",
+    "phone": "Numéro de mobile",
+    "sendCode": "Envoyer le code",
+    "codeSent": "Code envoyé au {phone}.",
+    "code": "Code à 6 chiffres",
+    "confirm": "Confirmer",
+    "otherNumber": "Autre numéro",
+    "verified": "Vérifié",
+    "change": "Changer de numéro",
+    "cancel": "Annuler",
+    "nameTitle": "Nom",
+    "name": "Nom complet",
+    "save": "Enregistrer",
+    "saved": "Enregistré.",
+    "passwordTitle": "Changer le mot de passe",
+    "passwordHintCard": "Vos autres appareils seront déconnectés.",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "passwordRule": "10 caractères minimum.",
+    "changePassword": "Changer le mot de passe",
+    "passwordChanged": "Mot de passe modifié.",
+    "reminder": "Vérifiez votre mobile pour pouvoir réinitialiser votre mot de passe par SMS en cas d'oubli.",
+    "reminderCta": "Ajouter mon mobile"
   }
 }

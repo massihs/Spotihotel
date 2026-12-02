@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useActionState, useSyncExternalStore } from "react";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/input";
 import { loginAction, signupAction, type AuthFormState } from "./actions";
@@ -41,6 +42,11 @@ export function LoginForm() {
         defaultValue={state.values?.email}
       />
       <Field label={t("password")} name="password" type="password" autoComplete="current-password" required />
+      <p className="-mt-2 text-end text-sm">
+        <Link href="/forgot-password" className="font-medium text-accent-text hover:underline">
+          {t("forgot.link")}
+        </Link>
+      </p>
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
         {pending ? "…" : t("loginSubmit")}
       </Button>

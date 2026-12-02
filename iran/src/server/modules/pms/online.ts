@@ -187,6 +187,7 @@ function websiteContext(hotel: NonNullable<Awaited<ReturnType<typeof onlineHotel
       locale: null,
       isSuperAdmin: false,
       platformRole: null,
+      phoneVerified: false,
     },
     restaurant: hotel,
     role: "staff",

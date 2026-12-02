@@ -14,6 +14,8 @@ export type SessionUser = {
   locale: string | null;
   isSuperAdmin: boolean;
   platformRole: string | null;
+  /** A verified mobile: the password can be reset by SMS. */
+  phoneVerified?: boolean;
 };
 
 export type ValidatedSession = {
@@ -60,6 +62,7 @@ export async function validateAuthSession(
         locale: users.locale,
         isSuperAdmin: users.isSuperAdmin,
         platformRole: users.platformRole,
+        phoneVerifiedAt: users.phoneVerifiedAt,
         status: users.status,
         deletedAt: users.deletedAt,
       },
@@ -86,8 +89,13 @@ export async function validateAuthSession(
       .where(eq(authSessions.id, row.sessionId));
   }
 
-  const { status: _s, deletedAt: _d, ...user } = row.user;
-  return { sessionId: row.sessionId, expiresAt, renewed, user };
+  const { status: _s, deletedAt: _d, phoneVerifiedAt, ...rest } = row.user;
+  return {
+    sessionId: row.sessionId,
+    expiresAt,
+    renewed,
+    user: { ...rest, phoneVerified: phoneVerifiedAt !== null },
+  };
 }
 
 export async function revokeAuthSession(db: DbOrTx, sessionId: string) {

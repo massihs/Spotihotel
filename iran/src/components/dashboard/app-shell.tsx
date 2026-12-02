@@ -1,4 +1,4 @@
-import { LogOut } from "@/components/icons";
+import { LogOut, Smartphone } from "@/components/icons";
 import { ShadedMain } from "./shaded-main";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
@@ -47,7 +47,7 @@ export async function AppShell({
   footer?: ReactNode;
   /** Shown in the top bar on every breakpoint (notifications, live status). */
   headerExtra?: ReactNode;
-  user: { fullName: string; email: string };
+  user: { fullName: string; email: string; phoneVerified?: boolean };
   children: ReactNode;
 }) {
   const [t, jar] = await Promise.all([getTranslations(), cookies()]);
@@ -86,10 +86,12 @@ export async function AppShell({
         >
           {initials || "•"}
         </span>
-        <div className="min-w-0">
+        <Link href="/me" className="min-w-0 hover:underline">
           <p className="truncate text-sm font-semibold">{user.fullName}</p>
-          <p className="truncate text-xs text-fg-muted">{user.email}</p>
-        </div>
+          <p className="latin-digits truncate text-xs text-fg-muted" dir="ltr">
+            {user.email}
+          </p>
+        </Link>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <LanguageSwitcher />
@@ -117,10 +119,12 @@ export async function AppShell({
       >
         {initials || "•"}
       </span>
-      <div className="min-w-0 flex-1">
+      <Link href="/me" title={t("me.title")} className="min-w-0 flex-1 hover:underline">
         <p className="truncate text-sm font-semibold">{user.fullName}</p>
-        <p className="truncate text-xs text-fg-muted">{user.email}</p>
-      </div>
+        <p className="latin-digits truncate text-xs text-fg-muted" dir="ltr">
+          {user.email}
+        </p>
+      </Link>
       <form action={logoutAction}>
         <button
           type="submit"
@@ -219,6 +223,17 @@ export async function AppShell({
           </div>
         </header>
         <ShadedMain className="relative isolate mx-auto max-w-7xl px-4 pt-6 pb-28 sm:px-8 lg:pt-8 lg:pb-12 print:max-w-none print:p-0">
+          {/* Without a verified mobile, a forgotten password cannot be recovered: a quiet reminder. */}
+          {user.phoneVerified === false ? (
+            <Link
+              href="/me#phone"
+              className="mb-4 flex items-center gap-3 rounded-2xl border border-warning/40 bg-warning-soft px-4 py-3 text-sm hover:border-warning print:hidden"
+            >
+              <Smartphone className="size-5 shrink-0 text-warning" aria-hidden="true" />
+              <span className="min-w-0 flex-1">{t("me.reminder")}</span>
+              <span className="shrink-0 font-semibold text-accent-text">{t("me.reminderCta")}</span>
+            </Link>
+          ) : null}
           {children}
         </ShadedMain>
       </div>

@@ -63,7 +63,7 @@ async function Team() {
                 <p className="font-medium">
                   {u.fullName} {u.status !== "active" ? <Badge tone="danger">{t("disabled")}</Badge> : null}
                 </p>
-                <p className="truncate text-xs text-fg-subtle" dir="ltr">
+                <p className="latin-digits truncate text-xs text-fg-subtle" dir="ltr">
                   {u.email}
                 </p>
                 <p className="text-xs text-fg-subtle">

@@ -11,6 +11,8 @@ import { loginSchema, signupSchema } from "@/server/modules/auth/schemas";
 import { authenticate, registerOwner } from "@/server/modules/auth/service";
 import { canPlatform } from "@/lib/platform-roles";
 import { safeNext } from "@/lib/safe-next";
+import { runAction } from "@/server/actions";
+import { requestPasswordReset, resetPasswordWithCode } from "@/server/modules/auth/phone";
 
 /** Actions return error *codes*; the client translates them. */
 export type AuthFormState = {
@@ -90,4 +92,22 @@ export async function signupAction(_prev: AuthFormState, formData: FormData): Pr
 export async function logoutAction() {
   await endSession();
   redirect("/login");
+}
+
+/** Forgotten password, step 1: a code by SMS to the account's verified mobile (same answer either way). */
+export async function requestResetAction(phone: string) {
+  return runAction(async () => {
+    const { ip } = await requestMeta();
+    const res = await requestPasswordReset(db, phone, { ip });
+    return { phone: res.phone };
+  });
+}
+
+/** Step 2: code + new password. Signs the person in on success. */
+export async function resetPasswordAction(phone: string, code: string, password: string) {
+  return runAction(async () => {
+    const { ip } = await requestMeta();
+    const { userId } = await resetPasswordWithCode(db, { phone, code, password }, { ip });
+    await startSession(userId);
+  });
 }
