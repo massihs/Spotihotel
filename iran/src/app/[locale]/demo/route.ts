@@ -8,13 +8,13 @@ import { pickDemoTable } from "@/server/modules/guest/demo";
 
 /**
  * GET /demo — try Spotihotel as a guest: seats the visitor at a table of the demo restaurant
- * (same path as scanning its QR code). Without a demo restaurant, the restaurant guide.
+ * (same path as scanning its QR code). Without a demo restaurant, the home page.
  */
 export async function GET(_req: Request, { params }: RouteContext<"/[locale]/demo">) {
   await connection();
   const { locale } = await params;
   const l = isLocale(locale) ? locale : DEFAULT_LOCALE;
   const token = await pickDemoTable(db).catch(() => null);
-  const path = token ? `/t/${token}` : "/restaurants";
+  const path = token ? `/t/${token}` : "/";
   return NextResponse.redirect(new URL(getPathname({ href: path, locale: l }), env().APP_URL), 303);
 }

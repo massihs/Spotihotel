@@ -35,7 +35,7 @@ async function Waiter({ params }: { params: Params }) {
       <LiveRefresh
         types={["order.created", "order.updated", "order.accepted", "session.opened", "session.closed"]}
       />
-      <PageHeader title={t("title")} description={t("subtitle")} actions={<LiveIndicator />} />
+      <PageHeader compact title={t("title")} description={t("subtitle")} actions={<LiveIndicator />} />
       <WaiterApp
         restaurantId={ctx.restaurant.id}
         menu={menu}

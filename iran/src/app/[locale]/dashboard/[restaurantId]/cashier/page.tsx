@@ -177,6 +177,7 @@ async function Cashier({ params, searchParams }: Props) {
   return (
     <>
       <PageHeader
+        compact
         title={t("cashier.title")}
         description={t("cashier.subtitle")}
         actions={key ? <DeskActions csv={csv} /> : null}

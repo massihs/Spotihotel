@@ -30,6 +30,12 @@
     "theme": {
       "toDark": "Switch to night mode",
       "toLight": "Switch to day mode"
+    },
+    "planNames": {
+      "free": "Free",
+      "starter": "Starter",
+      "professional": "Professional",
+      "enterprise": "Enterprise"
     }
   },
   "landing": {
@@ -1196,7 +1202,8 @@
     "code_invalid": "Wrong code.",
     "code_expired": "The code expired: request a new one.",
     "phone_taken": "This number is linked to another account.",
-    "wrong_password": "The current password is wrong."
+    "wrong_password": "The current password is wrong.",
+    "too_many_photos": "At most {max} photos here."
   },
   "tables": {
     "title": "Tables & QR codes",
@@ -4503,7 +4510,8 @@
       "auditRun": "Run night audit",
       "travellers": "Travellers list (police)",
       "preregistered": "pre-registered",
-      "onlineBooking": "Online booking page"
+      "onlineBooking": "Online booking page",
+      "creditN": "Credit {amount}"
     },
     "planning": {
       "title": "Room planning",
@@ -4644,7 +4652,8 @@
         "status": "Status",
         "total": "Total",
         "balance": "Balance"
-      }
+      },
+      "creditN": "Credit {amount}"
     },
     "card": {
       "roomN": "room {room}",
@@ -4732,7 +4741,8 @@
       "localCurrency": "Hotel currency",
       "rateOf": "rate {rate}",
       "foreignAmount": "Amount in {code}",
-      "converted": "Equals: {amount}"
+      "converted": "Equals: {amount}",
+      "credit": "Guest credit"
     },
     "invoice": {
       "print": "Print",
@@ -4748,7 +4758,8 @@
       "amount": "Amount",
       "totalCharges": "Total",
       "taxLine": "incl. VAT {rate}% on {base}",
-      "balance": "Balance due"
+      "balance": "Balance due",
+      "creditBalance": "Credit balance (owed to guest)"
     },
     "guests": {
       "title": "Guests",
@@ -4826,7 +4837,8 @@
         "minibar": "Minibar",
         "accounts": "Companies & agencies",
         "settings": "Settings",
-        "pricing": "Dynamic pricing"
+        "pricing": "Dynamic pricing",
+        "photos": "Photos"
       },
       "addType": "Add room type",
       "edit": "Edit",
@@ -5071,6 +5083,20 @@
       "rules": "Check-in from 2 pm, check-out before noon. Valuables go in the front desk safe. The guest is liable for damage in the room. By signing, the guest confirms the information above is correct.",
       "guestSignature": "Guest's signature",
       "deskSignature": "Front desk"
+    },
+    "photos": {
+      "intro": "These photos appear on the hotel's online booking page. The first photo of each set is its cover.",
+      "gallery": "Hotel gallery",
+      "galleryHint": "Lobby, façade, restaurant, pool…",
+      "roomHint": "Photos of this room type",
+      "count": "{n} of {max}",
+      "add": "Add photos",
+      "uploading": "Uploading {done} of {of}…",
+      "cover": "Cover",
+      "makeCover": "Make cover",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this photo?",
+      "empty": "Add photos here (JPG, PNG, WebP or HEIC, up to 8 MB)"
     }
   },
   "ledger": {
@@ -5558,7 +5584,18 @@
     "promoInvalid": "This code is not valid.",
     "restricted": "Not available for these arrival or departure dates",
     "metaTitleHotel": "Book a room at {name}",
-    "metaDescription": "Book directly at {name} {city}: see prices and free rooms and book online."
+    "metaDescription": "Book directly at {name} {city}: see prices and free rooms and book online.",
+    "searchTitle": "Dates and guests",
+    "photosN": "{n} photos",
+    "allPhotos": "All photos ({n})",
+    "closePhotos": "Close",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "aboutTitle": "Hotel details",
+    "checkInFrom": "Check-in from",
+    "checkOutUntil": "Check-out until",
+    "mapBalad": "Directions (Balad)",
+    "mapGoogle": "Google Maps"
   },
   "concierge": {
     "title": "Your room",

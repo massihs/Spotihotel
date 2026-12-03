@@ -109,6 +109,28 @@ export const roomTypes = pgTable(
   ],
 );
 
+/**
+ * Photos of the hotel shown on its booking page: the gallery (no room type) and each room type's own.
+ * Files are stored as WebP variants `${storageKey}-{sm|md|lg}.webp`.
+ */
+export const hotelPhotos = pgTable(
+  "hotel_photos",
+  {
+    id: pk(),
+    restaurantId: uuid()
+      .notNull()
+      .references(() => restaurants.id, { onDelete: "cascade" }),
+    roomTypeId: uuid().references(() => roomTypes.id, { onDelete: "cascade" }),
+    storageKey: text().notNull(),
+    width: integer().notNull(),
+    height: integer().notNull(),
+    placeholder: text(),
+    sortOrder: integer().notNull().default(0),
+    ...timestamps,
+  },
+  (t) => [index("hotel_photos_owner_idx").on(t.restaurantId, t.roomTypeId, t.sortOrder)],
+);
+
 /** How a room is sold: room only, breakfast, half board… with a price adjustment on the base rate. */
 export const ratePlans = pgTable(
   "rate_plans",

@@ -2,7 +2,10 @@
 
 import { refresh } from "next/cache";
 import { getLocale } from "next-intl/server";
-import { isAppError } from "@/server/errors";
+import { AppError, isAppError } from "@/server/errors";
+import { enforceRateLimit } from "@/server/infra/rate-limit";
+import { MAX_UPLOAD_BYTES } from "@/server/infra/images";
+import { addHotelPhoto, deleteHotelPhoto, setCoverPhoto } from "@/server/modules/pms/photos";
 import { formatMoney } from "@/lib/money";
 import { db } from "@/server/db/client";
 import { caravanCheckIn, caravanSchema, setCaravan } from "@/server/modules/pms/caravan";
@@ -349,3 +352,33 @@ export const featuresAction = async (rid: string, input: Partial<Features>) =>
     await actionContext(rid, "restaurant.manage");
     return done(await saveFeatures(db, rid, input));
   });
+
+// ─── Booking-page photos ─────────────────────────────────────────────────────
+
+/** Uploads one or several photos (the gallery when no room type), in the order picked. */
+export async function uploadHotelPhotosAction(restaurantId: string, roomTypeId: string | null, fd: FormData) {
+  return runAction(async () => {
+    const ctx = await actionContext(restaurantId, "rates.manage");
+    const files = fd.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0);
+    if (!files.length) throw new AppError("VALIDATION", "image_empty");
+    for (const file of files) {
+      await enforceRateLimit("upload", ctx.user.id);
+      if (file.size > MAX_UPLOAD_BYTES) throw new AppError("VALIDATION", "image_too_large");
+      await addHotelPhoto(db, ctx, roomTypeId, Buffer.from(await file.arrayBuffer()));
+    }
+    refresh();
+  });
+}
+
+export async function hotelPhotoCommandAction(
+  restaurantId: string,
+  photoId: string,
+  command: "cover" | "delete",
+) {
+  return runAction(async () => {
+    const ctx = await actionContext(restaurantId, "rates.manage");
+    if (command === "cover") await setCoverPhoto(db, ctx, photoId);
+    else await deleteHotelPhoto(db, ctx, photoId);
+    refresh();
+  });
+}

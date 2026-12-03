@@ -63,6 +63,7 @@ async function FrontDesk({ params }: Pick<Props, "params">) {
   return (
     <>
       <PageHeader
+        compact
         title={t("title")}
         description={t("subtitle")}
         actions={

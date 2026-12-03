@@ -36,7 +36,7 @@ async function Planning({ params, searchParams }: Props) {
   const base = `/dashboard/${ctx.restaurant.id}/planning`;
   return (
     <>
-      <PageHeader title={t("title")} description={t("subtitle")} />
+      <PageHeader compact title={t("title")} description={t("subtitle")} />
       <LiveRefresh types={["notification.created", "session.closed"]} />
       <PlanningGrid
         restaurantId={ctx.restaurant.id}

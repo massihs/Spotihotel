@@ -30,6 +30,12 @@
     "theme": {
       "toDark": "Passer en mode nuit",
       "toLight": "Passer en mode jour"
+    },
+    "planNames": {
+      "free": "Gratuit",
+      "starter": "Essentiel",
+      "professional": "Professionnel",
+      "enterprise": "Entreprise"
     }
   },
   "landing": {
@@ -1196,7 +1202,8 @@
     "code_invalid": "Code incorrect.",
     "code_expired": "Code expiré : demandez-en un nouveau.",
     "phone_taken": "Ce numéro est lié à un autre compte.",
-    "wrong_password": "Le mot de passe actuel est incorrect."
+    "wrong_password": "Le mot de passe actuel est incorrect.",
+    "too_many_photos": "{max} photos maximum ici."
   },
   "tables": {
     "title": "Tables & QR codes",
@@ -4511,7 +4518,8 @@
       "auditRun": "Clôturer la journée",
       "travellers": "Liste des voyageurs (Amaken)",
       "preregistered": "pré-enregistré",
-      "onlineBooking": "Page de réservation en ligne"
+      "onlineBooking": "Page de réservation en ligne",
+      "creditN": "Avoir {amount}"
     },
     "planning": {
       "title": "Planning des chambres",
@@ -4652,7 +4660,8 @@
         "status": "Statut",
         "total": "Total",
         "balance": "Solde"
-      }
+      },
+      "creditN": "Avoir {amount}"
     },
     "card": {
       "roomN": "chambre {room}",
@@ -4740,7 +4749,8 @@
       "localCurrency": "Monnaie de l'hôtel",
       "rateOf": "taux {rate}",
       "foreignAmount": "Montant en {code}",
-      "converted": "Contre-valeur : {amount}"
+      "converted": "Contre-valeur : {amount}",
+      "credit": "Avoir du client"
     },
     "invoice": {
       "print": "Imprimer",
@@ -4756,7 +4766,8 @@
       "amount": "Montant TTC",
       "totalCharges": "Total TTC",
       "taxLine": "dont TVA {rate} % sur {base}",
-      "balance": "Reste à payer"
+      "balance": "Reste à payer",
+      "creditBalance": "Solde créditeur (dû au client)"
     },
     "guests": {
       "title": "Clients",
@@ -4834,7 +4845,8 @@
         "minibar": "Minibar",
         "accounts": "Sociétés & agences",
         "settings": "Réglages",
-        "pricing": "Tarification dynamique"
+        "pricing": "Tarification dynamique",
+        "photos": "Photos"
       },
       "addType": "Ajouter un type",
       "edit": "Modifier",
@@ -5079,6 +5091,20 @@
       "rules": "Arrivée à partir de 14 h, départ avant 12 h. Les objets de valeur se déposent au coffre de la réception. Le client répond des dégâts causés dans sa chambre. En signant, il confirme l'exactitude des informations ci-dessus.",
       "guestSignature": "Signature du client",
       "deskSignature": "Réception"
+    },
+    "photos": {
+      "intro": "Ces photos s'affichent sur la page de réservation en ligne de l'hôtel. La première de chaque série sert de couverture.",
+      "gallery": "Galerie de l'hôtel",
+      "galleryHint": "Hall, façade, restaurant, piscine…",
+      "roomHint": "Photos de ce type de chambre",
+      "count": "{n} sur {max}",
+      "add": "Ajouter des photos",
+      "uploading": "Envoi {done} sur {of}…",
+      "cover": "Couverture",
+      "makeCover": "Mettre en couverture",
+      "delete": "Supprimer",
+      "deleteConfirm": "Supprimer cette photo ?",
+      "empty": "Ajoutez des photos ici (JPG, PNG, WebP ou HEIC, 8 Mo max)"
     }
   },
   "ledger": {
@@ -5566,7 +5592,18 @@
     "promoInvalid": "Ce code n'est pas valable.",
     "restricted": "Pas disponible pour ces dates d'arrivée ou de départ",
     "metaTitleHotel": "Réserver une chambre à {name}",
-    "metaDescription": "Réservez en direct à {name} {city} : prix et chambres libres, réservation en ligne."
+    "metaDescription": "Réservez en direct à {name} {city} : prix et chambres libres, réservation en ligne.",
+    "searchTitle": "Dates et voyageurs",
+    "photosN": "{n} photos",
+    "allPhotos": "Toutes les photos ({n})",
+    "closePhotos": "Fermer",
+    "prevPhoto": "Photo précédente",
+    "nextPhoto": "Photo suivante",
+    "aboutTitle": "Infos pratiques",
+    "checkInFrom": "Arrivée dès",
+    "checkOutUntil": "Départ avant",
+    "mapBalad": "Itinéraire (Balad)",
+    "mapGoogle": "Google Maps"
   },
   "concierge": {
     "title": "Votre chambre",

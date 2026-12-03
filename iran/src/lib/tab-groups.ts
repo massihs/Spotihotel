@@ -50,7 +50,7 @@ export const TAB_GROUPS = {
     { key: "analysis", icon: "chart", tabs: ["reports", "settings"] },
   ],
   hotel: [
-    { key: "rooms", icon: "bed", tabs: ["types", "rooms"] },
+    { key: "rooms", icon: "bed", tabs: ["types", "rooms", "photos"] },
     { key: "prices", icon: "tag", tabs: ["plans", "rates", "pricing"] },
     { key: "services", icon: "sparkles", tabs: ["services", "minibar"] },
     { key: "admin", icon: "settings", tabs: ["accounts", "settings"] },

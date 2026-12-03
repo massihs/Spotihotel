@@ -38,6 +38,9 @@ export async function onlineHotel(db: DbOrTx, slug: string) {
       email: restaurants.email,
       addressLine1: restaurants.addressLine1,
       city: restaurants.city,
+      tagline: restaurants.tagline,
+      latitude: restaurants.latitude,
+      longitude: restaurants.longitude,
     })
     .from(restaurants)
     .where(

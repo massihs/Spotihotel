@@ -164,7 +164,10 @@ export function FrontDeskBoard({
             <div className="min-w-0 flex-1">
               {name(s)}
               <p className="text-xs text-fg-muted">
-                {t("until", { day: day(s.departure) })} | {money(s.balanceCents)}
+                {t("until", { day: day(s.departure) })} |{" "}
+                {s.balanceCents < 0
+                  ? t("creditN", { amount: money(-s.balanceCents) })
+                  : money(s.balanceCents)}
               </p>
             </div>
           </li>

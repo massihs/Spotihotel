@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { Headset, MessageCircle, X } from "@/components/icons";
@@ -36,6 +37,7 @@ function Launcher({
   unread,
   className,
   icon,
+  inline = false,
 }: {
   title: string;
   agentLabel: string;
@@ -47,6 +49,8 @@ function Launcher({
   unread: () => Promise<number>;
   className?: string;
   icon: React.ReactNode;
+  /** The button sits in a toolbar (the dashboard's top bar) instead of floating over the page. */
+  inline?: boolean;
 }) {
   const t = useTranslations("support");
   const [open, setOpen] = useState(false);
@@ -104,7 +108,9 @@ function Launcher({
           aria-label={title}
           title={title}
           className={cn(
-            "k-cut k-oct fixed z-40 grid size-13 place-items-center bg-brand-700 text-white shadow-[var(--shadow-card)] transition hover:scale-105 hover:bg-brand-800 print:hidden",
+            inline
+              ? "relative print:hidden"
+              : "k-cut k-oct fixed z-40 grid size-13 place-items-center bg-brand-700 text-white shadow-[var(--shadow-card)] transition hover:scale-105 hover:bg-brand-800 print:hidden",
             className,
           )}
         >
@@ -116,49 +122,53 @@ function Launcher({
           ) : null}
         </button>
       ) : (
-        <section
-          role="dialog"
-          aria-label={title}
-          className="fixed inset-x-0 bottom-0 z-50 flex h-[min(85dvh,640px)] flex-col overflow-hidden rounded-t-3xl border border-border bg-bg shadow-[var(--shadow-card)] sm:inset-x-auto sm:end-5 sm:bottom-5 sm:w-[400px] sm:rounded-3xl print:hidden"
-        >
-          <header className="flex items-center gap-3 bg-ink px-4 py-3 text-ink-fg">
-            <span className="k-cut k-oct grid size-9 place-items-center bg-white/15" aria-hidden="true">
-              {icon}
-            </span>
-            <div className="min-w-0 flex-1">
-              <h2 className="text-sm font-bold">{title}</h2>
-              <p className="text-[11px] opacity-75">
-                {conv?.thread.status === "open" ? t("withPerson", { who: agentLabel }) : t("withAssistant")}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label={t("close")}
-              className="k-cut k-oct grid size-9 place-items-center hover:bg-white/15"
-            >
-              <X className="size-5" aria-hidden="true" />
-            </button>
-          </header>
-          <ChatThread
-            className="flex-1"
-            messages={conv?.messages ?? []}
-            me="requester"
-            status={conv?.thread.status ?? "bot"}
-            welcome={welcome}
-            suggestions={suggestions}
-            agentLabel={agentLabel}
-            onSend={async (fd) => after(await send(fd))}
-            onFeedback={async (c, s) => after(await feedback(c, s))}
-          />
-        </section>
+        // On <body>: a toolbar with a backdrop blur would otherwise become the panel's frame.
+        createPortal(
+          <section
+            role="dialog"
+            aria-label={title}
+            className="fixed inset-x-0 bottom-0 z-50 flex h-[min(85dvh,640px)] flex-col overflow-hidden rounded-t-3xl border border-border bg-bg shadow-[var(--shadow-card)] sm:inset-x-auto sm:end-5 sm:bottom-5 sm:w-[400px] sm:rounded-3xl print:hidden"
+          >
+            <header className="flex items-center gap-3 bg-ink px-4 py-3 text-ink-fg">
+              <span className="k-cut k-oct grid size-9 place-items-center bg-white/15" aria-hidden="true">
+                {icon}
+              </span>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-sm font-bold">{title}</h2>
+                <p className="text-[11px] opacity-75">
+                  {conv?.thread.status === "open" ? t("withPerson", { who: agentLabel }) : t("withAssistant")}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label={t("close")}
+                className="k-cut k-oct grid size-9 place-items-center hover:bg-white/15"
+              >
+                <X className="size-5" aria-hidden="true" />
+              </button>
+            </header>
+            <ChatThread
+              className="flex-1"
+              messages={conv?.messages ?? []}
+              me="requester"
+              status={conv?.thread.status ?? "bot"}
+              welcome={welcome}
+              suggestions={suggestions}
+              agentLabel={agentLabel}
+              onSend={async (fd) => after(await send(fd))}
+              onFeedback={async (c, s) => after(await feedback(c, s))}
+            />
+          </section>,
+          document.body,
+        )
       )}
     </>
   );
 }
 
 /** Hotel / restaurant staff ↔ the Spotihotel team, on every dashboard page. */
-export function StaffSupport({ restaurantId }: { restaurantId: string }) {
+export function StaffSupport({ restaurantId, className }: { restaurantId: string; className?: string }) {
   const t = useTranslations("support");
   const rid = restaurantId;
   const load = useCallback(() => staffConversationAction(rid) as Promise<Res<Conv>>, [rid]);
@@ -176,8 +186,10 @@ export function StaffSupport({ restaurantId }: { restaurantId: string }) {
       send={(fd) => staffSendAction(rid, fd) as Promise<Res<Conv>>}
       feedback={(c, s) => staffFeedbackAction(rid, c, s) as Promise<Res<Conv>>}
       unread={unread}
-      className="end-4 bottom-20 lg:end-6 lg:bottom-6"
-      icon={<Headset className="size-6" aria-hidden="true" />}
+      // In the top bar, beside the alerts: never over the page's content.
+      inline
+      className={className}
+      icon={<Headset className="size-4" aria-hidden="true" />}
     />
   );
 }

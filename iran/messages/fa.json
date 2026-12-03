@@ -30,6 +30,12 @@
     "theme": {
       "toDark": "حالت شب",
       "toLight": "حالت روز"
+    },
+    "planNames": {
+      "free": "رایگان",
+      "starter": "پایه",
+      "professional": "حرفه‌ای",
+      "enterprise": "سازمانی"
     }
   },
   "landing": {
@@ -1196,7 +1202,8 @@
     "code_invalid": "کد اشتباه است.",
     "code_expired": "کد منقضی شده است؛ کد جدید بگیرید.",
     "phone_taken": "این شماره به حساب دیگری متصل است.",
-    "wrong_password": "رمز عبور فعلی اشتباه است."
+    "wrong_password": "رمز عبور فعلی اشتباه است.",
+    "too_many_photos": "حداکثر {max} عکس در این بخش."
   },
   "tables": {
     "title": "میزها و کدهای QR",
@@ -4503,7 +4510,8 @@
       "auditRun": "بستن روز",
       "travellers": "فهرست مسافران (اماکن)",
       "preregistered": "پیش‌پذیرش‌شده",
-      "onlineBooking": "صفحه رزرو آنلاین"
+      "onlineBooking": "صفحه رزرو آنلاین",
+      "creditN": "اعتبار {amount}"
     },
     "planning": {
       "title": "جدول اتاق‌ها",
@@ -4644,7 +4652,8 @@
         "status": "وضعیت",
         "total": "جمع",
         "balance": "مانده"
-      }
+      },
+      "creditN": "اعتبار {amount}"
     },
     "card": {
       "roomN": "اتاق {room}",
@@ -4732,7 +4741,8 @@
       "localCurrency": "پول هتل",
       "rateOf": "نرخ {rate}",
       "foreignAmount": "مبلغ به {code}",
-      "converted": "معادل: {amount}"
+      "converted": "معادل: {amount}",
+      "credit": "اعتبار مهمان"
     },
     "invoice": {
       "print": "چاپ",
@@ -4748,7 +4758,8 @@
       "amount": "مبلغ",
       "totalCharges": "جمع کل",
       "taxLine": "شامل مالیات {rate}٪ بر {base}",
-      "balance": "مانده قابل پرداخت"
+      "balance": "مانده قابل پرداخت",
+      "creditBalance": "بستانکار (اعتبار مهمان)"
     },
     "guests": {
       "title": "مهمانان",
@@ -4826,7 +4837,8 @@
         "minibar": "مینی‌بار",
         "accounts": "شرکت‌ها و آژانس‌ها",
         "settings": "تنظیمات",
-        "pricing": "قیمت‌گذاری پویا"
+        "pricing": "قیمت‌گذاری پویا",
+        "photos": "عکس‌ها"
       },
       "addType": "افزودن نوع اتاق",
       "edit": "ویرایش",
@@ -5071,6 +5083,20 @@
       "rules": "ساعت تحویل اتاق ۱۴ و ساعت تخلیه ۱۲ است. اشیای قیمتی را به صندوق امانات پذیرش بسپارید. مسئولیت خسارت وارده به اتاق با مهمان است. مهمان با امضای این برگه صحت اطلاعات بالا را تأیید می‌کند.",
       "guestSignature": "امضای مهمان",
       "deskSignature": "مسئول پذیرش"
+    },
+    "photos": {
+      "intro": "این عکس‌ها در صفحهٔ رزرو آنلاین هتل نمایش داده می‌شوند. عکس اول هر بخش، عکس کاور است.",
+      "gallery": "گالری هتل",
+      "galleryHint": "لابی، نما، رستوران، استخر…",
+      "roomHint": "عکس‌های این نوع اتاق",
+      "count": "{n} از {max}",
+      "add": "افزودن عکس",
+      "uploading": "بارگذاری {done} از {of}…",
+      "cover": "کاور",
+      "makeCover": "کاور کن",
+      "delete": "حذف",
+      "deleteConfirm": "این عکس حذف شود؟",
+      "empty": "عکس‌ها را اینجا اضافه کنید (JPG، PNG، WebP یا HEIC، تا ۸ مگابایت)"
     }
   },
   "ledger": {
@@ -5558,7 +5584,18 @@
     "promoInvalid": "این کد معتبر نیست.",
     "restricted": "برای این تاریخ ورود یا خروج در دسترس نیست",
     "metaTitleHotel": "رزرو اتاق در {name}",
-    "metaDescription": "رزرو مستقیم اتاق در {name} {city}: قیمت‌ها و اتاق‌های خالی را ببینید و آنلاین رزرو کنید."
+    "metaDescription": "رزرو مستقیم اتاق در {name} {city}: قیمت‌ها و اتاق‌های خالی را ببینید و آنلاین رزرو کنید.",
+    "searchTitle": "تاریخ و مسافران",
+    "photosN": "{n} عکس",
+    "allPhotos": "همهٔ عکس‌ها ({n})",
+    "closePhotos": "بستن",
+    "prevPhoto": "عکس قبلی",
+    "nextPhoto": "عکس بعدی",
+    "aboutTitle": "اطلاعات هتل",
+    "checkInFrom": "ورود از ساعت",
+    "checkOutUntil": "خروج تا ساعت",
+    "mapBalad": "مسیریابی با بلد",
+    "mapGoogle": "گوگل‌مپ"
   },
   "concierge": {
     "title": "اتاق شما",

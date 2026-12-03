@@ -72,6 +72,7 @@ async function Orders({ params, searchParams }: Pick<Props, "params" | "searchPa
         types={["order.created", "order.accepted", "order.updated", "session.opened", "session.closed"]}
       />
       <PageHeader
+        compact
         title={t("title")}
         description={t("subtitle")}
         actions={can(ctx, "orders.update_status") ? <TillAutoPrint restaurantId={ctx.restaurant.id} /> : null}

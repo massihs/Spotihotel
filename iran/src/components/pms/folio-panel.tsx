@@ -138,7 +138,15 @@ export function FolioPanel({
                 f.balanceCents > 0 ? "text-danger" : f.balanceCents < 0 ? "text-info" : "text-success",
               )}
             >
-              {money(f.balanceCents)}
+              {f.balanceCents < 0 ? (
+                // Paid more than charged (a deposit, an advance): the hotel owes the guest, never "−X due".
+                <span className="flex flex-col items-end leading-tight">
+                  <span className="text-xs font-semibold">{t("credit")}</span>
+                  {money(-f.balanceCents)}
+                </span>
+              ) : (
+                money(f.balanceCents)
+              )}
             </p>
           </header>
           <div className="overflow-x-auto">

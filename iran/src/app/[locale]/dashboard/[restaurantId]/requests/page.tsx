@@ -44,7 +44,7 @@ async function Requests({ params, searchParams }: Pick<Props, "params" | "search
   );
   return (
     <>
-      <PageHeader title={t("title")} description={t("subtitle")} />
+      <PageHeader compact title={t("title")} description={t("subtitle")} />
       <nav className="seg mb-5 print:hidden" aria-label={t("title")}>
         {(["board", ...(manage ? ["services"] : [])] as const).map((k) => (
           <Link

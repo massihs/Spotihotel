@@ -261,6 +261,7 @@ export function PageHeader({
   actions,
   meta,
   icon,
+  compact = false,
 }: {
   title: ReactNode;
   description?: ReactNode;
@@ -268,7 +269,40 @@ export function PageHeader({
   meta?: ReactNode;
   /** Replaces the section's icon (false: none). */
   icon?: ReactNode | false;
+  /**
+   * Work screens used all day (front desk, housekeeping, orders…): one slim row, so the work starts
+   * at the top of the screen; the description only from laptops up.
+   */
+  compact?: boolean;
 }) {
+  if (compact)
+    return (
+      <div className="page-hero relative isolate mb-4 overflow-hidden rounded-2xl border border-border bg-surface px-4 py-3 shadow-[var(--shadow-card)] sm:px-5 lg:mb-5 print:mb-4 print:border-0 print:p-0 print:shadow-none">
+        <div className="relative flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="hidden sm:block print:hidden [&>*]:size-10!">
+              {icon === false ? null : (icon ?? <PageIcon />)}
+            </span>
+            <div className="min-w-0">
+              {meta ? (
+                <div className="mb-1 flex flex-wrap items-center gap-2 text-[12.5px]">{meta}</div>
+              ) : null}
+              <h1 className="title-ink text-xl leading-tight font-extrabold sm:text-[22px]">{title}</h1>
+              {description ? (
+                <p className="mt-0.5 hidden max-w-3xl text-[13px] leading-5 text-fg-muted lg:line-clamp-1">
+                  {description}
+                </p>
+              ) : null}
+            </div>
+          </div>
+          {actions ? (
+            <div className="flex items-center gap-2 max-sm:-mx-4 max-sm:w-[calc(100%+2rem)] max-sm:[scrollbar-width:none] max-sm:overflow-x-auto max-sm:px-4 sm:flex-wrap print:hidden max-sm:[&>*]:shrink-0">
+              {actions}
+            </div>
+          ) : null}
+        </div>
+      </div>
+    );
   return (
     <div className="page-hero relative isolate mb-5 overflow-hidden rounded-2xl border border-border bg-surface px-4 pt-4 pb-6 shadow-[var(--shadow-card)] sm:px-6 sm:pt-5 sm:pb-7 lg:mb-7 print:mb-4 print:border-0 print:p-0 print:shadow-none">
       <span

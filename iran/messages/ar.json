@@ -30,6 +30,12 @@
     "theme": {
       "toDark": "الوضع الليلي",
       "toLight": "الوضع النهاري"
+    },
+    "planNames": {
+      "free": "مجاني",
+      "starter": "أساسي",
+      "professional": "احترافي",
+      "enterprise": "مؤسسات"
     }
   },
   "landing": {
@@ -1196,7 +1202,8 @@
     "code_invalid": "الرمز غير صحيح.",
     "code_expired": "انتهت صلاحية الرمز؛ اطلب رمزًا جديدًا.",
     "phone_taken": "هذا الرقم مرتبط بحساب آخر.",
-    "wrong_password": "كلمة المرور الحالية غير صحيحة."
+    "wrong_password": "كلمة المرور الحالية غير صحيحة.",
+    "too_many_photos": "{max} صور كحد أقصى هنا."
   },
   "tables": {
     "title": "الطاولات ورموز QR",
@@ -4503,7 +4510,8 @@
       "auditRun": "إغلاق اليوم",
       "travellers": "قائمة النزلاء (الشرطة)",
       "preregistered": "مسجل مسبقًا",
-      "onlineBooking": "صفحة الحجز عبر الإنترنت"
+      "onlineBooking": "صفحة الحجز عبر الإنترنت",
+      "creditN": "رصيد {amount}"
     },
     "planning": {
       "title": "مخطط الغرف",
@@ -4644,7 +4652,8 @@
         "status": "الحالة",
         "total": "الإجمالي",
         "balance": "الرصيد"
-      }
+      },
+      "creditN": "رصيد {amount}"
     },
     "card": {
       "roomN": "غرفة {room}",
@@ -4732,7 +4741,8 @@
       "localCurrency": "عملة الفندق",
       "rateOf": "السعر {rate}",
       "foreignAmount": "المبلغ بـ {code}",
-      "converted": "يعادل: {amount}"
+      "converted": "يعادل: {amount}",
+      "credit": "رصيد الضيف"
     },
     "invoice": {
       "print": "طباعة",
@@ -4748,7 +4758,8 @@
       "amount": "المبلغ",
       "totalCharges": "الإجمالي",
       "taxLine": "منها ضريبة {rate}٪ على {base}",
-      "balance": "المبلغ المستحق"
+      "balance": "المبلغ المستحق",
+      "creditBalance": "رصيد دائن (مستحق للضيف)"
     },
     "guests": {
       "title": "النزلاء",
@@ -4826,7 +4837,8 @@
         "minibar": "الميني بار",
         "accounts": "الشركات والوكالات",
         "settings": "الإعدادات",
-        "pricing": "التسعير الديناميكي"
+        "pricing": "التسعير الديناميكي",
+        "photos": "الصور"
       },
       "addType": "إضافة نوع",
       "edit": "تعديل",
@@ -5071,6 +5083,20 @@
       "rules": "الدخول من الساعة 14 والمغادرة قبل 12. تُودع الأشياء الثمينة في خزنة الاستقبال. النزيل مسؤول عن أي ضرر في الغرفة. بالتوقيع يؤكد النزيل صحة البيانات أعلاه.",
       "guestSignature": "توقيع النزيل",
       "deskSignature": "موظف الاستقبال"
+    },
+    "photos": {
+      "intro": "تظهر هذه الصور في صفحة الحجز الإلكتروني للفندق. الصورة الأولى في كل قسم هي الغلاف.",
+      "gallery": "معرض الفندق",
+      "galleryHint": "الردهة، الواجهة، المطعم، المسبح…",
+      "roomHint": "صور هذا النوع من الغرف",
+      "count": "{n} من {max}",
+      "add": "إضافة صور",
+      "uploading": "رفع {done} من {of}…",
+      "cover": "غلاف",
+      "makeCover": "اجعلها غلافًا",
+      "delete": "حذف",
+      "deleteConfirm": "حذف هذه الصورة؟",
+      "empty": "أضف الصور هنا (JPG أو PNG أو WebP أو HEIC، حتى ٨ ميغابايت)"
     }
   },
   "ledger": {
@@ -5558,7 +5584,18 @@
     "promoInvalid": "هذا الرمز غير صالح.",
     "restricted": "غير متاح لتواريخ الوصول أو المغادرة هذه",
     "metaTitleHotel": "احجز غرفة في {name}",
-    "metaDescription": "احجز مباشرة في {name} {city}: اطّلع على الأسعار والغرف المتاحة واحجز عبر الإنترنت."
+    "metaDescription": "احجز مباشرة في {name} {city}: اطّلع على الأسعار والغرف المتاحة واحجز عبر الإنترنت.",
+    "searchTitle": "التواريخ والضيوف",
+    "photosN": "{n} صور",
+    "allPhotos": "كل الصور ({n})",
+    "closePhotos": "إغلاق",
+    "prevPhoto": "الصورة السابقة",
+    "nextPhoto": "الصورة التالية",
+    "aboutTitle": "معلومات الفندق",
+    "checkInFrom": "الدخول من الساعة",
+    "checkOutUntil": "الخروج حتى الساعة",
+    "mapBalad": "الاتجاهات (بلد)",
+    "mapGoogle": "خرائط جوجل"
   },
   "concierge": {
     "title": "غرفتك",

@@ -752,6 +752,7 @@ async function RestaurantShell({
                 <Shield className="size-4" aria-hidden="true" />
               </Link>
             ) : null}
+            <StaffSupport restaurantId={ctx.restaurant.id} className={TOOL_BUTTON} />
             <OrderAlerts
               restaurantId={ctx.restaurant.id}
               newOrders={newOrders}
@@ -790,7 +791,6 @@ async function RestaurantShell({
         {notice ? <SubscriptionBanner restaurantId={ctx.restaurant.id} notice={notice} /> : null}
         {children}
         {hotel ? <CheckInHost /> : null}
-        <StaffSupport restaurantId={ctx.restaurant.id} />
       </AppShell>
     </LiveProvider>
   );

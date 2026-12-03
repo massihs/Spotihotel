@@ -140,9 +140,11 @@ async function Stays({ params, searchParams }: Props) {
                 </td>
                 <td className="px-4 py-2.5 text-end tabular-nums">{money(s.totalCents)}</td>
                 <td
-                  className={`px-4 py-2.5 text-end font-semibold tabular-nums ${s.balanceCents > 0 ? "text-danger" : ""}`}
+                  className={`px-4 py-2.5 text-end font-semibold tabular-nums ${s.balanceCents > 0 ? "text-danger" : s.balanceCents < 0 ? "text-info" : ""}`}
                 >
-                  {money(s.balanceCents)}
+                  {s.balanceCents < 0
+                    ? t("creditN", { amount: money(-s.balanceCents) })
+                    : money(s.balanceCents)}
                 </td>
               </tr>
             ))}

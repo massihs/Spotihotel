@@ -1,3 +1,4 @@
+import { planLabel } from "@/lib/plan-name";
 import { Check, CreditCard, FileText, Smartphone } from "@/components/icons";
 import type { Metadata } from "next";
 import { connection } from "next/server";
@@ -63,9 +64,10 @@ export default async function PricingPage({ params }: Props) {
 async function Plans() {
   // Plans live in the database (Admin > Plans): read at request time.
   await connection();
-  const [t, tb, locale, plans] = await Promise.all([
+  const [t, tb, tc, locale, plans] = await Promise.all([
     getTranslations("pricing"),
     getTranslations("billing"),
+    getTranslations("common"),
     getLocale(),
     listPublicPlans(db),
   ]);
@@ -100,7 +102,7 @@ async function Plans() {
                 />
               ) : null}
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-xl font-bold">{p.name}</h2>
+                <h2 className="text-xl font-bold">{planLabel(tc, p.code, p.name)}</h2>
                 {hot ? (
                   <span className="k-cut k-sm bg-accent px-2.5 py-0.5 text-xs font-bold text-accent-fg">
                     {t("popular")}

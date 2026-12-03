@@ -55,6 +55,7 @@ async function Floor({ params }: { params: Params }) {
     <>
       <LiveRefresh types={["order.created", "order.updated", "session.opened", "session.closed"]} />
       <PageHeader
+        compact
         title={t("title")}
         description={t("summary", {
           free: count("free"),

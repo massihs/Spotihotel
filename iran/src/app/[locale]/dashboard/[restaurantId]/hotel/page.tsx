@@ -28,10 +28,13 @@ import { listMinibar } from "@/server/modules/pms/minibar";
 import { listAccounts } from "@/server/modules/pms/guests";
 import { accountBalance } from "@/server/modules/pms/folios";
 import { addDays, isDay } from "@/server/modules/pms/calc";
+import { listHotelPhotos, MAX_GALLERY_PHOTOS, MAX_ROOM_PHOTOS } from "@/server/modules/pms/photos";
+import { HotelPhotosPanel } from "@/components/pms/hotel-photos";
 
 const TABS = [
   "types",
   "rooms",
+  "photos",
   "plans",
   "rates",
   "pricing",
@@ -91,6 +94,17 @@ async function HotelSetup({ params, searchParams }: Props) {
           {t("manageRooms")}
         </Link>
       </div>
+    );
+  } else if (tab === "photos") {
+    const [{ types }, photos] = await Promise.all([roomTypesWithCounts(db, rid), listHotelPhotos(db, rid)]);
+    body = (
+      <HotelPhotosPanel
+        restaurantId={rid}
+        gallery={photos.gallery}
+        types={types.map((x) => ({ id: x.id, name: x.name, photos: photos.byType[x.id] ?? [] }))}
+        maxGallery={MAX_GALLERY_PHOTOS}
+        maxRoom={MAX_ROOM_PHOTOS}
+      />
     );
   } else if (tab === "plans") {
     body = <RatePlansPanel restaurantId={rid} currency={currency} plans={await listRatePlans(db, rid)} />;

@@ -138,8 +138,8 @@ async function FolioPrint({ params }: Pick<Props, "params">) {
           </p>
         ))}
         <p className="flex justify-between border-t border-black/40 pt-2 text-lg font-bold">
-          <span>{t("balance")}</span>
-          <span className="tabular-nums">{money(folio.balanceCents)}</span>
+          <span>{folio.balanceCents < 0 ? t("creditBalance") : t("balance")}</span>
+          <span className="tabular-nums">{money(Math.abs(folio.balanceCents))}</span>
         </p>
       </div>
       {hotel?.legalNotice ? (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { planLabel } from "@/lib/plan-name";
 import { useState, useTransition } from "react";
 import { Check } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,7 @@ export function Checkout({
 }) {
   const t = useTranslations("billing");
   const te = useTranslations();
+  const tc = useTranslations("common");
   const locale = useLocale();
   const [plan, setPlan] = useState(
     currentPlan && plans.some((p) => p.code === currentPlan) ? currentPlan : plans[0]?.code,
@@ -59,7 +61,7 @@ export function Checkout({
             )}
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="text-lg font-bold">{p.name}</p>
+              <p className="text-lg font-bold">{planLabel(tc, p.code, p.name)}</p>
               {plan === p.code ? <Check className="size-5 text-accent" aria-hidden="true" /> : null}
             </div>
             <p className="mt-1 text-sm">

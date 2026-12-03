@@ -1,3 +1,4 @@
+import { deleteRoomTypePhotos } from "./photos";
 import { and, asc, eq, gte, inArray, isNull, lte, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Database, DbOrTx } from "@/server/db/client";
@@ -203,6 +204,8 @@ export async function deleteRoomType(db: Database, ctx: RestaurantContext, id: s
       .set({ roomTypeId: null })
       .where(and(eq(diningTables.restaurantId, ctx.restaurant.id), eq(diningTables.roomTypeId, id)));
   });
+  // A deleted type is never shown again: its photos (and their files) go.
+  await deleteRoomTypePhotos(db, ctx.restaurant.id, [id]);
 }
 
 /** Sets the type of some rooms (the setup screen assigns several at once). */
