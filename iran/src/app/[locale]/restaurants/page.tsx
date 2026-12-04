@@ -28,16 +28,8 @@ type Props = PageProps<"/[locale]/restaurants">;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const [t, listed] = await Promise.all([
-    getTranslations({ locale, namespace: "directory" }),
-    getDirectory(),
-  ]);
-  return {
-    title: { absolute: t("metaTitle") },
-    description: t("metaDescription"),
-    // An empty guide is not a page worth finding on a search engine.
-    ...(listed.length ? {} : { robots: { index: false } }),
-  };
+  const t = await getTranslations({ locale, namespace: "directory" });
+  return { title: { absolute: t("metaTitle") }, description: t("metaDescription") };
 }
 
 export default async function RestaurantsPage({ params, searchParams }: Props) {
