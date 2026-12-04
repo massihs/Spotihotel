@@ -53,7 +53,8 @@
       "restaurants": "Restaurants",
       "account": "Mon compte",
       "contact": "Nous contacter",
-      "pricing": "Tarifs"
+      "pricing": "Tarifs",
+      "videos": "Vidéos"
     },
     "trust": {
       "noApp": "Aucune appli à installer",
@@ -6824,5 +6825,35 @@
     "passwordChanged": "Mot de passe modifié.",
     "reminder": "Vérifiez votre mobile pour pouvoir réinitialiser votre mot de passe par SMS en cas d'oubli.",
     "reminderCta": "Ajouter mon mobile"
+  },
+  "videos": {
+    "metaTitle": "Vidéos — Spotihotel",
+    "eyebrow": "Vidéos",
+    "title": "Spotihotel en action",
+    "subtitle": "Tout le logiciel en moins de trois minutes : réservation et réception, restaurants, comptabilité et moteur de réservation en ligne.",
+    "film": {
+      "title": "Spotihotel, la visite complète",
+      "meta": "2 min 17 · sans voix",
+      "body": "Choisissez un chapitre dans la liste pour lancer le film à ce moment. Les écrans viennent du vrai logiciel et d'un hôtel de démonstration."
+    },
+    "ctaSignup": "Créer mon hôtel",
+    "ctaDemo": "Essayer la démo",
+    "chapters": {
+      "dashboard": "Tableau de bord",
+      "planning": "Planning des chambres",
+      "booking": "Nouvelle réservation",
+      "folio": "Facture et paiement",
+      "frontdesk": "Réception",
+      "housekeeping": "Ménage et demandes",
+      "guest": "QR de chambre du client",
+      "restaurants": "Restaurants et café",
+      "accounting": "Comptabilité",
+      "owner": "Œil du propriétaire et rapports",
+      "shield": "Bouclier rial et prévisions",
+      "engine": "Moteur de réservation",
+      "services": "Services de l'hôtel",
+      "chain": "Groupes d'hôtels et équipe",
+      "iran": "Conçu pour l'Iran"
+    }
   }
 }

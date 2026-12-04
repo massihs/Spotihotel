@@ -49,7 +49,8 @@
       "restaurants": "Restaurants",
       "account": "My account",
       "contact": "Contact us",
-      "pricing": "Pricing"
+      "pricing": "Pricing",
+      "videos": "Videos"
     },
     "badge": "The hotel PMS built for Iran",
     "subtitle": "Express booking, guided check-in with the police register, a drag-and-drop room chart, commission-free online booking, in-room QR, restaurants and cafés, spa and accounting: one platform, Persian calendar included.",
@@ -6816,5 +6817,35 @@
     "passwordChanged": "Password changed.",
     "reminder": "Verify your mobile number so you can reset your password by SMS if you forget it.",
     "reminderCta": "Add mobile"
+  },
+  "videos": {
+    "metaTitle": "Videos — Spotihotel",
+    "eyebrow": "Videos",
+    "title": "See Spotihotel in action",
+    "subtitle": "Every part of the software in under three minutes: bookings and front desk, restaurants, accounting and the online booking engine.",
+    "film": {
+      "title": "Spotihotel, the complete tour",
+      "meta": "2 min 17 s · no narration",
+      "body": "Pick a chapter in the list to play the film from that moment. Screens come from the real software and a sample hotel."
+    },
+    "ctaSignup": "Create my hotel",
+    "ctaDemo": "Try the demo",
+    "chapters": {
+      "dashboard": "Dashboard",
+      "planning": "Room planning",
+      "booking": "New booking",
+      "folio": "Folio and payment",
+      "frontdesk": "Front desk",
+      "housekeeping": "Housekeeping and requests",
+      "guest": "Guest room QR",
+      "restaurants": "Restaurants and café",
+      "accounting": "Accounting",
+      "owner": "Owner's eye and reports",
+      "shield": "Rial shield and forecast",
+      "engine": "Online booking engine",
+      "services": "Hotel services",
+      "chain": "Hotel groups and team",
+      "iran": "Built for Iran"
+    }
   }
 }
