@@ -485,6 +485,17 @@
           "them": "Nouvelle version payante, installation à la main"
         }
       }
+    },
+    "subtitleShort": "Réservations, réception, restaurants et comptabilité de votre hôtel, dans une seule application web.",
+    "ctaVideo": "Vidéo de 2 minutes",
+    "heroShotAlt": "Tableau de bord Spotihotel : occupation, arrivées et départs du jour",
+    "guestShotAlt": "La page chambre du client via QR : room service, minibar, spa et facture",
+    "film": {
+      "eyebrow": "Vidéo",
+      "title": "Spotihotel en 2 minutes",
+      "subtitle": "Tout le logiciel, de la réservation au moteur de réservation en ligne, avec de vrais écrans.",
+      "duration": "2 min 17",
+      "more": "Chapitres et autres vidéos →"
     }
   },
   "auth": {

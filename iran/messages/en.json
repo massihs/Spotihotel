@@ -485,6 +485,17 @@
           "them": "Paid new versions, installed by hand"
         }
       }
+    },
+    "subtitleShort": "Bookings, front desk, restaurants and accounting for your hotel, in one web app.",
+    "ctaVideo": "2-minute video",
+    "heroShotAlt": "Spotihotel dashboard: tonight's occupancy, arrivals and departures",
+    "guestShotAlt": "The guest's room page from the QR code: room service, minibar, spa and bill",
+    "film": {
+      "eyebrow": "Video",
+      "title": "See Spotihotel in 2 minutes",
+      "subtitle": "Every part of the software, from bookings to the online booking engine, with real screens.",
+      "duration": "2 min 17 s",
+      "more": "Chapters and more videos →"
     }
   },
   "auth": {

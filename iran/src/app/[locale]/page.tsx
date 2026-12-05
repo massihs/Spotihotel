@@ -8,7 +8,6 @@ import {
   Calculator,
   Check,
   ChevronDown,
-  ConciergeBell,
   CreditCard,
   Flower2,
   Globe,
@@ -19,16 +18,12 @@ import {
   MapPin,
   MessageSquareText,
   MonitorPlay,
-  MoonStar,
-  MousePointerClick,
   Phone,
-  Timer,
   X,
   QrCode,
   ReceiptText,
   Smartphone,
   SprayCan,
-  Store,
   TrendingUp,
   UsersRound,
   UtensilsCrossed,
@@ -40,6 +35,7 @@ import type { ReactNode } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { FilmButton, FilmInline } from "@/components/site/film";
 import { buttonClasses } from "@/components/ui/button";
 import { getPathname, Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -81,14 +77,6 @@ const MADE_FOR_IRAN = [
   { key: "sms", Icon: MessageSquareText },
 ] as const;
 
-/** The four daily tasks that take the front desk's time, each with what it now takes. */
-const SPEED = [
-  { key: "booking", Icon: Timer },
-  { key: "checkin", Icon: KeyRound },
-  { key: "planning", Icon: MousePointerClick },
-  { key: "engine", Icon: Globe },
-] as const;
-
 /** Spotihotel next to a classic desktop hotel program, row by row. */
 const COMPARE = ["access", "booking", "engine", "portal", "allInOne", "iran", "chain", "updates"] as const;
 /** Rows where the classic program has nothing to show. */
@@ -97,20 +85,10 @@ const COMPARE_NONE = new Set<string>(["engine", "portal", "chain"]);
 const STATS = ["setup", "app", "langs", "modules"] as const;
 const FAQ = ["app", "data", "switch", "channels", "books", "chain", "offline"] as const;
 
-/** What the guest portal offers from the room's QR (phone preview). */
-const PORTAL = [
-  { key: "roomService", Icon: ConciergeBell, tone: "bg-brand-100 text-brand-700" },
-  { key: "spa", Icon: Flower2, tone: "bg-brand-200 text-brand-800" },
-  { key: "minibar", Icon: Wine, tone: "bg-tone-sky/15 text-tone-sky" },
-  { key: "requests", Icon: SprayCan, tone: "bg-tone-amber/20 text-tone-orange" },
-] as const;
-
 export default async function LandingPage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("landing");
-  const guestPoints = t.raw("split.guest") as string[];
-  const ownerPoints = t.raw("split.owner") as string[];
 
   return (
     <div className="min-h-dvh bg-bg">
@@ -136,15 +114,22 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 })}
               </h1>
               <span aria-hidden="true" className="ornament mt-6 [--ornament-width:5rem]" />
-              <p className="mt-5 max-w-xl text-lg leading-8 text-pretty text-white/70">{t("subtitle")}</p>
+              <p className="mt-5 max-w-xl text-lg leading-8 text-pretty text-white/75 sm:text-xl">
+                {t("subtitleShort")}
+              </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Link href="/signup" className={buttonClasses("brass", "lg", "rounded-full px-7")}>
                   {t("ctaPrimary")}
                   <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
                 </Link>
+                <FilmButton
+                  label={t("ctaVideo")}
+                  title={t("film.title")}
+                  className="inline-flex h-12 items-center gap-2.5 rounded-full bg-white/10 ps-2.5 pe-6 font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/15"
+                />
                 <a
                   href={getPathname({ href: "/demo", locale })}
-                  className="inline-flex h-12 items-center rounded-md bg-white/10 px-7 font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/15"
+                  className="px-2 text-sm font-semibold text-white/75 underline-offset-4 hover:text-white hover:underline"
                 >
                   {t("ctaDemo")}
                 </a>
@@ -160,7 +145,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 ))}
               </ul>
             </div>
-            <HeroVisual t={t} />
+            <HeroShots t={t} />
           </div>
         </section>
 
@@ -184,30 +169,15 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           </div>
         </section>
 
-        {/* ── Speed: the four tasks of every day ──────────── */}
-        <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-24">
-          <SectionTitle
-            eyebrow={t("speed.eyebrow")}
-            title={t("speed.title")}
-            subtitle={t("speed.subtitle")}
-          />
-          <ul className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
-            {SPEED.map(({ key, Icon }) => (
-              <li
-                key={key}
-                className="flex flex-col rounded-3xl bg-surface p-5 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-float)]"
-              >
-                <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-text">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <p className="mt-5 text-2xl font-black tracking-tight text-accent-text">
-                  {t(`speed.items.${key}.metric`)}
-                </p>
-                <h3 className="mt-1 font-bold">{t(`speed.items.${key}.title`)}</h3>
-                <p className="mt-2 text-sm leading-6 text-fg-muted">{t(`speed.items.${key}.body`)}</p>
-              </li>
-            ))}
-          </ul>
+        {/* ── The film ────────────────────────────────────── */}
+        <section className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 sm:pt-24">
+          <SectionTitle eyebrow={t("film.eyebrow")} title={t("film.title")} subtitle={t("film.subtitle")} />
+          <FilmInline title={t("film.title")} label={t("film.duration")} className="mt-10 sm:mt-12" />
+          <p className="mt-4 text-center text-sm">
+            <Link href="/videos" className="font-semibold text-accent-text hover:underline">
+              {t("film.more")}
+            </Link>
+          </p>
         </section>
 
         {/* ── Platform (bento) ────────────────────────────── */}
@@ -217,15 +187,16 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             title={t("platform.title")}
             subtitle={t("platform.subtitle")}
           />
-          <div className="mt-10 grid gap-4 sm:mt-14 lg:grid-cols-3">
+          {/* Phones: the three cards side by side, swiped, instead of three screens of scrolling. */}
+          <div className="mt-8 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto pb-2 max-sm:-mx-4 max-sm:px-4 sm:mt-14 sm:grid sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
             <BentoCard
-              className="lg:col-span-2 lg:row-span-2"
+              className="w-[86%] shrink-0 snap-start sm:w-auto lg:col-span-2 lg:row-span-2"
               Icon={KeyRound}
               title={t("platform.planning.title")}
               body={t("platform.planning.body")}
             >
-              <PlanningMock t={t} />
-              <div className="mt-4 flex flex-wrap gap-2">
+              <Screenshot name="planning" alt={t("platform.planning.title")} className="mt-6" />
+              <div className="mt-4 flex flex-wrap gap-2 max-sm:hidden">
                 {(["noApp", "zarinpal", "invoice"] as const).map((k) => (
                   <span
                     key={k}
@@ -237,20 +208,33 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 ))}
               </div>
             </BentoCard>
-            <BentoCard Icon={QrCode} title={t("platform.qr.title")} body={t("platform.qr.body")}>
-              <ul aria-hidden="true" className="mt-5 grid grid-cols-2 gap-2">
-                {PORTAL.map(({ key, Icon, tone }) => (
-                  <li key={key} className="flex items-center gap-2 rounded-xl bg-bg p-2.5 ring-1 ring-border">
-                    <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg", tone)}>
-                      <Icon className="size-4" />
-                    </span>
-                    <span className="truncate text-xs font-semibold">{t(`mock.tiles.${key}`)}</span>
-                  </li>
-                ))}
-              </ul>
+            <BentoCard
+              className="w-[86%] shrink-0 snap-start sm:w-auto"
+              Icon={QrCode}
+              title={t("platform.qr.title")}
+              body={t("platform.qr.body")}
+            >
+              <div className="relative mx-auto mt-6 h-72 w-48 overflow-hidden rounded-t-[2rem] border-[6px] border-b-0 border-[#0B0F17] bg-[#0B0F17] shadow-[var(--shadow-float)]">
+                <img
+                  src="/landing/guest-360.webp"
+                  srcSet="/landing/guest-360.webp 360w, /landing/guest-520.webp 520w"
+                  sizes="192px"
+                  alt={t("platform.qr.title")}
+                  loading="lazy"
+                  decoding="async"
+                  width={360}
+                  height={612}
+                  className="w-full rounded-t-[1.6rem]"
+                />
+              </div>
             </BentoCard>
-            <BentoCard Icon={BarChart3} title={t("platform.reports.title")} body={t("platform.reports.body")}>
-              <MiniChart label={t("platform.mockRevenue")} />
+            <BentoCard
+              className="w-[86%] shrink-0 snap-start sm:w-auto"
+              Icon={BarChart3}
+              title={t("platform.reports.title")}
+              body={t("platform.reports.body")}
+            >
+              <Screenshot name="ledger" alt={t("platform.reports.title")} className="mt-6" />
             </BentoCard>
           </div>
           {/* Phones: a swipeable row instead of six rows of two. */}
@@ -276,21 +260,25 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         <section id="how" className="scroll-mt-20 border-y border-border bg-surface">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-24">
             <SectionTitle eyebrow={t("howEyebrow")} title={t("howTitle")} subtitle={t("howSubtitle")} />
-            <ol className="relative mt-10 grid gap-6 sm:mt-14 md:grid-cols-3">
+            <ol className="relative mt-8 grid gap-5 sm:mt-14 md:grid-cols-3 md:gap-6">
               <span
                 aria-hidden="true"
                 className="absolute inset-x-[16%] top-7 hidden border-t-2 border-dashed border-border-strong md:block"
               />
               {STEPS.map(({ key, Icon }, i) => (
-                <li key={key} className="relative text-center">
-                  <span className="relative mx-auto grid size-14 place-items-center rounded-2xl bg-accent text-accent-fg shadow-[0_10px_24px_-10px_var(--accent)]">
+                <li key={key} className="relative flex items-start gap-4 md:block md:text-center">
+                  <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl bg-accent text-accent-fg shadow-[0_10px_24px_-10px_var(--accent)] md:mx-auto md:size-14">
                     <Icon className="size-6" aria-hidden="true" />
                     <span className="absolute -end-2 -top-2 grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-ink-fg tabular-nums">
                       {i + 1}
                     </span>
                   </span>
-                  <h3 className="mt-5 text-lg font-bold">{t(`howSteps.${key}.title`)}</h3>
-                  <p className="mx-auto mt-2 max-w-xs leading-7 text-fg-muted">{t(`howSteps.${key}.body`)}</p>
+                  <span className="block">
+                    <h3 className="text-lg font-bold md:mt-5">{t(`howSteps.${key}.title`)}</h3>
+                    <p className="mt-1 max-w-xs leading-7 text-fg-muted md:mx-auto md:mt-2">
+                      {t(`howSteps.${key}.body`)}
+                    </p>
+                  </span>
                 </li>
               ))}
             </ol>
@@ -303,18 +291,20 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             <div aria-hidden="true" className="landing-grid pointer-events-none absolute inset-0 -z-10" />
             <span aria-hidden="true" className="texture-grain -z-10 [--grain-opacity:0.14]" />
             <SectionTitle eyebrow={t("iran.eyebrow")} title={t("iran.title")} dark />
-            <ul className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-4 lg:grid-cols-3">
               {MADE_FOR_IRAN.map(({ key, Icon }) => (
                 <li
                   key={key}
-                  className="flex gap-4 rounded-2xl bg-white/[0.05] p-4 ring-1 ring-white/10 backdrop-blur-sm transition hover:bg-white/[0.08] sm:p-5"
+                  className="flex items-center gap-3 rounded-2xl bg-white/[0.05] p-3 ring-1 ring-white/10 backdrop-blur-sm transition hover:bg-white/[0.08] sm:items-start sm:gap-4 sm:p-5"
                 >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[image:var(--brass-gradient)] text-[color:var(--brass-ink)] shadow-[0_8px_20px_-10px_var(--brass-glow)]">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[image:var(--brass-gradient)] text-[color:var(--brass-ink)] shadow-[0_8px_20px_-10px_var(--brass-glow)] sm:size-11">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="block font-bold">{t(`iran.items.${key}.title`)}</span>
-                    <span className="mt-1 block text-sm leading-6 text-white/65">
+                    <span className="block text-sm font-bold sm:text-base">
+                      {t(`iran.items.${key}.title`)}
+                    </span>
+                    <span className="mt-1 block text-sm leading-6 text-white/65 max-sm:hidden">
                       {t(`iran.items.${key}.body`)}
                     </span>
                   </span>
@@ -327,7 +317,37 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         {/* ── Compared with a classic hotel program ───────── */}
         <section className="mx-auto max-w-5xl px-4 pb-14 sm:px-6 sm:pb-24">
           <SectionTitle eyebrow={t("compare.eyebrow")} title={t("compare.title")} />
-          <div className="mt-10 overflow-x-auto rounded-3xl bg-surface ring-1 ring-border">
+          {/* Phones: one card per row, both answers visible, instead of a table that scrolls sideways. */}
+          <ul className="mt-8 space-y-2 md:hidden">
+            {COMPARE.map((k) => (
+              <li key={k} className="rounded-2xl bg-surface px-4 py-3 ring-1 ring-border">
+                <p className="text-sm font-bold">{t(`compare.rows.${k}.label`)}</p>
+                <p className="mt-1.5 flex items-start gap-2 text-sm">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-success text-white">
+                    <Check className="size-3" strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="font-semibold text-accent-text">{t("compare.us")}: </span>
+                    {t(`compare.rows.${k}.us`)}
+                  </span>
+                </p>
+                <p className="mt-1 flex items-start gap-2 text-xs leading-5 text-fg-muted">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-surface-3 text-fg-subtle">
+                    {COMPARE_NONE.has(k) ? (
+                      <X className="size-3" strokeWidth={3} aria-hidden="true" />
+                    ) : (
+                      <span className="size-1.5 rounded-full bg-fg-subtle" />
+                    )}
+                  </span>
+                  <span>
+                    <span className="font-semibold">{t("compare.them")}: </span>
+                    {t(`compare.rows.${k}.them`)}
+                  </span>
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 overflow-x-auto rounded-3xl bg-surface ring-1 ring-border max-md:hidden">
             <table className="w-full min-w-[36rem] text-sm">
               <thead>
                 <tr className="border-b border-border text-start">
@@ -373,22 +393,6 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           </div>
         </section>
 
-        {/* ── Guests vs the hotel ─────────────────────────── */}
-        <section className="mx-auto grid max-w-6xl gap-4 px-4 pb-14 sm:px-6 sm:pb-24 md:grid-cols-2">
-          <BenefitCard
-            title={t("split.guestTitle")}
-            points={guestPoints}
-            Icon={Smartphone}
-            className="bg-surface ring-1 ring-border"
-          />
-          <BenefitCard
-            title={t("split.ownerTitle")}
-            points={ownerPoints}
-            Icon={Store}
-            className="bg-accent-soft ring-1 ring-accent/20"
-          />
-        </section>
-
         {/* ── FAQ ─────────────────────────────────────────── */}
         <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 pb-14 sm:px-6 sm:pb-24">
           <SectionTitle title={t("faqTitle")} />
@@ -413,7 +417,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         {/* ── Contact ─────────────────────────────────────── */}
         <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20 sm:px-6">
           <SectionTitle title={t("contact.title")} subtitle={t("contact.subtitle")} />
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          <div className="mt-8 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface sm:mt-10 sm:grid sm:grid-cols-3 sm:gap-4 sm:divide-y-0 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent">
             {[
               {
                 key: "phone",
@@ -427,7 +431,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             ].map(({ key, Icon, value, href, ltr }) => (
               <div
                 key={key}
-                className="flex items-start gap-4 rounded-2xl border border-border bg-surface p-5 shadow-[var(--shadow-soft)]"
+                className="flex items-start gap-4 p-4 sm:rounded-2xl sm:border sm:border-border sm:bg-surface sm:p-5 sm:shadow-[var(--shadow-soft)]"
               >
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-text">
                   <Icon className="size-5" aria-hidden="true" />
@@ -522,7 +526,7 @@ function BentoCard({
   children?: ReactNode;
 }) {
   return (
-    <div className={cn("flex flex-col rounded-3xl bg-surface p-6 ring-1 ring-border sm:p-7", className)}>
+    <div className={cn("flex flex-col rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-7", className)}>
       <span className="grid size-12 place-items-center rounded-2xl bg-accent text-accent-fg">
         <Icon className="size-6" aria-hidden="true" />
       </span>
@@ -533,259 +537,66 @@ function BentoCard({
   );
 }
 
-function BenefitCard({
-  title,
-  points,
-  Icon,
-  className,
-}: {
-  title: string;
-  points: string[];
-  Icon: typeof Smartphone;
-  className?: string;
-}) {
-  return (
-    <div className={cn("rounded-3xl p-8", className)}>
-      <span className="grid size-12 place-items-center rounded-2xl bg-accent text-accent-fg">
-        <Icon className="size-6" aria-hidden="true" />
-      </span>
-      <h3 className="mt-5 text-2xl font-bold">{title}</h3>
-      <ul className="mt-5 space-y-3">
-        {points.map((p) => (
-          <li key={p} className="flex items-start gap-3">
-            <Check className="mt-1 size-4 shrink-0 text-accent-text" strokeWidth={3} aria-hidden="true" />
-            <p className="leading-7 text-fg-muted">{p}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 type T = Awaited<ReturnType<typeof getTranslations<"landing">>>;
 
-/** Hero illustration: tonight's figures at the front desk, the guest's phone, live toasts. */
-function HeroVisual({ t }: { t: T }) {
+/** A real screen of the software in a browser window, responsive WebP. */
+function Screenshot({ name, alt, className }: { name: string; alt: string; className?: string }) {
   return (
-    <div aria-hidden="true" className="relative mx-auto w-full max-w-md lg:me-0">
-      <div className="landing-orb absolute inset-x-6 top-10 bottom-0 -z-10 rounded-full" />
-      <PhoneMock t={t} />
-      <div className="landing-float absolute -start-2 top-20 hidden w-52 sm:block lg:-start-16">
-        <TonightCard t={t} />
+    <div
+      className={cn("overflow-hidden rounded-2xl bg-[#0B0F17] p-1.5 shadow-[var(--shadow-float)]", className)}
+    >
+      <div className="flex gap-1.5 px-2 pt-0.5 pb-1.5" aria-hidden="true">
+        <span className="size-2.5 rounded-full bg-white/25" />
+        <span className="size-2.5 rounded-full bg-white/25" />
+        <span className="size-2.5 rounded-full bg-white/25" />
       </div>
-      <div className="landing-float-slow absolute -end-1 top-24 flex items-center gap-2.5 rounded-2xl bg-white/95 px-3.5 py-2.5 text-[#141414] shadow-xl ring-1 ring-black/5 lg:-end-8">
-        <span className="grid size-8 place-items-center rounded-full bg-[image:var(--brass-gradient)] text-[color:var(--brass-ink)]">
-          <KeyRound className="size-4" />
-        </span>
-        <span className="text-sm leading-tight font-bold">
-          {t("float.checkin")}
-          <span className="block text-xs font-medium text-neutral-500">{t("float.checkinRoom")}</span>
-        </span>
-      </div>
-      <div className="landing-float absolute -end-2 bottom-24 flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white shadow-xl ring-1 ring-white/20 backdrop-blur-md lg:-end-10">
-        <MoonStar className="size-4 text-[var(--brass)]" />
-        {t("float.audit")} ✓
-      </div>
+      <img
+        src={`/landing/${name}-960.webp`}
+        srcSet={`/landing/${name}-960.webp 960w, /landing/${name}-1600.webp 1600w`}
+        sizes="(min-width: 1024px) 760px, 100vw"
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        width={1600}
+        height={1000}
+        className="w-full rounded-xl"
+      />
     </div>
   );
 }
 
-/** Tonight's key figures, as the front desk sees them (decorative). */
-function TonightCard({ t, className }: { t: T; className?: string }) {
+/** Hero: the real dashboard on a laptop and the guest's room page on a phone. */
+function HeroShots({ t }: { t: T }) {
   return (
-    <div className={cn("rounded-2xl bg-white p-3.5 text-[#141414] shadow-xl ring-1 ring-black/5", className)}>
-      <p className="text-[11px] font-semibold text-neutral-500">{t("pmsMock.tonight")}</p>
-      <p className="mt-0.5 text-2xl font-black tabular-nums">۸۶٪</p>
-      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-neutral-100">
-        <span className="block h-full w-[86%] rounded-full bg-accent" />
+    <div className="relative mx-auto w-full max-w-xl pb-8 lg:me-0">
+      <div className="rounded-[1.4rem] bg-[#0B0F17] p-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,.7)] ring-1 ring-white/15">
+        <img
+          src="/landing/home-960.webp"
+          srcSet="/landing/home-960.webp 960w, /landing/home-1600.webp 1600w"
+          sizes="(min-width: 1024px) 576px, 100vw"
+          alt={t("heroShotAlt")}
+          fetchPriority="high"
+          decoding="async"
+          width={1600}
+          height={1000}
+          className="w-full rounded-2xl"
+        />
       </div>
-      <dl className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
-        {(
-          [
-            ["arrivals", "۹۴"],
-            ["departures", "۸۱"],
-            ["adr", "۶٫۲ م"],
-            ["revpar", "۵٫۳ م"],
-          ] as const
-        ).map(([k, v]) => (
-          <div key={k} className="rounded-lg bg-neutral-50 px-2 py-1.5">
-            <dt className="text-neutral-500">{t(`pmsMock.${k}`)}</dt>
-            <dd className="font-black tabular-nums">{v}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
-
-/** A slice of the room chart: rooms down the side, nights across, bookings as bars (decorative). */
-function PlanningMock({ t }: { t: T }) {
-  const rows = [
-    {
-      room: "۱۲۰۱",
-      bars: [
-        { s: 0, l: 3, c: "bg-brand-400" },
-        { s: 4, l: 3, c: "bg-brand-600" },
-      ],
-    },
-    {
-      room: "۱۲۰۲",
-      bars: [
-        { s: 1, l: 2, c: "bg-tone-violet" },
-        { s: 3, l: 4, c: "bg-brand-400" },
-      ],
-    },
-    { room: "۱۲۰۳", bars: [{ s: 0, l: 6, c: "bg-tone-amber" }] },
-    {
-      room: "۱۲۰۴",
-      bars: [
-        { s: 2, l: 2, c: "bg-brand-600" },
-        { s: 5, l: 2, c: "bg-brand-300" },
-      ],
-    },
-    {
-      room: "۱۲۰۵",
-      bars: [
-        { s: 0, l: 1, c: "bg-brand-400" },
-        { s: 1, l: 4, c: "bg-tone-violet" },
-      ],
-    },
-    { room: "۱۲۰۶", bars: [{ s: 3, l: 4, c: "bg-tone-amber" }] },
-  ];
-  return (
-    <div aria-hidden="true" className="mt-6 overflow-hidden rounded-2xl bg-bg p-3 ring-1 ring-border sm:p-4">
-      <div className="flex items-center justify-between text-[11px] font-semibold text-fg-muted">
-        <span>{t("pmsMock.chart")}</span>
-        <span className="rounded-full bg-accent-soft px-2 py-0.5 text-accent-text">
-          {t("pmsMock.occupancy")} ۸۶٪
-        </span>
-      </div>
-      <div className="mt-3 space-y-1.5">
-        {rows.map((r) => (
-          <div key={r.room} className="flex items-center gap-2">
-            <span className="w-10 shrink-0 text-[11px] font-bold tabular-nums">{r.room}</span>
-            <div className="relative grid h-7 flex-1 grid-cols-7 gap-px overflow-hidden rounded-lg bg-surface-2">
-              {r.bars.map((b, i) => (
-                <span
-                  key={i}
-                  className={cn("rounded-md opacity-90", b.c)}
-                  style={{ gridColumn: `${b.s + 1} / span ${b.l}` }}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** A small weekly sales chart (decorative). */
-function MiniChart({ label }: { label: string }) {
-  const bars = [42, 58, 50, 71, 64, 88, 96];
-  return (
-    <div aria-hidden="true" className="mt-5 rounded-2xl bg-bg p-4 ring-1 ring-border">
-      <p className="text-xs font-semibold text-fg-muted">{label}</p>
-      <p className="mt-1 text-lg font-black tabular-nums">+۲۴٪</p>
-      <div className="mt-3 flex h-20 items-end gap-1.5" dir="ltr">
-        {bars.map((h, i) => (
-          <span
-            key={i}
-            className={cn("flex-1 rounded-t-md", i === bars.length - 1 ? "bg-accent" : "bg-accent-soft-2")}
-            style={{ height: `${h}%` }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Static phone preview of the guest portal opened from the room's QR (decorative). */
-function PhoneMock({ t }: { t: T }) {
-  return (
-    <div aria-hidden="true" className="relative mx-auto w-[16.5rem] sm:w-[17.5rem] lg:me-6">
-      {/* iPhone: titanium frame, side buttons, Dynamic Island, status bar, home indicator. */}
-      <span className="absolute -start-[3px] top-24 h-7 w-[3px] rounded-s bg-[#3a3a3c]" />
-      <span className="absolute -start-[3px] top-36 h-12 w-[3px] rounded-s bg-[#3a3a3c]" />
-      <span className="absolute -start-[3px] top-[13.5rem] h-12 w-[3px] rounded-s bg-[#3a3a3c]" />
-      <span className="absolute -end-[3px] top-40 h-16 w-[3px] rounded-e bg-[#3a3a3c]" />
-      <div className="aspect-[9/19.5] rounded-2xl bg-gradient-to-b from-[#4a4a4f] via-[#2c2c2e] to-[#4a4a4f] p-[3px] shadow-[0_40px_90px_-25px_rgba(0,0,0,0.8)]">
-        <div className="h-full rounded-2xl bg-black p-[7px]">
-          <div
-            className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-white text-[#141414]"
-            dir="rtl"
-          >
-            <div className="absolute top-2.5 left-1/2 z-10 h-[26px] w-[88px] -translate-x-1/2 rounded-full bg-black" />
-            <div
-              className="flex items-center justify-between px-6 pt-3.5 text-[12px] font-semibold"
-              dir="ltr"
-            >
-              <span>9:41</span>
-              <span className="flex items-center gap-1">
-                <span className="flex items-end gap-[2px]">
-                  {[4, 6, 8, 10].map((h) => (
-                    <span key={h} className="w-[3px] rounded-sm bg-[#141414]" style={{ height: h }} />
-                  ))}
-                </span>
-                <span className="relative ms-1 h-[11px] w-[22px] rounded-[3px] border border-[#141414]/40 p-[1px]">
-                  <span className="block h-full w-4/5 rounded-[1px] bg-[#141414]" />
-                </span>
-              </span>
-            </div>
-            <div className="bg-gradient-to-b from-accent-soft to-white px-4 pt-5 pb-7">
-              <div className="flex items-center gap-3">
-                <div className="grid size-11 place-items-center rounded-xl bg-accent text-accent-fg">
-                  <BedDouble className="size-5" />
-                </div>
-                <div>
-                  <p className="text-base font-bold">{t("mock.portal")}</p>
-                  <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold ring-1 ring-black/5">
-                    {t("mock.table")}
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div className="-mt-4 flex flex-1 flex-col rounded-t-3xl bg-white px-4 pt-4 pb-3">
-              <div className="grid grid-cols-2 gap-2.5">
-                {PORTAL.map(({ key, Icon, tone }) => (
-                  <div key={key} className="rounded-2xl bg-[#f6f6f6] p-3">
-                    <span className={cn("grid size-9 place-items-center rounded-xl", tone)}>
-                      <Icon className="size-4" />
-                    </span>
-                    <p className="mt-2 text-[12px] leading-tight font-bold">{t(`mock.tiles.${key}`)}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-3 rounded-2xl bg-[#f6f6f6] p-3">
-                <div className="flex items-center justify-between text-[12px]">
-                  <span className="font-bold">{t("mock.bill")}</span>
-                  <span className="font-black">۲۸٬۴۰۰٬۰۰۰</span>
-                </div>
-                <div className="mt-2 space-y-1 text-[11px] text-[#555]">
-                  <p className="flex justify-between">
-                    <span>{t("mock.nights")}</span>
-                    <span>۲۴٬۰۰۰٬۰۰۰</span>
-                  </p>
-                  <p className="flex justify-between">
-                    <span>{t("mock.tiles.spa")}</span>
-                    <span>۳٬۵۰۰٬۰۰۰</span>
-                  </p>
-                  <p className="flex justify-between">
-                    <span>{t("mock.tiles.minibar")}</span>
-                    <span>۹۰۰٬۰۰۰</span>
-                  </p>
-                </div>
-              </div>
-              <div className="mt-auto flex h-11 items-center gap-2 rounded-full bg-accent ps-1.5 pe-4 text-[13px] font-bold text-white">
-                <span className="grid size-8 place-items-center rounded-full bg-white/20">
-                  <ConciergeBell className="size-4" />
-                </span>
-                <span className="flex-1">{t("mock.order")}</span>
-              </div>
-              <div className="mx-auto mt-3 h-[5px] w-28 rounded-full bg-[#141414]" />
-            </div>
-          </div>
-        </div>
+      <div
+        aria-hidden="true"
+        className="mx-auto h-3 w-[106%] -translate-x-[3%] rounded-b-2xl bg-gradient-to-b from-[#C9D0DB] to-[#8E98A8] rtl:translate-x-[3%]"
+      />
+      <div className="absolute -start-3 bottom-0 w-[27%] min-w-24 rounded-[1.6rem] bg-[#0B0F17] p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,.75)] ring-1 ring-white/20 sm:-start-8">
+        <img
+          src="/landing/guest-360.webp"
+          srcSet="/landing/guest-360.webp 360w, /landing/guest-520.webp 520w"
+          sizes="160px"
+          alt={t("guestShotAlt")}
+          decoding="async"
+          width={360}
+          height={612}
+          className="aspect-[9/16] w-full rounded-[1.25rem] object-cover object-top"
+        />
       </div>
     </div>
   );

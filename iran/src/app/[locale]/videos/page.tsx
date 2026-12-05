@@ -72,7 +72,6 @@ export default async function VideosPage({ params }: Props) {
               <p className="text-sm text-fg-muted">{t("film.meta")}</p>
             </div>
             <ChapterVideo
-              src="/videos/spotihotel-film.mp4"
               poster="/videos/spotihotel-film.jpg"
               title={t("film.title")}
               chapters={FILM_CHAPTERS.map(([at, key]) => ({ at, label: t(`chapters.${key}`) }))}
