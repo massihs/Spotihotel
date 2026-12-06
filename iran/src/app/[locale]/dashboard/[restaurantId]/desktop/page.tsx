@@ -8,6 +8,7 @@ import { db } from "@/server/db/client";
 import { listDevices } from "@/server/modules/offline/service";
 import { can } from "@/server/tenancy";
 import { desktopDownloads } from "@/lib/desktop";
+import { warmMirror } from "@/server/modules/desktop/mirror";
 import { DesktopPanel } from "../settings/desktop-panel";
 
 type Props = PageProps<"/[locale]/dashboard/[restaurantId]/desktop">;
@@ -27,6 +28,8 @@ async function DesktopApp({ params }: Pick<Props, "params">) {
   const { restaurantId } = await params;
   const ctx = await requireRestaurant(restaurantId, "restaurant.view");
   const [t, devices] = await Promise.all([getTranslations("desktopApp"), listDevices(db, ctx)]);
+  // The first visit starts copying the installers to the site's disk (Iran mirror).
+  warmMirror();
   return (
     <>
       <PageHeader title={t("title")} description={t("subtitle")} />

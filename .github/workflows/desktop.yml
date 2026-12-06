@@ -58,10 +58,41 @@ jobs:
           cache: npm
           cache-dependency-path: desktop/package-lock.json
       - run: npm ci
-      # Unsigned for now (no certificate): the first launch asks to confirm (see docs/DESKTOP.md).
-      - run: npx electron-builder ${{ matrix.target }} --publish never
+      # Signed when the certificates are in the repository secrets (see iran/docs/DESKTOP.md):
+      #   Windows: WIN_CSC_LINK (base64 .pfx) + WIN_CSC_KEY_PASSWORD
+      #   macOS:   MAC_CSC_LINK (base64 Developer ID Application .p12) + MAC_CSC_KEY_PASSWORD,
+      #            notarized with APPLE_ID + APPLE_APP_SPECIFIC_PASSWORD + APPLE_TEAM_ID
+      # Without them the installers are built unsigned (the first launch asks to confirm).
+      - name: Build the installer
+        shell: bash
         env:
-          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          MAC_CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          MAC_CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ] && [ -n "$MAC_CSC_LINK" ]; then
+            export CSC_LINK="$MAC_CSC_LINK" CSC_KEY_PASSWORD="$MAC_CSC_KEY_PASSWORD"
+            # Developer ID signature with the hardened runtime, instead of the ad-hoc one.
+            node -e '
+              const fs = require("fs"); const p = JSON.parse(fs.readFileSync("package.json", "utf8"));
+              delete p.build.mac.identity; delete p.build.mac.gatekeeperAssess;
+              Object.assign(p.build.mac, { hardenedRuntime: true,
+                entitlements: "build/entitlements.mac.plist", entitlementsInherit: "build/entitlements.mac.plist",
+                notarize: Boolean(process.env.APPLE_ID) });
+              fs.writeFileSync("package.json", JSON.stringify(p, null, 2));'
+            [ -n "$APPLE_ID" ] || echo "::warning::signed but not notarized (APPLE_ID missing)"
+            echo "macOS: signing with the Developer ID certificate"
+          elif [ "$RUNNER_OS" = "Windows" ] && [ -n "$WIN_CSC_LINK" ]; then
+            echo "Windows: signing with the code signing certificate"
+          else
+            export CSC_IDENTITY_AUTO_DISCOVERY=false
+            echo "::warning::no certificate in the secrets: unsigned installer"
+          fi
+          npx electron-builder ${{ matrix.target }} --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: installer-${{ matrix.os }}

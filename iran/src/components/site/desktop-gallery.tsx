@@ -26,7 +26,7 @@ export function DesktopGallery({
         const c = caption(key);
         return (
           <li key={file} className={i === 0 ? "md:col-span-2" : undefined}>
-            { }
+            {}
             <img
               src={`/desktop/${file}-960.webp`}
               srcSet={`/desktop/${file}-960.webp 960w, /desktop/${file}-1600.webp 1600w`}
