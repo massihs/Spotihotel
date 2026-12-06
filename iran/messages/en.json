@@ -50,7 +50,8 @@
       "account": "My account",
       "contact": "Contact us",
       "pricing": "Pricing",
-      "videos": "Videos"
+      "videos": "Videos",
+      "desktop": "Windows & Mac"
     },
     "badge": "The hotel PMS built for Iran",
     "subtitle": "Express booking, guided check-in with the police register, a drag-and-drop room chart, commission-free online booking, in-room QR, restaurants and cafés, spa and accounting: one platform, Persian calendar included.",
@@ -632,7 +633,8 @@
     "collapseAll": "Collapse all",
     "support": "Support",
     "adminSupport": "Support",
-    "adminTeam": "Team"
+    "adminTeam": "Team",
+    "desktop": "Windows & Mac app"
   },
   "dashboard": {
     "welcome": "Hello {name}",
@@ -6857,6 +6859,30 @@
       "services": "Hotel services",
       "chain": "Hotel groups and team",
       "iran": "Built for Iran"
+    }
+  },
+  "desktopApp": {
+    "eyebrow": "Desktop app",
+    "title": "Spotihotel on Windows and Mac",
+    "subtitle": "The same Spotihotel in its own window, with a front desk and restaurant till that keep working without internet, and direct printing to the hotel's printers.",
+    "getTitle": "Download and link your computers",
+    "requirements": "Windows 10 and 11 (64-bit) · macOS, Intel and Apple silicon · free with every plan",
+    "screensTitle": "Screens of the app",
+    "shots": {
+      "online": "The same Spotihotel, in its own window",
+      "rooms": "Room board, even without internet",
+      "offline": "Backup front desk during an outage",
+      "till": "Restaurant and café till, offline",
+      "police": "Police guest register, printable",
+      "planning": "Room planning"
+    },
+    "os": {
+      "online": "Windows",
+      "rooms": "Mac",
+      "offline": "Windows",
+      "till": "Mac",
+      "police": "Windows",
+      "planning": "Mac"
     }
   }
 }

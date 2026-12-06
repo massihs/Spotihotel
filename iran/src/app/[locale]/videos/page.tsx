@@ -5,6 +5,10 @@ import { SiteHeader } from "@/components/site/site-header";
 import { ChapterVideo } from "@/components/site/video-player";
 import { buttonClasses } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { Laptop, MonitorSmartphone, WifiOff } from "@/components/icons";
+import { DesktopGallery } from "@/components/site/desktop-gallery";
+import { DesktopDownloads } from "@/components/site/desktop-downloads";
+import { desktopDownloads } from "@/lib/desktop";
 
 type Props = PageProps<"/[locale]/videos">;
 
@@ -46,7 +50,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function VideosPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("videos");
+  const [t, td, ts] = await Promise.all([
+    getTranslations("videos"),
+    getTranslations("desktopApp"),
+    getTranslations("settings.desktop"),
+  ]);
   return (
     <div className="min-h-dvh bg-bg">
       <SiteHeader active="videos" />
@@ -77,6 +85,39 @@ export default async function VideosPage({ params }: Props) {
               chapters={FILM_CHAPTERS.map(([at, key]) => ({ at, label: t(`chapters.${key}`) }))}
             />
             <p className="mt-4 max-w-3xl text-sm text-fg-muted">{t("film.body")}</p>
+          </section>
+
+          {/* The desktop app, presented with real screens of it. */}
+          <section id="desktop" className="mt-20 scroll-mt-20">
+            <p className="mx-auto w-fit rounded-full bg-surface px-3.5 py-1 text-xs font-bold text-accent-text shadow-[var(--shadow-soft)] ring-1 ring-border">
+              {td("eyebrow")}
+            </p>
+            <h2 className="mt-4 text-center text-2xl font-black tracking-tight text-balance sm:text-4xl">
+              {td("title")}
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-center text-pretty text-fg-muted">{td("subtitle")}</p>
+            <ul className="mx-auto mt-8 grid max-w-4xl gap-3 sm:grid-cols-3">
+              {(["online", "offline", "sync"] as const).map((k, i) => (
+                <li key={k} className="rounded-2xl bg-surface p-4 ring-1 ring-border">
+                  <span className="grid size-9 place-items-center rounded-xl bg-accent-soft text-accent-text [&_svg]:size-4">
+                    {[<Laptop key="a" />, <WifiOff key="b" />, <MonitorSmartphone key="c" />][i]}
+                  </span>
+                  <p className="mt-2 text-sm font-bold">{ts(`${k}Title`)}</p>
+                  <p className="mt-1 text-xs leading-5 text-fg-muted">{ts(`${k}Body`)}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-col items-center gap-2">
+              <DesktopDownloads
+                downloads={desktopDownloads()}
+                labels={{ windows: ts("windows"), mac: ts("mac"), soon: ts("soon") }}
+                className="flex flex-wrap justify-center gap-3"
+              />
+              <p className="text-xs text-fg-muted">{td("requirements")}</p>
+            </div>
+            <div className="mt-10">
+              <DesktopGallery caption={(k) => ({ title: td(`shots.${k}`), os: td(`os.${k}`) })} />
+            </div>
           </section>
 
           <div className="mt-14 flex flex-wrap items-center justify-center gap-3">

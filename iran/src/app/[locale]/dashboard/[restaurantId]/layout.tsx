@@ -54,6 +54,7 @@ import {
   Wifi,
   Wine,
   Wrench,
+  Laptop,
 } from "@/components/icons";
 import { getDisabledModules, logoUrl } from "@/server/modules/restaurants/settings";
 import type { ModuleKey } from "@/lib/modules";
@@ -663,6 +664,14 @@ async function RestaurantShell({
         label: t("nav.support"),
         icon: <Headset />,
         badge: guestChats,
+        groupKey: "manage",
+        group: g.manage,
+      },
+      {
+        show: can(ctx, "restaurant.view"),
+        href: `${base}/desktop`,
+        label: t("nav.desktop"),
+        icon: <Laptop />,
         groupKey: "manage",
         group: g.manage,
       },

@@ -54,7 +54,8 @@
       "account": "Mon compte",
       "contact": "Nous contacter",
       "pricing": "Tarifs",
-      "videos": "Vidéos"
+      "videos": "Vidéos",
+      "desktop": "Windows et Mac"
     },
     "trust": {
       "noApp": "Aucune appli à installer",
@@ -632,7 +633,8 @@
     "collapseAll": "Tout replier",
     "support": "Support",
     "adminSupport": "Support",
-    "adminTeam": "Équipe"
+    "adminTeam": "Équipe",
+    "desktop": "Logiciel Windows et Mac"
   },
   "dashboard": {
     "welcome": "Bonjour {name}",
@@ -6865,6 +6867,30 @@
       "services": "Services de l'hôtel",
       "chain": "Groupes d'hôtels et équipe",
       "iran": "Conçu pour l'Iran"
+    }
+  },
+  "desktopApp": {
+    "eyebrow": "Logiciel PC",
+    "title": "Spotihotel sur Windows et Mac",
+    "subtitle": "Le même Spotihotel dans sa propre fenêtre, avec une réception et une caisse de restaurant qui continuent sans internet, et l'impression directe sur les imprimantes de l'hôtel.",
+    "getTitle": "Télécharger et relier vos ordinateurs",
+    "requirements": "Windows 10 et 11 (64 bits) · macOS, Intel et Apple Silicon · gratuit avec toutes les formules",
+    "screensTitle": "Écrans du logiciel",
+    "shots": {
+      "online": "Le même Spotihotel, dans sa fenêtre",
+      "rooms": "Tableau des chambres, même sans internet",
+      "offline": "Réception de secours pendant une coupure",
+      "till": "Caisse restaurant et café, hors ligne",
+      "police": "Registre de police, imprimable",
+      "planning": "Planning des chambres"
+    },
+    "os": {
+      "online": "Windows",
+      "rooms": "Mac",
+      "offline": "Windows",
+      "till": "Mac",
+      "police": "Windows",
+      "planning": "Mac"
     }
   }
 }

@@ -13,6 +13,7 @@ export async function SiteFooter() {
         { href: "/#features", label: t("nav.features") },
         { href: "/pricing", label: t("nav.pricing") },
         { href: "/videos", label: t("nav.videos") },
+        { href: "/videos#desktop", label: t("nav.desktop") },
         { href: "/#how", label: t("nav.how") },
         { href: "/#faq", label: t("nav.faq") },
       ],
