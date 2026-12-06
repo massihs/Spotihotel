@@ -866,14 +866,26 @@ async function main() {
   if (process.env.SEED_BRIELLE === "true") await seedBrielle();
   // Production containers run this on every start with SEED_DEMO unset: platform data only.
   const demo = process.env.SEED_DEMO ?? (process.env.NODE_ENV === "production" ? "false" : "true");
-  // SEED_PUBLIC_DEMO=true: the demo restaurant behind /demo, in production too (no demo orders).
-  if (process.env.SEED_PUBLIC_DEMO === "true" && demo !== "true") {
-    await seedDemoRestaurant();
-    await ensureDemoPlan();
-    await seedDemoImages();
+  if (demo !== "true") {
+    // The public demo behind the site's "Try the demo" button: a small hotel whose rooms a visitor
+    // opens like a guest who scanned the room's QR. On by default; SEED_PUBLIC_DEMO=false turns it
+    // off. Nobody can sign in to it (random password). It must never stop the site from starting.
+    if (process.env.SEED_PUBLIC_DEMO !== "false") {
+      try {
+        const owner = await upsertUser(DEMO_OWNER.email, randomUUID(), DEMO_OWNER.fullName);
+        await seedDemoHotel(owner.id);
+      } catch (e) {
+        console.error("! public demo hotel not created", e);
+      }
+    }
+    // SEED_PUBLIC_DEMO=true also seats visitors in the demo restaurant (no demo orders).
+    if (process.env.SEED_PUBLIC_DEMO === "true") {
+      await seedDemoRestaurant();
+      await ensureDemoPlan();
+      await seedDemoImages();
+    }
     return;
   }
-  if (demo !== "true") return;
   await seedDemoRestaurant();
   await ensureDemoPlan();
   await seedDemoImages();

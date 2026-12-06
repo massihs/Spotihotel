@@ -79,11 +79,17 @@ L'admin peut aussi attribuer un forfait à la main (paiement par virement, geste
 
 ## Démo publique (/demo)
 
-Le bouton « Essayer la démo » de l'accueil place le visiteur à une table libre du restaurant de
-démonstration (`restaurant-demo`), comme s'il avait scanné son QR. Pour l'activer en production,
-ajouter `SEED_PUBLIC_DEMO=true` aux variables Liara et redémarrer : le restaurant de démo est créé
-au démarrage (mots de passe aléatoires, personne ne peut s'y connecter), ses tables se libèrent
-après 20 minutes d'inactivité. Sans cette variable, `/demo` mène à l'annuaire des restaurants.
+Le bouton « Essayer la démo » ouvre, comme si le visiteur avait scanné le QR de la chambre, une
+chambre occupée d'un hôtel de démonstration : room service, minibar, spa, facture, discussion avec la
+réception. L'ordre de recherche : `DEMO_HOTEL_SLUG` s'il est défini, puis l'hôtel test `parsian-test`
+(si `SEED_PARSIAN=true`), puis `hotel-demo`. Le séjour choisi est prolongé au besoin pour ne jamais
+arriver à son départ.
+
+L'hôtel `hotel-demo` est créé automatiquement au démarrage en production (mot de passe aléatoire :
+personne ne peut s'y connecter) ; `SEED_PUBLIC_DEMO=false` le désactive, et un échec de sa création
+n'empêche jamais le site de démarrer. `SEED_PUBLIC_DEMO=true` ajoute en plus le restaurant de démo
+(`restaurant-demo`), utilisé s'il n'y a aucun hôtel de démo. Sans aucune démo, `/demo` mène au film
+de présentation (`/videos`).
 
 ## Satisfaction (SMS après le service)
 

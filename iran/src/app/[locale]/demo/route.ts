@@ -7,14 +7,15 @@ import { DEFAULT_LOCALE, isLocale } from "@/i18n/config";
 import { pickDemoTable } from "@/server/modules/guest/demo";
 
 /**
- * GET /demo — try Spotihotel as a guest: seats the visitor at a table of the demo restaurant
- * (same path as scanning its QR code). Without a demo restaurant, the home page.
+ * GET /demo — try Spotihotel as a guest: opens a room of the demo hotel (or a table of the demo
+ * restaurant), the same path as scanning its QR code. Without any demo, the presentation film:
+ * the button never leads nowhere.
  */
 export async function GET(_req: Request, { params }: RouteContext<"/[locale]/demo">) {
   await connection();
   const { locale } = await params;
   const l = isLocale(locale) ? locale : DEFAULT_LOCALE;
   const token = await pickDemoTable(db).catch(() => null);
-  const path = token ? `/t/${token}` : "/";
+  const path = token ? `/t/${token}` : "/videos";
   return NextResponse.redirect(new URL(getPathname({ href: path, locale: l }), env().APP_URL), 303);
 }
