@@ -480,10 +480,6 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         </section>
       </main>
 
-      {/* TEMPORARY — eNamad (اینماد) site verification code. Remove once the user confirms. */}
-      <p className="pb-6 text-center text-sm text-fg-muted" data-enamad-verification="true">
-        ۴۶۹۹۸۰۵۷
-      </p>
       <SiteFooter />
     </div>
   );
