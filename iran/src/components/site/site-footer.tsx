@@ -39,6 +39,22 @@ export async function SiteFooter() {
         <div className="col-span-3 max-w-xs md:col-span-1">
           <Logo />
           <p className="mt-4 text-sm leading-6 text-fg-muted">{t("footer.tagline")}</p>
+          {/* eNamad trust seal (نماد اعتماد الکترونیکی), markup as issued by enamad.ir: it checks
+              the page's origin through the referrer, so referrerPolicy "origin" must stay. */}
+          <a
+            referrerPolicy="origin"
+            target="_blank"
+            href="https://trustseal.enamad.ir/?id=9258963&Code=ojChxfqN4n8H9oYZXbvDqxY709oEV2W4"
+            className="mt-5 inline-block rounded-xl bg-white p-1.5 ring-1 ring-border"
+          >
+            <img
+              referrerPolicy="origin"
+              src="https://trustseal.enamad.ir/logo.aspx?id=9258963&Code=ojChxfqN4n8H9oYZXbvDqxY709oEV2W4"
+              alt="نماد اعتماد الکترونیکی"
+              style={{ cursor: "pointer" }}
+              {...{ code: "ojChxfqN4n8H9oYZXbvDqxY709oEV2W4" }}
+            />
+          </a>
         </div>
         {columns.map((c) => (
           <nav key={c.title} aria-label={c.title}>
