@@ -1228,6 +1228,16 @@ async function simulateDay(
       // Room service still open goes on the bill first, as the desk does at check-out.
       await chargeRoomOrders(db, ownerCtx, s.id);
       if (s.accountId) {
+        // A deposit above the bill (room 1001's dollar deposit) is handed back first: check-out
+        // only moves a balance due to the company, a credit would block it and the night audit.
+        for (const f of (await getStay(db, ownerCtx, s.id)).folios)
+          if (f.balanceCents < 0)
+            await postCharge(db, ownerCtx, f.id, {
+              department: "misc",
+              description: "استرداد مازاد بیعانه",
+              unitCents: -f.balanceCents,
+              taxRateBps: 0,
+            });
         // Company guests sign: the balance moves to the company's account (city ledger).
         await checkOut(db, accountant, s.id, { toAccount: true });
         continue;
