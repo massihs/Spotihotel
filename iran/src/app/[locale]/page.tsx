@@ -36,6 +36,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { FilmButton, FilmInline } from "@/components/site/film";
+import { Hero3D } from "@/components/site/hero-3d";
+import { IranMap3D } from "@/components/site/iran-map-3d";
+import { Tilt3D } from "@/components/site/tilt-3d";
 import { buttonClasses } from "@/components/ui/button";
 import { getPathname, Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -145,7 +148,18 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 ))}
               </ul>
             </div>
-            <HeroShots t={t} />
+            <Hero3D
+              labels={{
+                shotAlt: t("heroShotAlt"),
+                guestAlt: t("guestShotAlt"),
+                occupancy: t("hero3d.occupancy"),
+                occupancyValue: t("hero3d.occupancyValue"),
+                arrivals: t("hero3d.arrivals"),
+                arrivalsValue: t("hero3d.arrivalsValue"),
+                order: t("hero3d.order"),
+                orderBody: t("hero3d.orderBody"),
+              }}
+            />
           </div>
         </section>
 
@@ -172,7 +186,11 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         {/* ── The film ────────────────────────────────────── */}
         <section className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 sm:pt-24">
           <SectionTitle eyebrow={t("film.eyebrow")} title={t("film.title")} subtitle={t("film.subtitle")} />
-          <FilmInline title={t("film.title")} label={t("film.duration")} className="mt-10 sm:mt-12" />
+          <FilmInline
+            title={t("film.title")}
+            label={t("film.duration")}
+            className="reveal-3d mt-10 sm:mt-12"
+          />
           <p className="mt-4 text-center text-sm">
             <Link href="/videos" className="font-semibold text-accent-text hover:underline">
               {t("film.more")}
@@ -188,7 +206,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             subtitle={t("platform.subtitle")}
           />
           {/* Phones: the three cards side by side, swiped, instead of three screens of scrolling. */}
-          <div className="mt-8 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto pb-2 max-sm:-mx-4 max-sm:px-4 sm:mt-14 sm:grid sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
+          <div className="reveal-3d mt-8 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto pb-2 max-sm:-mx-4 max-sm:px-4 sm:mt-14 sm:grid sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
             <BentoCard
               className="w-[86%] shrink-0 snap-start sm:w-auto lg:col-span-2 lg:row-span-2"
               Icon={KeyRound}
@@ -238,7 +256,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             </BentoCard>
           </div>
           {/* Phones: a swipeable row instead of six rows of two. */}
-          <ul className="mt-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto pb-2 max-sm:-mx-4 max-sm:px-4 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
+          <ul className="reveal-3d mt-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto pb-2 max-sm:-mx-4 max-sm:px-4 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
             {MODULES.map(({ key, Icon }) => (
               <li
                 key={key}
@@ -266,7 +284,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 className="absolute inset-x-[16%] top-7 hidden border-t-2 border-dashed border-border-strong md:block"
               />
               {STEPS.map(({ key, Icon }, i) => (
-                <li key={key} className="relative flex items-start gap-4 md:block md:text-center">
+                <li key={key} className="reveal-3d relative flex items-start gap-4 md:block md:text-center">
                   <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl bg-accent text-accent-fg shadow-[0_10px_24px_-10px_var(--accent)] md:mx-auto md:size-14">
                     <Icon className="size-6" aria-hidden="true" />
                     <span className="absolute -end-2 -top-2 grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-ink-fg tabular-nums">
@@ -291,7 +309,20 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             <div aria-hidden="true" className="landing-grid pointer-events-none absolute inset-0 -z-10" />
             <span aria-hidden="true" className="texture-grain -z-10 [--grain-opacity:0.14]" />
             <SectionTitle eyebrow={t("iran.eyebrow")} title={t("iran.title")} dark />
-            <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-4 lg:grid-cols-3">
+            <div className="reveal-3d mx-auto mt-4 -mb-4 max-w-3xl sm:mt-6 sm:-mb-8">
+              <IranMap3D
+                label={t("iran.map.label")}
+                cityNames={{
+                  tehran: t("iran.map.cities.tehran"),
+                  tabriz: t("iran.map.cities.tabriz"),
+                  mashhad: t("iran.map.cities.mashhad"),
+                  isfahan: t("iran.map.cities.isfahan"),
+                  shiraz: t("iran.map.cities.shiraz"),
+                  kish: t("iran.map.cities.kish"),
+                }}
+              />
+            </div>
+            <ul className="reveal-3d mt-8 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-4 lg:grid-cols-3">
               {MADE_FOR_IRAN.map(({ key, Icon }) => (
                 <li
                   key={key}
@@ -318,7 +349,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         <section className="mx-auto max-w-5xl px-4 pb-14 sm:px-6 sm:pb-24">
           <SectionTitle eyebrow={t("compare.eyebrow")} title={t("compare.title")} />
           {/* Phones: one card per row, both answers visible, instead of a table that scrolls sideways. */}
-          <ul className="mt-8 space-y-2 md:hidden">
+          <ul className="reveal-3d mt-8 space-y-2 md:hidden">
             {COMPARE.map((k) => (
               <li key={k} className="rounded-2xl bg-surface px-4 py-3 ring-1 ring-border">
                 <p className="text-sm font-bold">{t(`compare.rows.${k}.label`)}</p>
@@ -347,7 +378,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
               </li>
             ))}
           </ul>
-          <div className="mt-10 overflow-x-auto rounded-3xl bg-surface ring-1 ring-border max-md:hidden">
+          <div className="reveal-3d mt-10 overflow-x-auto rounded-3xl bg-surface ring-1 ring-border max-md:hidden">
             <table className="w-full min-w-[36rem] text-sm">
               <thead>
                 <tr className="border-b border-border text-start">
@@ -396,7 +427,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         {/* ── FAQ ─────────────────────────────────────────── */}
         <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 pb-14 sm:px-6 sm:pb-24">
           <SectionTitle title={t("faqTitle")} />
-          <div className="mt-10 space-y-3">
+          <div className="reveal-3d mt-10 space-y-3">
             {FAQ.map((k) => (
               <details
                 key={k}
@@ -457,7 +488,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 
         {/* ── Final CTA ───────────────────────────────────── */}
         <section className="px-4 pb-14 sm:px-6 sm:pb-24">
-          <div className="landing-hero relative isolate mx-auto max-w-6xl overflow-hidden rounded-2xl px-6 py-12 text-center text-white sm:px-12 sm:py-16">
+          <div className="landing-hero reveal-3d relative isolate mx-auto max-w-6xl overflow-hidden rounded-2xl px-6 py-12 text-center text-white sm:px-12 sm:py-16">
             <div aria-hidden="true" className="landing-grid pointer-events-none absolute inset-0 -z-10" />
             <span aria-hidden="true" className="texture-grain -z-10 [--grain-opacity:0.14]" />
             <h2 className="font-display mx-auto max-w-2xl text-4xl leading-[1.25] text-balance sm:text-5xl">
@@ -500,7 +531,7 @@ function SectionTitle({
   dark?: boolean;
 }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <div className="reveal-3d mx-auto max-w-2xl text-center">
       {eyebrow ? (
         <p className={cn("eyebrow", dark && "[--eyebrow-color:var(--landing-glow-text)]")}>{eyebrow}</p>
       ) : null}
@@ -526,18 +557,19 @@ function BentoCard({
   children?: ReactNode;
 }) {
   return (
-    <div className={cn("flex flex-col rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-7", className)}>
+    <Tilt3D
+      max={5}
+      className={cn("flex flex-col rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-7", className)}
+    >
       <span className="grid size-12 place-items-center rounded-2xl bg-accent text-accent-fg">
         <Icon className="size-6" aria-hidden="true" />
       </span>
       <h3 className="mt-5 text-xl font-bold">{title}</h3>
       <p className="mt-2 leading-7 text-fg-muted">{body}</p>
       <div className="flex flex-1 flex-col justify-end">{children}</div>
-    </div>
+    </Tilt3D>
   );
 }
-
-type T = Awaited<ReturnType<typeof getTranslations<"landing">>>;
 
 /** A real screen of the software in a browser window, responsive WebP. */
 function Screenshot({ name, alt, className }: { name: string; alt: string; className?: string }) {
@@ -561,43 +593,6 @@ function Screenshot({ name, alt, className }: { name: string; alt: string; class
         height={1000}
         className="w-full rounded-xl"
       />
-    </div>
-  );
-}
-
-/** Hero: the real dashboard on a laptop and the guest's room page on a phone. */
-function HeroShots({ t }: { t: T }) {
-  return (
-    <div className="relative mx-auto w-full max-w-xl pb-8 lg:me-0">
-      <div className="rounded-[1.4rem] bg-[#0B0F17] p-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,.7)] ring-1 ring-white/15">
-        <img
-          src="/landing/home-960.webp"
-          srcSet="/landing/home-960.webp 960w, /landing/home-1600.webp 1600w"
-          sizes="(min-width: 1024px) 576px, 100vw"
-          alt={t("heroShotAlt")}
-          fetchPriority="high"
-          decoding="async"
-          width={1600}
-          height={1000}
-          className="w-full rounded-2xl"
-        />
-      </div>
-      <div
-        aria-hidden="true"
-        className="mx-auto h-3 w-[106%] -translate-x-[3%] rounded-b-2xl bg-gradient-to-b from-[#C9D0DB] to-[#8E98A8] rtl:translate-x-[3%]"
-      />
-      <div className="absolute -start-3 bottom-0 w-[27%] min-w-24 rounded-[1.6rem] bg-[#0B0F17] p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,.75)] ring-1 ring-white/20 sm:-start-8">
-        <img
-          src="/landing/guest-360.webp"
-          srcSet="/landing/guest-360.webp 360w, /landing/guest-520.webp 520w"
-          sizes="160px"
-          alt={t("guestShotAlt")}
-          decoding="async"
-          width={360}
-          height={612}
-          className="aspect-[9/16] w-full rounded-[1.25rem] object-cover object-top"
-        />
-      </div>
     </div>
   );
 }

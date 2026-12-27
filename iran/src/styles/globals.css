@@ -1731,3 +1731,261 @@ html [data-kind] {
 html [data-kind="hotel"] .sidebar-shade {
   background: oklch(0.22 max(calc(var(--brand-c) * 0.8), 0.05) var(--brand-h));
 }
+
+/* ── Home page in 3D (components/site/hero-3d.tsx, iran-map-3d.tsx, tilt-3d.tsx) ───────────────
+   Sizes and depths are in container units (cqw: 1% of the scene's width), so each scene keeps
+   its proportions on every screen. */
+.hero3d {
+  container-type: inline-size;
+  --h3-navy: oklch(0.23 0.05 262 / 0.92);
+  --h3-line: oklch(0.82 0.1 82 / 0.5);
+  --h3-ring: oklch(1 0 0 / 0.16);
+  --h3-accent: oklch(0.55 0.13 258);
+}
+.hero3d-viewport {
+  position: relative;
+  aspect-ratio: 1 / 0.74;
+  perspective: 1700px;
+  perspective-origin: 50% 35%;
+}
+.hero3d-stage,
+.hero3d-laptop {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.hero3d-stage {
+  transform: rotateX(11deg) rotateY(-17deg);
+  will-change: transform;
+}
+[dir="rtl"] .hero3d-stage {
+  transform: rotateX(11deg) rotateY(17deg);
+}
+.hero3d-floor,
+.hero3d-shadow {
+  position: absolute;
+  transform: rotateX(90deg);
+  pointer-events: none;
+}
+.hero3d-floor {
+  left: -70cqw;
+  top: -49cqw;
+  width: 240cqw;
+  height: 220cqw;
+  background-image:
+    linear-gradient(var(--h3-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--h3-line) 1px, transparent 1px);
+  background-size: 7cqw 7cqw;
+  background-position: center;
+  opacity: 0.28;
+  -webkit-mask-image: radial-gradient(closest-side, #000 15%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 15%, transparent 100%);
+}
+.hero3d-shadow {
+  left: -2cqw;
+  top: 30cqw;
+  width: 104cqw;
+  height: 62cqw;
+  background: radial-gradient(closest-side, oklch(0.05 0.02 262 / 0.75), transparent);
+  filter: blur(14px);
+}
+.hero3d-screen {
+  position: absolute;
+  left: 8cqw;
+  top: 5cqw;
+  width: 84cqw;
+  padding: 1.1cqw;
+  border-radius: 2.2cqw;
+  background: #0b0f17;
+  box-shadow:
+    0 0 0 1px oklch(1 0 0 / 0.12),
+    0 4cqw 9cqw -2cqw oklch(0.05 0.02 262 / 0.7);
+  transform-origin: 50% 100%;
+  transform: rotateX(6deg);
+  overflow: hidden;
+}
+.hero3d-screen img,
+.hero3d-phone img {
+  display: block;
+  width: 100%;
+}
+.hero3d-screen img {
+  border-radius: 1.2cqw;
+}
+.hero3d-deck {
+  position: absolute;
+  left: 3cqw;
+  top: calc(5cqw + 54.7cqw);
+  width: 94cqw;
+  height: 32cqw;
+  border-radius: 0 0 2.4cqw 2.4cqw;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  background:
+    radial-gradient(60% 40% at 50% 34%, oklch(0.42 0.02 262 / 0.55), transparent 70%),
+    linear-gradient(180deg, #c9d0db, #8e98a8);
+  box-shadow: inset 0 -0.6cqw 0 oklch(0.4 0.02 262 / 0.5);
+}
+.hero3d-deck::after {
+  /* The touchpad. */
+  content: "";
+  position: absolute;
+  left: 38%;
+  bottom: 9%;
+  width: 24%;
+  height: 26%;
+  border-radius: 1cqw;
+  background: oklch(1 0 0 / 0.16);
+  box-shadow: inset 0 0 0 1px oklch(0.4 0.02 262 / 0.25);
+}
+.hero3d-phone {
+  position: absolute;
+  inset-inline-start: -3cqw;
+  top: 15cqw;
+  width: 23cqw;
+  padding: 0.9cqw;
+  border-radius: 3.8cqw;
+  background: #0b0f17;
+  box-shadow:
+    0 0 0 1px oklch(1 0 0 / 0.18),
+    0 5cqw 9cqw -2cqw oklch(0.05 0.02 262 / 0.8);
+  transform: translateZ(30cqw) rotateY(-4deg);
+  overflow: hidden;
+}
+[dir="rtl"] .hero3d-phone {
+  transform: translateZ(30cqw) rotateY(4deg);
+}
+.hero3d-phone img {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 3cqw;
+}
+.hero3d-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, oklch(1 0 0 / 0.16) 0%, oklch(1 0 0 / 0.04) 28%, transparent 46%);
+  background-size: 200% 100%;
+  background-position: calc(30% + var(--hero-shift, 0) * 20%) 0;
+}
+.hero3d-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+  padding: 1.6cqw 2.6cqw 1.6cqw 1.8cqw;
+  border-radius: 2.4cqw;
+  font-size: max(10px, 2.5cqw);
+  line-height: 1.35;
+  color: #fff;
+  white-space: nowrap;
+  background: var(--h3-navy);
+  box-shadow:
+    0 0 0 1px var(--h3-ring),
+    0 3cqw 6cqw -1.5cqw oklch(0.05 0.02 262 / 0.75);
+}
+.hero3d-card-occ {
+  inset-inline-end: -5cqw;
+  top: 1cqw;
+  transform: translateZ(20cqw);
+}
+.hero3d-card-arr {
+  inset-inline-end: -7cqw;
+  top: 44cqw;
+  transform: translateZ(38cqw);
+}
+.hero3d-card-order {
+  inset-inline-start: 18cqw;
+  top: -5cqw;
+  transform: translateZ(26cqw);
+}
+.hero3d-ring {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 999px;
+  font-size: 1.1em;
+  color: #fff;
+  background: var(--h3-accent);
+}
+.hero3d-ring-brass {
+  background: var(--brass-gradient);
+  color: var(--brass-ink);
+}
+.hero3d-card-label {
+  display: block;
+  opacity: 0.7;
+}
+.hero3d-card-value {
+  display: block;
+  font-size: 1.55em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.hero3d-card-body {
+  display: block;
+  font-weight: 700;
+}
+
+/* Iran map in perspective (components/site/iran-map-3d.tsx). */
+.iran3d {
+  container-type: inline-size;
+  perspective: 1400px;
+}
+.iran3d canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Cards that tilt toward the pointer (components/site/tilt-3d.tsx). */
+.tilt3d {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.tilt3d[data-active] {
+  transition-duration: 0.12s;
+}
+.tilt3d-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    40rem circle at var(--tilt-gx, 50%) var(--tilt-gy, 50%),
+    oklch(1 0 0 / 0.12),
+    transparent 40%
+  );
+}
+.tilt3d[data-active] .tilt3d-glare {
+  opacity: 1;
+}
+
+/* Sections rise and unfold in depth as they scroll into view (browsers with scroll-driven
+   animations; elsewhere they simply show). */
+@keyframes reveal-3d {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translateY(48px) rotateX(16deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-3d {
+      transform-origin: 50% 100%;
+      animation: reveal-3d linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}

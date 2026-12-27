@@ -354,6 +354,17 @@
           "title": "Snapptrip, Alibaba, Jabama…",
           "body": "Each booking's platform and reference recorded; agency commissions in the books."
         }
+      },
+      "map": {
+        "label": "Map of Iran with connected hotels in Tehran, Tabriz, Mashhad, Isfahan, Shiraz and Kish",
+        "cities": {
+          "tehran": "Tehran",
+          "tabriz": "Tabriz",
+          "mashhad": "Mashhad",
+          "isfahan": "Isfahan",
+          "shiraz": "Shiraz",
+          "kish": "Kish"
+        }
       }
     },
     "howEyebrow": "Simple start",
@@ -497,6 +508,14 @@
       "subtitle": "Every part of the software, from bookings to the online booking engine, with real screens.",
       "duration": "2 min 17 s",
       "more": "Chapters and more videos →"
+    },
+    "hero3d": {
+      "occupancy": "Occupancy tonight",
+      "occupancyValue": "86%",
+      "arrivals": "Arrivals today",
+      "arrivalsValue": "24 guests",
+      "order": "Room 214 order",
+      "orderBody": "2 coffees, 1 cake → kitchen"
     }
   },
   "auth": {
