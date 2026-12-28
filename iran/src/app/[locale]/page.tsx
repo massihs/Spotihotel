@@ -1,13 +1,15 @@
 import { COMPANY } from "@/lib/company";
 import {
   ArrowLeft,
-  BedDouble,
   BarChart3,
+  BedDouble,
   Building2,
-  CalendarCheck,
   Calculator,
+  CalendarCheck,
   Check,
+  ChefHat,
   ChevronDown,
+  ConciergeBell,
   CreditCard,
   Flower2,
   Globe,
@@ -19,7 +21,6 @@ import {
   MessageSquareText,
   MonitorPlay,
   Phone,
-  X,
   QrCode,
   ReceiptText,
   Smartphone,
@@ -29,17 +30,18 @@ import {
   UtensilsCrossed,
   WifiOff,
   Wine,
+  X,
 } from "@/components/icons";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { DeviceScene } from "@/components/site/device-scene";
+import { FilmButton, FilmInline } from "@/components/site/film";
+import { IranMap3D } from "@/components/site/iran-map-3d";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { FilmButton, FilmInline } from "@/components/site/film";
-import { Hero3D } from "@/components/site/hero-3d";
-import { IranMap3D } from "@/components/site/iran-map-3d";
+import { SpeedStory } from "@/components/site/speed-story";
 import { Tilt3D } from "@/components/site/tilt-3d";
-import { buttonClasses } from "@/components/ui/button";
 import { getPathname, Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
@@ -49,13 +51,27 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   return { title: { absolute: t("metaTitle") }, description: t("metaDescription") };
 }
 
+/** Real screens of the software (demo hotel group), public/landing/3d. */
+const SHOT = (name: string, w = 1600) => `/landing/3d/${name}-${w}.webp`;
+
+/** The laptop of the hero goes through these screens, in this order. */
+const HERO_SCREENS = ["home", "planning", "frontdesk", "pos", "owner"];
+
+/** Four everyday tasks, told while scrolling, each with its screen. */
+const SPEED = [
+  { key: "booking", shot: "newstay" },
+  { key: "checkin", shot: "frontdesk" },
+  { key: "planning", shot: "planning" },
+  { key: "engine", shot: "booking" },
+] as const;
+
 const STEPS = [
   { key: "rooms", Icon: BedDouble },
   { key: "qr", Icon: QrCode },
   { key: "run", Icon: KeyRound },
 ] as const;
 
-/** Every module of the platform (the big three have their own cards above). */
+/** Every module of the platform (the big four have their own cards above). */
 const MODULES = [
   { key: "booking", Icon: CalendarCheck },
   { key: "revenue", Icon: TrendingUp },
@@ -88,185 +104,211 @@ const COMPARE_NONE = new Set<string>(["engine", "portal", "chain"]);
 const STATS = ["setup", "app", "langs", "modules"] as const;
 const FAQ = ["app", "data", "switch", "channels", "books", "chain", "offline"] as const;
 
+/** Spotihotel's own contact details (the "Contact us" section and the footer). */
+const CONTACT = COMPANY;
+
 export default async function LandingPage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("landing");
 
   return (
-    <div className="min-h-dvh bg-bg">
+    <div className="lp min-h-dvh">
       <SiteHeader home />
 
-      <main>
-        {/* ── Hero ────────────────────────────────────────── */}
-        <section className="landing-hero relative isolate overflow-hidden text-white">
-          <div aria-hidden="true" className="landing-grid pointer-events-none absolute inset-0 -z-10" />
-          <span aria-hidden="true" className="texture-grain -z-10 [--grain-opacity:0.14]" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:pt-24 lg:pb-28">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-white/85 ring-1 ring-white/15 backdrop-blur">
-                <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--brass)] opacity-60" />
-                  <span className="relative inline-flex size-2 rounded-full bg-[var(--brass)]" />
-                </span>
+      <main className="overflow-x-clip">
+        {/* ── Hero: the headline and the 3D scene ─────────── */}
+        <section className="relative isolate">
+          <div aria-hidden="true" className="lp-hero-bg" />
+          <div
+            aria-hidden="true"
+            className="landing-grid lp-lattice pointer-events-none absolute inset-0 -z-10"
+          />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-2 px-5 pt-12 pb-4 sm:px-8 sm:pt-16 lg:min-h-[min(calc(100svh-9rem),48rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-0 lg:py-6">
+            <div className="relative z-10 text-center lg:text-start">
+              <span className="lp-pill">
+                <span className="lp-dot" aria-hidden="true" />
                 {t("badge")}
               </span>
-              <h1 className="font-display mt-7 text-[2.9rem] leading-[1.2] text-balance sm:text-[4.25rem]">
+              <h1 className="font-display lp-h1 lp-title mt-7 text-balance">
                 {t.rich("titleRich", {
-                  hl: (chunks: ReactNode) => <span className="landing-highlight">{chunks}</span>,
+                  hl: (chunks: ReactNode) => <span className="lp-gold">{chunks}</span>,
                 })}
               </h1>
-              <span aria-hidden="true" className="ornament mt-6 [--ornament-width:5rem]" />
-              <p className="mt-5 max-w-xl text-lg leading-8 text-pretty text-white/75 sm:text-xl">
+              <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-pretty text-white/65 sm:text-xl sm:leading-9 lg:mx-0">
                 {t("subtitleShort")}
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Link href="/signup" className={buttonClasses("brass", "lg", "rounded-full px-7")}>
+              <div className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                <Link href="/signup" className="lp-btn-gold">
                   {t("ctaPrimary")}
                   <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
                 </Link>
-                <FilmButton
-                  label={t("ctaVideo")}
-                  title={t("film.title")}
-                  className="inline-flex h-12 items-center gap-2.5 rounded-full bg-white/10 ps-2.5 pe-6 font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/15"
-                />
+                <FilmButton label={t("ctaVideo")} title={t("film.title")} className="lp-btn-glass" />
+              </div>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-white/55 lg:justify-start">
+                {(["noApp", "zarinpal", "invoice"] as const).map((k) => (
+                  <span key={k} className="inline-flex items-center gap-2">
+                    <Check
+                      className="size-4 text-[color:var(--lp-gold-text)]"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    {t(`trust.${k}`)}
+                  </span>
+                ))}
                 <a
                   href={getPathname({ href: "/demo", locale })}
-                  className="px-2 text-sm font-semibold text-white/75 underline-offset-4 hover:text-white hover:underline"
+                  className="inline-flex items-center gap-1.5 font-semibold text-white/80 underline-offset-4 hover:text-white hover:underline"
                 >
+                  <MonitorPlay className="size-4" aria-hidden="true" />
                   {t("ctaDemo")}
                 </a>
               </div>
-              <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/65">
-                {(["noApp", "zarinpal", "invoice"] as const).map((k) => (
-                  <li key={k} className="flex items-center gap-1.5">
-                    <span className="grid size-5 place-items-center rounded-full bg-[image:var(--brass-gradient)] text-[color:var(--brass-ink)]">
-                      <Check className="size-3" strokeWidth={3} aria-hidden="true" />
-                    </span>
-                    {t(`trust.${k}`)}
-                  </li>
-                ))}
-              </ul>
             </div>
-            <Hero3D
-              labels={{
-                shotAlt: t("heroShotAlt"),
-                guestAlt: t("guestShotAlt"),
-                occupancy: t("hero3d.occupancy"),
-                occupancyValue: t("hero3d.occupancyValue"),
-                arrivals: t("hero3d.arrivals"),
-                arrivalsValue: t("hero3d.arrivalsValue"),
-                order: t("hero3d.order"),
-                orderBody: t("hero3d.orderBody"),
-              }}
+
+            <DeviceScene
+              className="aspect-[1.4] w-full max-lg:mx-auto max-lg:mt-4 max-lg:max-w-2xl lg:-me-12 lg:aspect-[1.12] lg:w-[calc(100%+3rem)]"
+              screens={HERO_SCREENS.map((n) => SHOT(n))}
+              phone={SHOT("g-stay", 585)}
+              alt={`${t("heroShotAlt")}. ${t("guestShotAlt")}`}
+              chips={[
+                {
+                  icon: <TrendingUp className="size-4" aria-hidden="true" />,
+                  label: t("hero3d.occupancy"),
+                  value: t("hero3d.occupancyValue"),
+                  tone: "blue",
+                },
+                {
+                  icon: <BedDouble className="size-4" aria-hidden="true" />,
+                  label: t("hero3d.arrivals"),
+                  value: t("hero3d.arrivalsValue"),
+                  tone: "green",
+                },
+                {
+                  icon: <ConciergeBell className="size-4" aria-hidden="true" />,
+                  label: t("hero3d.order"),
+                  value: t("hero3d.orderBody"),
+                  tone: "brass",
+                },
+              ]}
             />
           </div>
-        </section>
 
-        {/* ── Stats strip ─────────────────────────────────── */}
-        <section className="border-b border-border">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 sm:grid-cols-4">
-            {STATS.map((k, i) => (
-              <div
-                key={k}
-                className={cn(
-                  "px-4 py-8 text-center sm:px-6",
-                  i % 2 === 1 && "border-s border-border",
-                  i >= 2 && "border-t border-border sm:border-t-0",
-                  i === 2 && "sm:border-s",
-                )}
-              >
-                <p className="text-3xl font-black tracking-tight text-accent-text">{t(`stats.${k}.value`)}</p>
-                <p className="mt-1.5 text-sm text-fg-muted">{t(`stats.${k}.label`)}</p>
-              </div>
-            ))}
+          {/* ── Key figures ── */}
+          <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+            <dl className="lp-glass grid grid-cols-2 lg:grid-cols-4">
+              {STATS.map((k, i) => (
+                <div
+                  key={k}
+                  className={cn(
+                    "flex flex-col-reverse items-center px-4 py-6 text-center sm:py-8",
+                    i % 2 === 1 && "border-s border-white/[0.07]",
+                    i >= 2 && "border-t border-white/[0.07] lg:border-t-0",
+                    i === 2 && "lg:border-s",
+                  )}
+                >
+                  <dt className="mt-2 text-sm text-white/55">{t(`stats.${k}.label`)}</dt>
+                  <dd className="lp-stat">{t(`stats.${k}.value`)}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
         {/* ── The film ────────────────────────────────────── */}
-        <section className="mx-auto max-w-5xl px-4 pt-14 sm:px-6 sm:pt-24">
-          <SectionTitle eyebrow={t("film.eyebrow")} title={t("film.title")} subtitle={t("film.subtitle")} />
-          <FilmInline
-            title={t("film.title")}
-            label={t("film.duration")}
-            className="reveal-3d mt-10 sm:mt-12"
-          />
-          <p className="mt-4 text-center text-sm">
-            <Link href="/videos" className="font-semibold text-accent-text hover:underline">
+        <section className="relative mx-auto max-w-6xl px-5 pt-24 sm:px-8 sm:pt-36">
+          <SectionHeading eyebrow={t("film.eyebrow")} title={t("film.title")} subtitle={t("film.subtitle")} />
+          <div className="reveal-3d relative mt-12 sm:mt-16">
+            <span aria-hidden="true" className="lp-film-glow" />
+            <FilmInline
+              title={t("film.title")}
+              label={t("film.duration")}
+              className="rounded-[1.75rem] shadow-[0_60px_120px_-50px_rgb(0_0_0/0.9)] ring-white/10"
+            />
+          </div>
+          <p className="mt-6 text-center">
+            <Link href="/videos" className="lp-link">
               {t("film.more")}
             </Link>
           </p>
         </section>
 
+        {/* ── Speed: four tasks, the screen turning in 3D ── */}
+        <section id="speed" className="relative mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-36">
+          <SectionHeading
+            eyebrow={t("speed.eyebrow")}
+            title={t("speed.title")}
+            subtitle={t("speed.subtitle")}
+          />
+          <div className="mt-8 lg:mt-0">
+            <SpeedStory
+              items={SPEED.map(({ key, shot }) => ({
+                key,
+                metric: t(`speed.items.${key}.metric`),
+                title: t(`speed.items.${key}.title`),
+                body: t(`speed.items.${key}.body`),
+                shot: SHOT(shot),
+                alt: t(`speed.items.${key}.title`),
+              }))}
+            />
+          </div>
+        </section>
+
         {/* ── Platform (bento) ────────────────────────────── */}
-        <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6 sm:py-24">
-          <SectionTitle
+        <section
+          id="features"
+          className="relative mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-36"
+        >
+          <SectionHeading
             eyebrow={t("platform.eyebrow")}
             title={t("platform.title")}
             subtitle={t("platform.subtitle")}
           />
-          {/* Phones: the three cards side by side, swiped, instead of three screens of scrolling. */}
-          <div className="reveal-3d mt-8 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto pb-2 max-sm:-mx-4 max-sm:px-4 sm:mt-14 sm:grid sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
-            <BentoCard
-              className="w-[86%] shrink-0 snap-start sm:w-auto lg:col-span-2 lg:row-span-2"
+          <div className="reveal-3d mt-12 grid gap-4 sm:mt-16 lg:grid-cols-3">
+            <Bento
+              className="lg:col-span-2"
               Icon={KeyRound}
               title={t("platform.planning.title")}
               body={t("platform.planning.body")}
             >
-              <Screenshot name="planning" alt={t("platform.planning.title")} className="mt-6" />
-              <div className="mt-4 flex flex-wrap gap-2 max-sm:hidden">
-                {(["noApp", "zarinpal", "invoice"] as const).map((k) => (
-                  <span
-                    key={k}
-                    className="k-cut k-sm inline-flex items-center gap-1.5 bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-text"
-                  >
-                    <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
-                    {t(`trust.${k}`)}
-                  </span>
-                ))}
-              </div>
-            </BentoCard>
-            <BentoCard
-              className="w-[86%] shrink-0 snap-start sm:w-auto"
+              <Peek name="planning" alt={t("platform.planning.title")} />
+            </Bento>
+            <Bento
+              className="lg:row-span-2"
               Icon={QrCode}
               title={t("platform.qr.title")}
               body={t("platform.qr.body")}
             >
-              <div className="relative mx-auto mt-6 h-72 w-48 overflow-hidden rounded-t-[2rem] border-[6px] border-b-0 border-[#0B0F17] bg-[#0B0F17] shadow-[var(--shadow-float)]">
+              <div className="lp-phone">
                 <img
-                  src="/landing/guest-360.webp"
-                  srcSet="/landing/guest-360.webp 360w, /landing/guest-520.webp 520w"
-                  sizes="192px"
-                  alt={t("platform.qr.title")}
+                  src={SHOT("g-stay", 390)}
+                  srcSet={`${SHOT("g-stay", 390)} 390w, ${SHOT("g-stay", 585)} 585w`}
+                  sizes="216px"
+                  alt={t("guestShotAlt")}
                   loading="lazy"
                   decoding="async"
-                  width={360}
-                  height={612}
-                  className="w-full rounded-t-[1.6rem]"
+                  width={390}
+                  height={664}
                 />
               </div>
-            </BentoCard>
-            <BentoCard
-              className="w-[86%] shrink-0 snap-start sm:w-auto"
-              Icon={BarChart3}
-              title={t("platform.reports.title")}
-              body={t("platform.reports.body")}
-            >
-              <Screenshot name="ledger" alt={t("platform.reports.title")} className="mt-6" />
-            </BentoCard>
+            </Bento>
+            <Bento Icon={BarChart3} title={t("platform.reports.title")} body={t("platform.reports.body")}>
+              <Peek name="ledger" alt={t("platform.reports.title")} />
+            </Bento>
+            <Bento Icon={ChefHat} title={t("platform.kds.title")} body={t("platform.kds.body")}>
+              <Peek name="pos" alt={t("platform.kds.title")} />
+            </Bento>
           </div>
-          {/* Phones: a swipeable row instead of six rows of two. */}
-          <ul className="reveal-3d mt-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto pb-2 max-sm:-mx-4 max-sm:px-4 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0 lg:grid-cols-4">
+          <ul className="reveal-3d mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {MODULES.map(({ key, Icon }) => (
-              <li
-                key={key}
-                className="group w-48 shrink-0 snap-start rounded-3xl bg-surface p-4 ring-1 ring-border transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-float)] sm:w-auto sm:p-5"
-              >
-                <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-text transition group-hover:bg-accent group-hover:text-accent-fg">
+              <li key={key} className="lp-tile">
+                <span className="lp-tile-icon">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 font-bold">{t(`platform.mods.${key}.title`)}</h3>
-                <p className="mt-1.5 text-xs leading-5 text-fg-muted sm:text-sm sm:leading-6">
+                <h3 className="mt-4 text-[0.95rem] font-bold text-white sm:text-base">
+                  {t(`platform.mods.${key}.title`)}
+                </h3>
+                <p className="mt-1.5 text-xs leading-5 text-white/55 sm:text-sm sm:leading-6">
                   {t(`platform.mods.${key}.body`)}
                 </p>
               </li>
@@ -275,99 +317,93 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         </section>
 
         {/* ── How it works ────────────────────────────────── */}
-        <section id="how" className="scroll-mt-20 border-y border-border bg-surface">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-24">
-            <SectionTitle eyebrow={t("howEyebrow")} title={t("howTitle")} subtitle={t("howSubtitle")} />
-            <ol className="relative mt-8 grid gap-5 sm:mt-14 md:grid-cols-3 md:gap-6">
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-[16%] top-7 hidden border-t-2 border-dashed border-border-strong md:block"
-              />
-              {STEPS.map(({ key, Icon }, i) => (
-                <li key={key} className="reveal-3d relative flex items-start gap-4 md:block md:text-center">
-                  <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl bg-accent text-accent-fg shadow-[0_10px_24px_-10px_var(--accent)] md:mx-auto md:size-14">
-                    <Icon className="size-6" aria-hidden="true" />
-                    <span className="absolute -end-2 -top-2 grid size-6 place-items-center rounded-full bg-ink text-xs font-bold text-ink-fg tabular-nums">
-                      {i + 1}
-                    </span>
-                  </span>
-                  <span className="block">
-                    <h3 className="text-lg font-bold md:mt-5">{t(`howSteps.${key}.title`)}</h3>
-                    <p className="mt-1 max-w-xs leading-7 text-fg-muted md:mx-auto md:mt-2">
-                      {t(`howSteps.${key}.body`)}
-                    </p>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <section id="how" className="relative mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-36">
+          <SectionHeading eyebrow={t("howEyebrow")} title={t("howTitle")} subtitle={t("howSubtitle")} />
+          <ol className="reveal-3d relative mt-12 grid gap-4 sm:mt-16 md:grid-cols-3 md:gap-5">
+            <span aria-hidden="true" className="lp-how-line hidden md:block" />
+            {STEPS.map(({ key, Icon }, i) => (
+              <li key={key} className="lp-card group relative overflow-hidden p-7 sm:p-8">
+                <span aria-hidden="true" className="lp-num">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="lp-cube">
+                  <Icon className="size-6" aria-hidden="true" />
+                </span>
+                <h3 className="mt-7 text-xl font-bold text-white">{t(`howSteps.${key}.title`)}</h3>
+                <p className="mt-2.5 leading-7 text-white/60">{t(`howSteps.${key}.body`)}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* ── Made for Iran ───────────────────────────────── */}
-        <section className="px-4 py-14 sm:px-6 sm:py-24">
-          <div className="landing-hero relative isolate mx-auto max-w-6xl overflow-hidden rounded-2xl px-5 py-10 text-white sm:px-12 sm:py-14">
-            <div aria-hidden="true" className="landing-grid pointer-events-none absolute inset-0 -z-10" />
-            <span aria-hidden="true" className="texture-grain -z-10 [--grain-opacity:0.14]" />
-            <SectionTitle eyebrow={t("iran.eyebrow")} title={t("iran.title")} dark />
-            <div className="reveal-3d mx-auto mt-4 -mb-4 max-w-3xl sm:mt-6 sm:-mb-8">
-              <IranMap3D
-                label={t("iran.map.label")}
-                cityNames={{
-                  tehran: t("iran.map.cities.tehran"),
-                  tabriz: t("iran.map.cities.tabriz"),
-                  mashhad: t("iran.map.cities.mashhad"),
-                  isfahan: t("iran.map.cities.isfahan"),
-                  shiraz: t("iran.map.cities.shiraz"),
-                  kish: t("iran.map.cities.kish"),
-                }}
-              />
+        <section className="relative mt-24 sm:mt-36">
+          <div className="lp-band relative isolate overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="landing-grid lp-lattice pointer-events-none absolute inset-0 -z-10 opacity-60"
+            />
+            <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
+              <div>
+                <SectionHeading align="start" eyebrow={t("iran.eyebrow")} title={t("iran.title")} />
+                <ul className="reveal-3d mt-10 grid gap-3 sm:grid-cols-2">
+                  {MADE_FOR_IRAN.map(({ key, Icon }) => (
+                    <li key={key} className="lp-tile flex items-start gap-3.5">
+                      <span className="lp-icon size-10 shrink-0 rounded-xl">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <span>
+                        <span className="block font-bold text-white">{t(`iran.items.${key}.title`)}</span>
+                        <span className="mt-1 block text-sm leading-6 text-white/55">
+                          {t(`iran.items.${key}.body`)}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="reveal-3d max-lg:-order-1 lg:-me-8">
+                <IranMap3D
+                  label={t("iran.map.label")}
+                  cityNames={{
+                    tehran: t("iran.map.cities.tehran"),
+                    tabriz: t("iran.map.cities.tabriz"),
+                    mashhad: t("iran.map.cities.mashhad"),
+                    isfahan: t("iran.map.cities.isfahan"),
+                    shiraz: t("iran.map.cities.shiraz"),
+                    kish: t("iran.map.cities.kish"),
+                  }}
+                />
+              </div>
             </div>
-            <ul className="reveal-3d mt-8 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-4 lg:grid-cols-3">
-              {MADE_FOR_IRAN.map(({ key, Icon }) => (
-                <li
-                  key={key}
-                  className="flex items-center gap-3 rounded-2xl bg-white/[0.05] p-3 ring-1 ring-white/10 backdrop-blur-sm transition hover:bg-white/[0.08] sm:items-start sm:gap-4 sm:p-5"
-                >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[image:var(--brass-gradient)] text-[color:var(--brass-ink)] shadow-[0_8px_20px_-10px_var(--brass-glow)] sm:size-11">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-bold sm:text-base">
-                      {t(`iran.items.${key}.title`)}
-                    </span>
-                    <span className="mt-1 block text-sm leading-6 text-white/65 max-sm:hidden">
-                      {t(`iran.items.${key}.body`)}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
         {/* ── Compared with a classic hotel program ───────── */}
-        <section className="mx-auto max-w-5xl px-4 pb-14 sm:px-6 sm:pb-24">
-          <SectionTitle eyebrow={t("compare.eyebrow")} title={t("compare.title")} />
+        <section className="relative mx-auto max-w-5xl px-5 pt-24 sm:px-8 sm:pt-36">
+          <SectionHeading eyebrow={t("compare.eyebrow")} title={t("compare.title")} />
           {/* Phones: one card per row, both answers visible, instead of a table that scrolls sideways. */}
-          <ul className="reveal-3d mt-8 space-y-2 md:hidden">
+          <ul className="reveal-3d mt-10 space-y-2.5 md:hidden">
             {COMPARE.map((k) => (
-              <li key={k} className="rounded-2xl bg-surface px-4 py-3 ring-1 ring-border">
-                <p className="text-sm font-bold">{t(`compare.rows.${k}.label`)}</p>
-                <p className="mt-1.5 flex items-start gap-2 text-sm">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-success text-white">
+              <li key={k} className="lp-tile">
+                <p className="text-sm font-bold text-white">{t(`compare.rows.${k}.label`)}</p>
+                <p className="mt-2 flex items-start gap-2 text-sm text-white/85">
+                  <span className="lp-yes mt-0.5">
                     <Check className="size-3" strokeWidth={3} aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="font-semibold text-accent-text">{t("compare.us")}: </span>
+                    <span className="font-semibold text-[color:var(--lp-gold-text)]">
+                      {t("compare.us")}:{" "}
+                    </span>
                     {t(`compare.rows.${k}.us`)}
                   </span>
                 </p>
-                <p className="mt-1 flex items-start gap-2 text-xs leading-5 text-fg-muted">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-surface-3 text-fg-subtle">
+                <p className="mt-1.5 flex items-start gap-2 text-xs leading-5 text-white/45">
+                  <span className="lp-no mt-0.5">
                     {COMPARE_NONE.has(k) ? (
                       <X className="size-3" strokeWidth={3} aria-hidden="true" />
                     ) : (
-                      <span className="size-1.5 rounded-full bg-fg-subtle" />
+                      <span className="size-1.5 rounded-full bg-current" />
                     )}
                   </span>
                   <span>
@@ -378,39 +414,39 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
               </li>
             ))}
           </ul>
-          <div className="reveal-3d mt-10 overflow-x-auto rounded-3xl bg-surface ring-1 ring-border max-md:hidden">
-            <table className="w-full min-w-[36rem] text-sm">
+          <div className="lp-card reveal-3d mt-14 overflow-hidden max-md:hidden">
+            <table className="w-full text-[0.95rem]">
               <thead>
-                <tr className="border-b border-border text-start">
-                  <th scope="col" className="w-1/3 px-5 py-4 text-start font-semibold text-fg-muted">
+                <tr className="border-b border-white/[0.07]">
+                  <th scope="col" className="w-[30%] px-6 py-5 text-start">
                     <span className="sr-only">{t("compare.feature")}</span>
                   </th>
-                  <th scope="col" className="bg-accent-soft px-5 py-4 text-start font-bold text-accent-text">
+                  <th scope="col" className="lp-us-head px-6 py-5 text-start">
                     {t("compare.us")}
                   </th>
-                  <th scope="col" className="px-5 py-4 text-start font-semibold text-fg-muted">
+                  <th scope="col" className="px-6 py-5 text-start font-semibold text-white/45">
                     {t("compare.them")}
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {COMPARE.map((k) => (
-                  <tr key={k} className="border-b border-border last:border-b-0">
-                    <th scope="row" className="px-5 py-3.5 text-start font-semibold">
+                  <tr key={k} className="border-b border-white/[0.06] last:border-b-0">
+                    <th scope="row" className="px-6 py-4 text-start font-semibold text-white">
                       {t(`compare.rows.${k}.label`)}
                     </th>
-                    <td className="bg-accent-soft/50 px-5 py-3.5">
-                      <span className="flex items-start gap-2">
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-success text-white">
+                    <td className="lp-us-cell px-6 py-4 text-white/90">
+                      <span className="flex items-start gap-2.5">
+                        <span className="lp-yes mt-0.5">
                           <Check className="size-3" strokeWidth={3} aria-hidden="true" />
                         </span>
                         {t(`compare.rows.${k}.us`)}
                       </span>
                     </td>
-                    <td className="px-5 py-3.5 text-fg-muted">
-                      <span className="flex items-start gap-2">
+                    <td className="px-6 py-4 text-white/45">
+                      <span className="flex items-start gap-2.5">
                         {COMPARE_NONE.has(k) ? (
-                          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-surface-3 text-fg-subtle">
+                          <span className="lp-no mt-0.5">
                             <X className="size-3" strokeWidth={3} aria-hidden="true" />
                           </span>
                         ) : null}
@@ -425,30 +461,37 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         </section>
 
         {/* ── FAQ ─────────────────────────────────────────── */}
-        <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 pb-14 sm:px-6 sm:pb-24">
-          <SectionTitle title={t("faqTitle")} />
-          <div className="reveal-3d mt-10 space-y-3">
-            {FAQ.map((k) => (
-              <details
-                key={k}
-                className="group rounded-2xl bg-surface px-6 py-5 ring-1 ring-border open:ring-accent/40 [&_summary::-webkit-details-marker]:hidden"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
-                  {t(`hotelFaq.${k}.q`)}
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-2 transition group-open:rotate-180 group-open:bg-accent group-open:text-accent-fg">
-                    <ChevronDown className="size-4" aria-hidden="true" />
-                  </span>
-                </summary>
-                <p className="mt-3 leading-7 text-fg-muted">{t(`hotelFaq.${k}.a`)}</p>
-              </details>
-            ))}
+        <section id="faq" className="relative mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-36">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <SectionHeading align="start" title={t("faqTitle")} subtitle={t("contact.subtitle")} />
+              <a href="#contact" className="lp-btn-glass mt-8 max-lg:hidden">
+                <span className="grid size-8 place-items-center rounded-full bg-white/10">
+                  <MessageSquareText className="size-4" aria-hidden="true" />
+                </span>
+                {t("nav.contact")}
+              </a>
+            </div>
+            <div className="reveal-3d space-y-3">
+              {FAQ.map((k) => (
+                <details key={k} className="lp-faq group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[1.05rem] font-semibold text-white">
+                    {t(`hotelFaq.${k}.q`)}
+                    <span className="lp-faq-icon">
+                      <ChevronDown className="size-4" aria-hidden="true" />
+                    </span>
+                  </summary>
+                  <p className="mt-3 leading-8 text-white/60">{t(`hotelFaq.${k}.a`)}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* ── Contact ─────────────────────────────────────── */}
-        <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-20 sm:px-6">
-          <SectionTitle title={t("contact.title")} subtitle={t("contact.subtitle")} />
-          <div className="mt-8 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface sm:mt-10 sm:grid sm:grid-cols-3 sm:gap-4 sm:divide-y-0 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent">
+        <section id="contact" className="relative mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-36">
+          <SectionHeading title={t("contact.title")} />
+          <div className="reveal-3d mt-12 grid gap-4 sm:grid-cols-3">
             {[
               {
                 key: "phone",
@@ -460,25 +503,22 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
               { key: "email", Icon: Mail, value: CONTACT.email, href: `mailto:${CONTACT.email}`, ltr: true },
               { key: "address", Icon: MapPin, value: t("contact.addressValue"), href: null, ltr: false },
             ].map(({ key, Icon, value, href, ltr }) => (
-              <div
-                key={key}
-                className="flex items-start gap-4 p-4 sm:rounded-2xl sm:border sm:border-border sm:bg-surface sm:p-5 sm:shadow-[var(--shadow-soft)]"
-              >
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-text">
+              <div key={key} className="lp-tile flex items-start gap-4 p-5 sm:p-6">
+                <span className="lp-icon size-11 shrink-0 rounded-xl">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm text-fg-muted">{t(`contact.${key}`)}</span>
+                  <span className="block text-sm text-white/50">{t(`contact.${key}`)}</span>
                   {href ? (
                     <a
                       href={href}
                       dir={ltr ? "ltr" : undefined}
-                      className="mt-1 block font-semibold break-words text-fg hover:text-accent-text"
+                      className="mt-1 block font-semibold break-words text-white hover:text-[color:var(--lp-gold-text)]"
                     >
                       {value}
                     </a>
                   ) : (
-                    <span className="mt-1 block leading-7 font-semibold">{value}</span>
+                    <span className="mt-1 block leading-7 font-semibold text-white">{value}</span>
                   )}
                 </span>
               </div>
@@ -486,26 +526,22 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           </div>
         </section>
 
-        {/* ── Final CTA ───────────────────────────────────── */}
-        <section className="px-4 pb-14 sm:px-6 sm:pb-24">
-          <div className="landing-hero reveal-3d relative isolate mx-auto max-w-6xl overflow-hidden rounded-2xl px-6 py-12 text-center text-white sm:px-12 sm:py-16">
-            <div aria-hidden="true" className="landing-grid pointer-events-none absolute inset-0 -z-10" />
-            <span aria-hidden="true" className="texture-grain -z-10 [--grain-opacity:0.14]" />
-            <h2 className="font-display mx-auto max-w-2xl text-4xl leading-[1.25] text-balance sm:text-5xl">
-              {t("finalTitle")}
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl leading-8 text-white/70">{t("finalBody")}</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href="/signup" className={buttonClasses("brass", "lg", "rounded-full px-8")}>
+        {/* ── Final call: on a moving floor of light ──────── */}
+        <section className="relative px-5 pt-24 pb-24 sm:px-8 sm:pt-36 sm:pb-32">
+          <div className="lp-cta reveal-3d relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-6 py-16 text-center sm:px-12 sm:py-24">
+            <div aria-hidden="true" className="lp-cta-floor" />
+            <span aria-hidden="true" className="lp-cta-orb" />
+            <h2 className="font-display lp-h2 lp-title mx-auto max-w-3xl text-balance">{t("finalTitle")}</h2>
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-white/65">{t("finalBody")}</p>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <Link href="/signup" className="lp-btn-gold">
                 {t("ctaPrimary")}
+                <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
               </Link>
-              <Link
-                href="/demo"
-                className="inline-flex h-12 items-center gap-2 rounded-md bg-white/10 px-7 font-semibold text-white ring-1 ring-white/20 hover:bg-white/15"
-              >
+              <a href={getPathname({ href: "/demo", locale })} className="lp-btn-glass ps-6 pe-6">
                 <MonitorPlay className="size-4" aria-hidden="true" />
                 {t("ctaDemo")}
-              </Link>
+              </a>
             </div>
           </div>
         </section>
@@ -516,34 +552,36 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
   );
 }
 
-/** Spotihotel's own contact details (the "Contact us" section and the footer). */
-const CONTACT = COMPANY;
-
-function SectionTitle({
+function SectionHeading({
   eyebrow,
   title,
   subtitle,
-  dark = false,
+  align = "center",
 }: {
   eyebrow?: string;
   title: string;
   subtitle?: string;
-  dark?: boolean;
+  align?: "center" | "start";
 }) {
   return (
-    <div className="reveal-3d mx-auto max-w-2xl text-center">
-      {eyebrow ? (
-        <p className={cn("eyebrow", dark && "[--eyebrow-color:var(--landing-glow-text)]")}>{eyebrow}</p>
-      ) : null}
-      <h2 className="font-display mt-3 text-[2.15rem] leading-[1.25] text-balance sm:text-5xl">{title}</h2>
+    <div className={cn("reveal-3d", align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-xl")}>
+      {eyebrow ? <span className="lp-pill lp-eyebrow">{eyebrow}</span> : null}
+      <h2 className={cn("font-display lp-h2 lp-title text-balance", eyebrow && "mt-6")}>{title}</h2>
       {subtitle ? (
-        <p className={cn("mt-4 text-lg leading-8", dark ? "text-white/70" : "text-fg-muted")}>{subtitle}</p>
+        <p
+          className={cn(
+            "mt-5 text-lg leading-8 text-pretty text-white/60",
+            align === "center" && "mx-auto max-w-2xl",
+          )}
+        >
+          {subtitle}
+        </p>
       ) : null}
     </div>
   );
 }
 
-function BentoCard({
+function Bento({
   Icon,
   title,
   body,
@@ -557,41 +595,30 @@ function BentoCard({
   children?: ReactNode;
 }) {
   return (
-    <Tilt3D
-      max={5}
-      className={cn("flex flex-col rounded-3xl bg-surface p-5 ring-1 ring-border sm:p-7", className)}
-    >
-      <span className="grid size-12 place-items-center rounded-2xl bg-accent text-accent-fg">
-        <Icon className="size-6" aria-hidden="true" />
+    <Tilt3D max={4} className={cn("lp-card group flex flex-col overflow-hidden p-6 sm:p-8", className)}>
+      <span className="lp-icon">
+        <Icon className="size-5" aria-hidden="true" />
       </span>
-      <h3 className="mt-5 text-xl font-bold">{title}</h3>
-      <p className="mt-2 leading-7 text-fg-muted">{body}</p>
-      <div className="flex flex-1 flex-col justify-end">{children}</div>
+      <h3 className="mt-6 text-xl font-bold text-white sm:text-[1.4rem]">{title}</h3>
+      <p className="mt-2.5 max-w-xl leading-7 text-white/60">{body}</p>
+      <div className="mt-auto pt-8">{children}</div>
     </Tilt3D>
   );
 }
 
-/** A real screen of the software in a browser window, responsive WebP. */
-function Screenshot({ name, alt, className }: { name: string; alt: string; className?: string }) {
+/** A real screen of the software rising from the bottom of its card, tilted back in 3D. */
+function Peek({ name, alt }: { name: string; alt: string }) {
   return (
-    <div
-      className={cn("overflow-hidden rounded-2xl bg-[#0B0F17] p-1.5 shadow-[var(--shadow-float)]", className)}
-    >
-      <div className="flex gap-1.5 px-2 pt-0.5 pb-1.5" aria-hidden="true">
-        <span className="size-2.5 rounded-full bg-white/25" />
-        <span className="size-2.5 rounded-full bg-white/25" />
-        <span className="size-2.5 rounded-full bg-white/25" />
-      </div>
+    <div className="lp-peek">
       <img
-        src={`/landing/${name}-960.webp`}
-        srcSet={`/landing/${name}-960.webp 960w, /landing/${name}-1600.webp 1600w`}
+        src={SHOT(name, 960)}
+        srcSet={`${SHOT(name, 960)} 960w, ${SHOT(name, 1600)} 1600w`}
         sizes="(min-width: 1024px) 760px, 100vw"
         alt={alt}
         loading="lazy"
         decoding="async"
         width={1600}
         height={1000}
-        className="w-full rounded-xl"
       />
     </div>
   );

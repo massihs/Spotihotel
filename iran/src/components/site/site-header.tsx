@@ -19,7 +19,13 @@ export async function SiteHeader({
   const t = await getTranslations("landing");
   const anchor = (id: string) => (home ? `#${id}` : `/#${id}`);
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-bg/80 backdrop-blur-xl">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b backdrop-blur-xl",
+        // Home: the night page shows through a darker glass.
+        home ? "border-white/[0.06] bg-bg/65" : "border-border/70 bg-bg/80",
+      )}
+    >
       <Beacon />
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
         <Logo />
@@ -58,7 +64,8 @@ export async function SiteHeader({
             {t("ctaDemo")}
           </Link>
           <LanguageSwitcher className="hidden sm:inline-flex" />
-          <ThemeToggle />
+          {/* The home page is always at night: no day/night switch there. */}
+          {home ? null : <ThemeToggle />}
           <Link
             href="/login"
             aria-label={t("ctaSecondary")}
@@ -67,7 +74,10 @@ export async function SiteHeader({
             <LogIn className="size-4 sm:hidden" aria-hidden="true" />
             <span className="max-sm:sr-only">{t("ctaSecondary")}</span>
           </Link>
-          <Link href="/signup" className={buttonClasses("accent", "sm", "h-9 px-4")}>
+          <Link
+            href="/signup"
+            className={home ? "lp-btn-gold lp-btn-sm" : buttonClasses("accent", "sm", "h-9 px-4")}
+          >
             {/* Phones: the short label, so the bar never overflows in English or French. */}
             <span className="sm:hidden">{t("footer.signup")}</span>
             <span className="hidden sm:inline">{t("ctaPrimary")}</span>

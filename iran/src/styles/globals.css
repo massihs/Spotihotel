@@ -1732,202 +1732,729 @@ html [data-kind="hotel"] .sidebar-shade {
   background: oklch(0.22 max(calc(var(--brand-c) * 0.8), 0.05) var(--brand-h));
 }
 
-/* ── Home page in 3D (components/site/hero-3d.tsx, iran-map-3d.tsx, tilt-3d.tsx) ───────────────
-   Sizes and depths are in container units (cqw: 1% of the scene's width), so each scene keeps
-   its proportions on every screen. */
-.hero3d {
-  container-type: inline-size;
-  --h3-navy: oklch(0.23 0.05 262 / 0.92);
-  --h3-line: oklch(0.82 0.1 82 / 0.5);
-  --h3-ring: oklch(1 0 0 / 0.16);
-  --h3-accent: oklch(0.55 0.13 258);
+/* ── Home page (app/[locale]/page.tsx): always at night ─────────────────────────────────────
+   Deep night blue, brass highlights, glass panels; the page sets its own tokens so the header,
+   footer and shared components inside it turn dark too, whatever the visitor's theme.
+   Colours are literal (or a whole var()): the CSS optimizer drops colour functions with var()
+   written inside them. */
+.lp {
+  color-scheme: dark;
+  --lp-ink: oklch(0.135 0.028 263);
+  --lp-gold-a: oklch(0.94 0.06 90);
+  --lp-gold-b: oklch(0.77 0.125 74);
+  --lp-gold-text: oklch(0.86 0.09 82);
+  --bg: oklch(0.135 0.028 263);
+  --surface: oklch(0.185 0.032 263);
+  --surface-2: oklch(0.225 0.034 263);
+  --surface-3: oklch(0.27 0.035 263);
+  --border: oklch(1 0 0 / 0.09);
+  --border-strong: oklch(1 0 0 / 0.16);
+  --fg: oklch(0.975 0.004 260);
+  --fg-muted: oklch(0.78 0.018 262);
+  --fg-subtle: oklch(0.62 0.02 262);
+  --ink: oklch(0.975 0.004 260);
+  --ink-hover: oklch(0.87 0.007 255);
+  --ink-fg: oklch(0.135 0.028 263);
+  --accent: oklch(0.7 0.11 258);
+  --accent-hover: oklch(0.75 0.11 258);
+  --accent-text: oklch(0.84 0.07 258);
+  --accent-soft: oklch(0.3 0.05 258);
+  --accent-soft-2: oklch(0.36 0.06 258);
+  --shadow-color: 0 0% 0%;
+  background: var(--bg);
+  color: var(--fg);
 }
-.hero3d-viewport {
+/* Overscroll and the strip under the footer stay night blue. */
+html:has(.lp) {
+  background: oklch(0.135 0.028 263);
+}
+
+/* Type: the UI faces (Estedad for Persian and Arabic, Inter for Latin), heavy and tight,
+   in place of the serif of the other public pages. */
+.lp .font-display {
+  font-family: var(--app-font);
+  font-weight: 800;
+  line-height: 1.34;
+  letter-spacing: 0;
+}
+:root[dir="ltr"] .lp .font-display {
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.034em;
+}
+.lp-h1 {
+  font-size: clamp(2.4rem, 1.5rem + 3vw, 4.1rem);
+}
+.lp-h2 {
+  font-size: clamp(1.95rem, 1.35rem + 2.2vw, 3.35rem);
+}
+:root[dir="ltr"] .lp-h1 {
+  font-size: clamp(2.5rem, 1.5rem + 3vw, 4.15rem);
+}
+/* White fading to a cool grey, top to bottom; the highlighted words in brass. */
+.lp-title {
+  --lp-t-a: oklch(1 0 0);
+  --lp-t-b: oklch(0.8 0.03 262);
+  background-image: linear-gradient(180deg, var(--lp-t-a) 30%, var(--lp-t-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lp-gold {
+  background-image: linear-gradient(100deg, var(--lp-gold-a), var(--lp-gold-b) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.lp-h1 .lp-gold {
+  white-space: nowrap;
+}
+
+/* Pills, buttons, links. */
+.lp-pill {
+  --lp-p-a: oklch(1 0 0 / 0.08);
+  --lp-p-b: oklch(1 0 0 / 0.025);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: oklch(1 0 0 / 0.82);
+  background-image: linear-gradient(180deg, var(--lp-p-a), var(--lp-p-b));
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.1),
+    inset 0 1px 0 oklch(1 0 0 / 0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.lp-eyebrow {
+  color: var(--lp-gold-text);
+  font-weight: 700;
+}
+.lp-dot {
   position: relative;
-  aspect-ratio: 1 / 0.74;
-  perspective: 1700px;
-  perspective-origin: 50% 35%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--lp-gold-text);
+  box-shadow: 0 0 12px oklch(0.8 0.13 78 / 0.9);
 }
-.hero3d-stage,
-.hero3d-laptop {
+.lp-btn-gold {
+  --lp-b-a: oklch(0.91 0.085 88);
+  --lp-b-b: oklch(0.76 0.125 73);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 3.25rem;
+  padding-inline: 1.8rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: oklch(0.22 0.045 68);
+  background-image: linear-gradient(180deg, var(--lp-b-a), var(--lp-b-b));
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.65),
+    inset 0 -2px 0 oklch(0.55 0.1 65 / 0.45),
+    0 0 0 1px oklch(0.62 0.11 70 / 0.6),
+    0 16px 36px -14px oklch(0.78 0.13 76 / 0.75);
+  transition:
+    transform 0.2s,
+    filter 0.2s,
+    box-shadow 0.2s;
+}
+.lp-btn-gold:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.65),
+    inset 0 -2px 0 oklch(0.55 0.1 65 / 0.45),
+    0 0 0 1px oklch(0.62 0.11 70 / 0.6),
+    0 22px 48px -14px oklch(0.8 0.14 78 / 0.9);
+}
+.lp-btn-sm {
+  height: 2.25rem;
+  gap: 0.4rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+}
+.lp-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 3.25rem;
+  padding-inline: 0.55rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: oklch(1 0 0);
+  background: oklch(1 0 0 / 0.06);
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.14),
+    inset 0 1px 0 oklch(1 0 0 / 0.1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background-color 0.2s;
+}
+.lp-btn-glass:hover {
+  background: oklch(1 0 0 / 0.11);
+}
+/* The film button's white disc, a little larger in the glass pill. */
+.lp-btn-glass > span:first-child {
+  width: 2.15rem;
+  height: 2.15rem;
+}
+.lp-link {
+  font-weight: 600;
+  color: var(--lp-gold-text);
+  text-underline-offset: 4px;
+}
+.lp-link:hover {
+  text-decoration: underline;
+}
+
+/* Hero: two glows behind the scene and the brass lattice; mirrored on right-to-left pages,
+   where the scene stands on the left. */
+.lp-hero-bg {
+  --lp-h-1: oklch(0.46 0.14 262 / 0.5);
+  --lp-h-2: oklch(0.78 0.12 76 / 0.13);
+  --lp-h-3: oklch(0.32 0.08 262 / 0.55);
+  --lp-h-top: oklch(0.165 0.04 263);
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
-}
-.hero3d-stage {
-  transform: rotateX(11deg) rotateY(-17deg);
-  will-change: transform;
-}
-[dir="rtl"] .hero3d-stage {
-  transform: rotateX(11deg) rotateY(17deg);
-}
-.hero3d-floor,
-.hero3d-shadow {
-  position: absolute;
-  transform: rotateX(90deg);
+  z-index: -10;
   pointer-events: none;
-}
-.hero3d-floor {
-  left: -70cqw;
-  top: -49cqw;
-  width: 240cqw;
-  height: 220cqw;
   background-image:
-    linear-gradient(var(--h3-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--h3-line) 1px, transparent 1px);
-  background-size: 7cqw 7cqw;
-  background-position: center;
-  opacity: 0.28;
-  -webkit-mask-image: radial-gradient(closest-side, #000 15%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 15%, transparent 100%);
+    radial-gradient(46% 56% at 76% 42%, var(--lp-h-1), transparent 70%),
+    radial-gradient(30% 34% at 70% 78%, var(--lp-h-2), transparent 70%),
+    radial-gradient(55% 45% at 8% 0%, var(--lp-h-3), transparent 70%),
+    linear-gradient(180deg, var(--lp-h-top), var(--lp-ink) 88%);
 }
-.hero3d-shadow {
-  left: -2cqw;
-  top: 30cqw;
-  width: 104cqw;
-  height: 62cqw;
-  background: radial-gradient(closest-side, oklch(0.05 0.02 262 / 0.75), transparent);
-  filter: blur(14px);
+[dir="rtl"] .lp-hero-bg {
+  transform: scaleX(-1);
 }
-.hero3d-screen {
+.lp-lattice {
+  opacity: 0.075;
+}
+
+/* The 3D scene (components/site/device-scene.tsx) and its floating labels. */
+.lp-scene-glow {
   position: absolute;
-  left: 8cqw;
-  top: 5cqw;
-  width: 84cqw;
-  padding: 1.1cqw;
-  border-radius: 2.2cqw;
-  background: #0b0f17;
-  box-shadow:
-    0 0 0 1px oklch(1 0 0 / 0.12),
-    0 4cqw 9cqw -2cqw oklch(0.05 0.02 262 / 0.7);
-  transform-origin: 50% 100%;
-  transform: rotateX(6deg);
-  overflow: hidden;
+  inset: 14% 10% 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, oklch(0.5 0.14 262 / 0.38), transparent);
+  filter: blur(36px);
 }
-.hero3d-screen img,
-.hero3d-phone img {
-  display: block;
-  width: 100%;
-}
-.hero3d-screen img {
-  border-radius: 1.2cqw;
-}
-.hero3d-deck {
-  position: absolute;
-  left: 3cqw;
-  top: calc(5cqw + 54.7cqw);
-  width: 94cqw;
-  height: 32cqw;
-  border-radius: 0 0 2.4cqw 2.4cqw;
-  transform-origin: 50% 0;
-  transform: rotateX(90deg);
-  background:
-    radial-gradient(60% 40% at 50% 34%, oklch(0.42 0.02 262 / 0.55), transparent 70%),
-    linear-gradient(180deg, #c9d0db, #8e98a8);
-  box-shadow: inset 0 -0.6cqw 0 oklch(0.4 0.02 262 / 0.5);
-}
-.hero3d-deck::after {
-  /* The touchpad. */
-  content: "";
-  position: absolute;
-  left: 38%;
-  bottom: 9%;
-  width: 24%;
-  height: 26%;
-  border-radius: 1cqw;
-  background: oklch(1 0 0 / 0.16);
-  box-shadow: inset 0 0 0 1px oklch(0.4 0.02 262 / 0.25);
-}
-.hero3d-phone {
-  position: absolute;
-  inset-inline-start: -3cqw;
-  top: 15cqw;
-  width: 23cqw;
-  padding: 0.9cqw;
-  border-radius: 3.8cqw;
-  background: #0b0f17;
-  box-shadow:
-    0 0 0 1px oklch(1 0 0 / 0.18),
-    0 5cqw 9cqw -2cqw oklch(0.05 0.02 262 / 0.8);
-  transform: translateZ(30cqw) rotateY(-4deg);
-  overflow: hidden;
-}
-[dir="rtl"] .hero3d-phone {
-  transform: translateZ(30cqw) rotateY(4deg);
-}
-.hero3d-phone img {
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 3cqw;
-}
-.hero3d-glare {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, oklch(1 0 0 / 0.16) 0%, oklch(1 0 0 / 0.04) 28%, transparent 46%);
-  background-size: 200% 100%;
-  background-position: calc(30% + var(--hero-shift, 0) * 20%) 0;
-}
-.hero3d-card {
-  position: absolute;
+.lp-chip {
+  --lp-c-a: oklch(0.27 0.04 262 / 0.75);
+  --lp-c-b: oklch(0.18 0.035 262 / 0.75);
   display: flex;
   align-items: center;
-  gap: 1.8cqw;
-  padding: 1.6cqw 2.6cqw 1.6cqw 1.8cqw;
-  border-radius: 2.4cqw;
-  font-size: max(10px, 2.5cqw);
-  line-height: 1.35;
-  color: #fff;
-  white-space: nowrap;
-  background: var(--h3-navy);
+  gap: 0.6rem;
+  padding: 0.5rem 0.9rem 0.5rem 0.55rem;
+  border-radius: 1rem;
+  background-image: linear-gradient(180deg, var(--lp-c-a), var(--lp-c-b));
   box-shadow:
-    0 0 0 1px var(--h3-ring),
-    0 3cqw 6cqw -1.5cqw oklch(0.05 0.02 262 / 0.75);
+    inset 0 0 0 1px oklch(1 0 0 / 0.13),
+    inset 0 1px 0 oklch(1 0 0 / 0.12),
+    0 20px 44px -18px oklch(0 0 0 / 0.75);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  transition: opacity 0.2s;
 }
-.hero3d-card-occ {
-  inset-inline-end: -5cqw;
-  top: 1cqw;
-  transform: translateZ(20cqw);
+[dir="rtl"] .lp-chip {
+  padding: 0.5rem 0.55rem 0.5rem 0.9rem;
 }
-.hero3d-card-arr {
-  inset-inline-end: -7cqw;
-  top: 44cqw;
-  transform: translateZ(38cqw);
-}
-.hero3d-card-order {
-  inset-inline-start: 18cqw;
-  top: -5cqw;
-  transform: translateZ(26cqw);
-}
-.hero3d-ring {
+.lp-chip-icon {
+  --lp-i-a: oklch(0.66 0.15 262);
+  --lp-i-b: oklch(0.5 0.16 264);
   display: grid;
   place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
   flex-shrink: 0;
-  width: 2.2em;
-  height: 2.2em;
-  border-radius: 999px;
-  font-size: 1.1em;
-  color: #fff;
-  background: var(--h3-accent);
+  border-radius: 0.7rem;
+  color: oklch(1 0 0);
+  background-image: linear-gradient(160deg, var(--lp-i-a), var(--lp-i-b));
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35);
 }
-.hero3d-ring-brass {
-  background: var(--brass-gradient);
-  color: var(--brass-ink);
+.lp-chip[data-tone="green"] .lp-chip-icon {
+  --lp-i-a: oklch(0.74 0.15 158);
+  --lp-i-b: oklch(0.58 0.14 160);
 }
-.hero3d-card-label {
-  display: block;
-  opacity: 0.7;
+.lp-chip[data-tone="brass"] .lp-chip-icon {
+  --lp-i-a: oklch(0.9 0.09 88);
+  --lp-i-b: oklch(0.74 0.12 72);
+  color: oklch(0.24 0.05 68);
 }
-.hero3d-card-value {
-  display: block;
-  font-size: 1.55em;
+@media (max-width: 639px) {
+  .lp-chip {
+    scale: 0.86;
+  }
+}
+
+/* Glass panels and cards. */
+.lp-glass {
+  --lp-g-a: oklch(1 0 0 / 0.055);
+  --lp-g-b: oklch(1 0 0 / 0.02);
+  border-radius: 1.5rem;
+  background-image: linear-gradient(180deg, var(--lp-g-a), var(--lp-g-b));
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.08),
+    inset 0 1px 0 oklch(1 0 0 / 0.08);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.lp-stat {
+  font-size: clamp(1.85rem, 1.35rem + 1.5vw, 2.7rem);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  background-image: linear-gradient(180deg, var(--lp-gold-a), var(--lp-gold-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.hero3d-card-body {
+.lp-card {
+  --lp-k-a: oklch(0.205 0.035 263 / 0.92);
+  --lp-k-b: oklch(0.16 0.03 263 / 0.92);
+  position: relative;
+  border-radius: 1.75rem;
+  background-image: linear-gradient(180deg, var(--lp-k-a), var(--lp-k-b));
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.08),
+    inset 0 1px 0 oklch(1 0 0 / 0.09),
+    0 40px 80px -44px oklch(0 0 0 / 0.85);
+}
+/* The light following the pointer on tilting cards: brass, softer. */
+.lp .tilt3d-glare {
+  background: radial-gradient(
+    30rem circle at var(--tilt-gx, 50%) var(--tilt-gy, 50%),
+    oklch(0.85 0.1 82 / 0.09),
+    transparent 45%
+  );
+}
+.lp-icon {
+  --lp-ic-a: oklch(0.82 0.1 82 / 0.18);
+  --lp-ic-b: oklch(0.82 0.1 82 / 0.05);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  color: var(--lp-gold-text);
+  background-image: linear-gradient(180deg, var(--lp-ic-a), var(--lp-ic-b));
+  box-shadow:
+    inset 0 0 0 1px oklch(0.82 0.1 82 / 0.28),
+    0 12px 26px -14px oklch(0.78 0.13 76 / 0.55);
+}
+.lp-tile {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1.15rem;
+  background: oklch(1 0 0 / 0.03);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.07);
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+.lp-tile:hover {
+  background: oklch(1 0 0 / 0.055);
+  box-shadow: inset 0 0 0 1px oklch(0.82 0.1 82 / 0.3);
+  transform: translateY(-3px);
+}
+.lp-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 0.8rem;
+  color: oklch(1 0 0 / 0.85);
+  background: oklch(1 0 0 / 0.06);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.09);
+  transition:
+    color 0.3s,
+    background-color 0.3s;
+}
+.lp-tile:hover .lp-tile-icon {
+  color: var(--lp-gold-text);
+  background: oklch(0.82 0.1 82 / 0.13);
+}
+
+/* A screenshot in a thin dark bezel. */
+.lp-frame {
+  --lp-f-a: oklch(0.3 0.03 262);
+  --lp-f-b: oklch(0.16 0.03 262);
+  padding: 6px;
+  border-radius: 16px;
+  background-image: linear-gradient(180deg, var(--lp-f-a), var(--lp-f-b));
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.12),
+    0 0 0 1px oklch(0 0 0 / 0.4),
+    0 40px 80px -30px oklch(0 0 0 / 0.85);
+}
+/* Bento: the screen rises from the card's bottom edge, tilted back; it stands up on hover. */
+.lp-peek {
+  margin-bottom: -2rem;
+  padding: 6px 6px 0;
+  border-radius: 14px 14px 0 0;
+  background: oklch(0.28 0.03 262);
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.12),
+    0 -20px 50px -20px oklch(0.5 0.14 262 / 0.45);
+  transform: perspective(1100px) rotateX(14deg);
+  transform-origin: 50% 100%;
+  transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+@media (min-width: 640px) {
+  .lp-peek {
+    margin-bottom: -2.5rem;
+  }
+}
+.lp-peek img {
   display: block;
-  font-weight: 700;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 9px 9px 0 0;
+}
+.group:hover .lp-peek {
+  transform: perspective(1100px) rotateX(0deg) translateY(-4px);
+}
+/* Bento: the guest's phone, turned in 3D. */
+.lp-phone {
+  --lp-ph-a: oklch(0.46 0.02 262);
+  --lp-ph-b: oklch(0.2 0.02 262);
+  position: relative;
+  width: 13.5rem;
+  margin-inline: auto;
+  padding: 7px;
+  border-radius: 2.5rem;
+  background-image: linear-gradient(145deg, var(--lp-ph-a), var(--lp-ph-b));
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.2),
+    0 50px 80px -30px oklch(0 0 0 / 0.9),
+    0 0 60px -10px oklch(0.5 0.14 262 / 0.35);
+  transform: perspective(1200px) rotateY(-16deg) rotateX(7deg) rotateZ(1deg);
+  transition: transform 0.8s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+[dir="rtl"] .lp-phone {
+  transform: perspective(1200px) rotateY(16deg) rotateX(7deg) rotateZ(-1deg);
+}
+.group:hover .lp-phone {
+  transform: perspective(1200px) translateY(-6px);
+}
+.lp-phone img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.53;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 2.05rem;
+}
+.lp-phone::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 4.4rem;
+  height: 1.25rem;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: oklch(0 0 0);
+}
+
+/* Speed story (components/site/speed-story.tsx): the sticky screen turns with each step. */
+.lp-metric {
+  display: inline-flex;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--lp-gold-text);
+  background: oklch(0.82 0.1 82 / 0.1);
+  box-shadow: inset 0 0 0 1px oklch(0.82 0.1 82 / 0.3);
+}
+.lp-story-stage {
+  display: flex;
+  align-items: center;
+  perspective: 1800px;
+}
+.lp-story-screen {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
+  transition: transform 1.1s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+[dir="rtl"] .lp-story-screen {
+  transform: rotateY(calc(var(--ry, 0deg) * -1)) rotateX(var(--rx, 0deg));
+}
+.lp-story-glow {
+  position: absolute;
+  inset: 6% 4% -8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, oklch(0.52 0.15 262 / 0.5), transparent);
+  filter: blur(44px);
+  transform: translateZ(-120px);
+}
+.lp-story-badge {
+  --lp-sb-a: oklch(0.27 0.04 262 / 0.85);
+  --lp-sb-b: oklch(0.18 0.035 262 / 0.85);
+  position: absolute;
+  inset-inline-end: -1.5rem;
+  bottom: -1.75rem;
+  display: grid;
+  padding: 0.85rem 1.35rem;
+  border-radius: 1.1rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--lp-gold-text);
+  background-image: linear-gradient(180deg, var(--lp-sb-a), var(--lp-sb-b));
+  box-shadow:
+    inset 0 0 0 1px oklch(0.82 0.1 82 / 0.3),
+    0 30px 60px -20px oklch(0 0 0 / 0.8),
+    0 0 40px -10px oklch(0.8 0.13 78 / 0.4);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transform: translateZ(110px);
+}
+.lp-story-dots {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -3.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.lp-story-dots li {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 0.2);
+  transition:
+    width 0.4s,
+    background-color 0.4s;
+}
+.lp-story-dots li[data-on] {
+  width: 1.6rem;
+  background: var(--lp-gold-text);
+}
+
+/* How it works: big outlined numbers, brass tiles standing in 3D, a line of light between. */
+.lp-num {
+  position: absolute;
+  inset-inline-end: 1.4rem;
+  top: 0.6rem;
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px oklch(0.82 0.1 82 / 0.35);
+  pointer-events: none;
+}
+.lp-cube {
+  --lp-cu-a: oklch(0.93 0.075 88);
+  --lp-cu-b: oklch(0.74 0.12 72);
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
+  color: oklch(0.22 0.045 68);
+  background-image: linear-gradient(160deg, var(--lp-cu-a), var(--lp-cu-b));
+  box-shadow:
+    0 1px 0 oklch(0.66 0.11 70),
+    0 2px 0 oklch(0.62 0.105 68),
+    0 3px 0 oklch(0.58 0.1 66),
+    0 4px 0 oklch(0.54 0.095 64),
+    0 5px 0 oklch(0.5 0.09 62),
+    0 20px 34px -12px oklch(0.78 0.13 76 / 0.6);
+  transform: perspective(500px) rotateX(20deg) rotateY(-16deg);
+  transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+[dir="rtl"] .lp-cube {
+  transform: perspective(500px) rotateX(20deg) rotateY(16deg);
+}
+.group:hover .lp-cube {
+  transform: perspective(500px) translateY(-4px);
+}
+.lp-how-line {
+  position: absolute;
+  inset-inline: 12%;
+  top: 4.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, oklch(0.82 0.1 82 / 0.45), transparent);
+  pointer-events: none;
+}
+
+/* Made for Iran: a band across the page. */
+.lp-band {
+  --lp-bd-1: oklch(0.42 0.13 262 / 0.35);
+  --lp-bd-mid: oklch(0.165 0.036 263);
+  background-image:
+    radial-gradient(55% 75% at 78% 50%, var(--lp-bd-1), transparent 70%),
+    linear-gradient(180deg, var(--lp-ink), var(--lp-bd-mid) 50%, var(--lp-ink));
+  border-block: 1px solid oklch(1 0 0 / 0.06);
+}
+[dir="rtl"] .lp-band {
+  --lp-bd-1: oklch(0.42 0.13 262 / 0.3);
+}
+
+/* Compare: the Spotihotel column lit in brass. */
+.lp-us-head {
+  position: relative;
+  font-weight: 800;
+  color: var(--lp-gold-text);
+  background: oklch(0.82 0.1 82 / 0.07);
+  box-shadow: inset 0 2px 0 oklch(0.82 0.1 82 / 0.7);
+}
+.lp-us-cell {
+  background: oklch(0.82 0.1 82 / 0.045);
+}
+.lp-yes,
+.lp-no {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+.lp-yes {
+  --lp-y-a: oklch(0.91 0.085 88);
+  --lp-y-b: oklch(0.76 0.125 73);
+  color: oklch(0.22 0.045 68);
+  background-image: linear-gradient(180deg, var(--lp-y-a), var(--lp-y-b));
+}
+.lp-no {
+  color: oklch(1 0 0 / 0.4);
+  background: oklch(1 0 0 / 0.07);
+}
+
+/* FAQ. */
+.lp-faq {
+  border-radius: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: oklch(1 0 0 / 0.03);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.07);
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.lp-faq[open] {
+  background: oklch(1 0 0 / 0.05);
+  box-shadow: inset 0 0 0 1px oklch(0.82 0.1 82 / 0.28);
+}
+.lp-faq summary::-webkit-details-marker {
+  display: none;
+}
+.lp-faq-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: oklch(1 0 0 / 0.07);
+  transition:
+    transform 0.3s,
+    background-color 0.3s,
+    color 0.3s;
+}
+.lp-faq[open] .lp-faq-icon {
+  transform: rotate(180deg);
+  color: oklch(0.22 0.045 68);
+  background: var(--lp-gold-text);
+}
+
+/* Film. */
+.lp-film-glow {
+  position: absolute;
+  inset: 8% 6%;
+  z-index: -1;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side at 30% 50%, oklch(0.52 0.15 262 / 0.55), transparent),
+    radial-gradient(closest-side at 75% 60%, oklch(0.8 0.12 78 / 0.22), transparent);
+  filter: blur(56px);
+}
+
+/* Final call: a floor of brass light running toward the viewer, in perspective. */
+.lp-cta {
+  --lp-ct-1: oklch(0.44 0.13 262 / 0.6);
+  --lp-ct-a: oklch(0.2 0.045 263);
+  --lp-ct-b: oklch(0.14 0.03 263);
+  background-image:
+    radial-gradient(70% 90% at 50% 0%, var(--lp-ct-1), transparent 70%),
+    linear-gradient(180deg, var(--lp-ct-a), var(--lp-ct-b));
+  box-shadow:
+    inset 0 0 0 1px oklch(1 0 0 / 0.1),
+    inset 0 1px 0 oklch(1 0 0 / 0.12),
+    0 60px 120px -60px oklch(0.5 0.14 262 / 0.55);
+}
+.lp-cta-floor {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 68%;
+  z-index: -1;
+  overflow: hidden;
+  perspective: 520px;
+  -webkit-mask-image: linear-gradient(to top, #000 5%, transparent 90%);
+  mask-image: linear-gradient(to top, #000 5%, transparent 90%);
+}
+.lp-cta-floor::before {
+  content: "";
+  position: absolute;
+  inset: -80% -60% 0;
+  background-image:
+    linear-gradient(oklch(0.84 0.1 82 / 0.26) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.84 0.1 82 / 0.26) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: rotateX(70deg);
+  transform-origin: 50% 100%;
+}
+.lp-cta-orb {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  z-index: -1;
+  width: 36rem;
+  height: 36rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, oklch(0.8 0.12 78 / 0.3), transparent);
+  filter: blur(30px);
+}
+@keyframes lp-floor {
+  to {
+    background-position: 0 56px;
+  }
+}
+@keyframes lp-ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lp-cta-floor::before {
+    animation: lp-floor 3.5s linear infinite;
+  }
+  .lp-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: lp-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
 }
 
 /* Iran map in perspective (components/site/iran-map-3d.tsx). */
@@ -1972,7 +2499,7 @@ html [data-kind="hotel"] .sidebar-shade {
 @keyframes reveal-3d {
   from {
     opacity: 0;
-    transform: perspective(1200px) translateY(48px) rotateX(16deg) scale(0.96);
+    transform: perspective(1200px) translateY(44px) rotateX(12deg) scale(0.97);
   }
   to {
     opacity: 1;
