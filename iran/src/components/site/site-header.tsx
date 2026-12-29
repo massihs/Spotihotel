@@ -18,69 +18,78 @@ export async function SiteHeader({
 }) {
   const t = await getTranslations("landing");
   const anchor = (id: string) => (home ? `#${id}` : `/#${id}`);
+  // One look for every link of the bar: a pill that lights up on hover, filled when it is the
+  // current page.
+  const item = (on = false) =>
+    cn(
+      "site-nav-link rounded-full px-2 py-1.5 transition-colors xl:px-3",
+      on ? "is-active font-semibold text-fg" : "hover:text-fg",
+    );
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b backdrop-blur-xl",
+        "site-header sticky top-0 z-40 border-b backdrop-blur-xl",
         // Home: the night page shows through a darker glass.
-        home ? "border-white/[0.06] bg-bg/65" : "border-border/70 bg-bg/80",
+        home ? "is-home border-white/[0.07] bg-bg/70" : "border-border/70 bg-bg/80",
       )}
     >
       <Beacon />
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
-        <Logo />
-        <nav className="ms-6 hidden items-center gap-5 text-sm font-medium whitespace-nowrap text-fg-muted lg:flex">
-          <Link
-            href="/pricing"
-            className={cn("hover:text-fg", active === "pricing" && "font-semibold text-fg")}
-          >
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:h-[4.5rem] sm:gap-3 sm:px-6 xl:px-8">
+        <Logo className="site-logo" />
+        <nav className="site-nav ms-3 hidden items-center gap-0.5 rounded-full p-1 text-[0.95rem] font-medium whitespace-nowrap text-fg-muted lg:flex xl:ms-6">
+          <Link href="/pricing" className={item(active === "pricing")}>
             {t("nav.pricing")}
           </Link>
-          <Link
-            href="/videos"
-            className={cn("hover:text-fg", active === "videos" && "font-semibold text-fg")}
-          >
+          <Link href="/videos" className={item(active === "videos")}>
             {t("nav.videos")}
           </Link>
-          <a href={anchor("how")} className="hover:text-fg">
+          <a href={anchor("how")} className={item()}>
             {t("nav.how")}
           </a>
-          <a href={anchor("features")} className="hover:text-fg">
+          <a href={anchor("features")} className={item()}>
             {t("nav.features")}
           </a>
-          <a href={anchor("faq")} className="hover:text-fg">
+          <a href={anchor("faq")} className={item()}>
             {t("nav.faq")}
           </a>
-          <a href={anchor("contact")} className="hover:text-fg">
+          <a href={anchor("contact")} className={item()}>
             {t("nav.contact")}
           </a>
         </nav>
-        <div className="ms-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
+          {/* The full button on the home page; elsewhere (one more icon there, the day/night
+              switch) only its icon, so the bar never overflows. */}
           <Link
             href="/demo"
-            className="hidden h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium whitespace-nowrap text-fg-muted ring-1 ring-border hover:text-fg md:inline-flex"
+            title={t("ctaDemo")}
+            className={cn(
+              "site-ghost hidden h-10 items-center gap-2 rounded-full text-[0.95rem] font-medium whitespace-nowrap text-fg-muted transition-colors hover:text-fg md:inline-flex lg:hidden xl:inline-flex",
+              home ? "px-4" : "w-10 justify-center px-0",
+            )}
           >
-            <MonitorPlay className="size-4" aria-hidden="true" />
-            {t("ctaDemo")}
+            <MonitorPlay className="size-[1.1rem] shrink-0" aria-hidden="true" />
+            <span className={home ? undefined : "sr-only"}>{t("ctaDemo")}</span>
           </Link>
-          <LanguageSwitcher className="hidden sm:inline-flex" />
+          <LanguageSwitcher className="hidden h-10 rounded-full px-3 text-[0.95rem] sm:inline-flex" />
           {/* The home page is always at night: no day/night switch there. */}
           {home ? null : <ThemeToggle />}
           <Link
             href="/login"
             aria-label={t("ctaSecondary")}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-medium whitespace-nowrap text-fg-muted ring-1 ring-border hover:text-fg sm:ring-0"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-[0.95rem] font-medium whitespace-nowrap text-fg-muted ring-1 ring-border transition-colors hover:text-fg sm:ring-0"
           >
-            <LogIn className="size-4 sm:hidden" aria-hidden="true" />
+            <LogIn className="size-[1.1rem] sm:hidden" aria-hidden="true" />
             <span className="max-sm:sr-only">{t("ctaSecondary")}</span>
           </Link>
           <Link
             href="/signup"
-            className={home ? "lp-btn-gold lp-btn-sm" : buttonClasses("accent", "sm", "h-9 px-4")}
+            className={
+              home ? "lp-btn-gold lp-btn-sm" : buttonClasses("accent", "sm", "h-10 px-4 text-[0.95rem]")
+            }
           >
-            {/* Phones: the short label, so the bar never overflows in English or French. */}
-            <span className="sm:hidden">{t("footer.signup")}</span>
-            <span className="hidden sm:inline">{t("ctaPrimary")}</span>
+            {/* Phones, and the tight 1024–1280 px range: the short label. */}
+            <span className="whitespace-nowrap sm:hidden lg:inline xl:hidden">{t("footer.signup")}</span>
+            <span className="hidden whitespace-nowrap sm:inline lg:hidden xl:inline">{t("ctaPrimary")}</span>
           </Link>
         </div>
       </div>
