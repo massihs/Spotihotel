@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: t("subtitle"),
       type: "video.other",
       images: [{ url: "/videos/spotihotel-film.jpg", width: 1280, height: 720 }],
-      videos: [{ url: "/videos/spotihotel-film.mp4", type: "video/mp4", width: 1920, height: 1080 }],
+      videos: [{ url: "/videos/spotihotel-film.mp4?v=2", type: "video/mp4", width: 1920, height: 1080 }],
     },
   };
 }

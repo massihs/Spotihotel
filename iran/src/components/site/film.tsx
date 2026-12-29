@@ -6,12 +6,13 @@ import { Play, X } from "@/components/icons";
 import { cn } from "@/lib/cn";
 
 /**
- * The presentation film, in two sizes: phones and small screens take the 720p file (≈ 11 MB),
+ * The presentation film, narrated in Persian ("?v=2": browsers drop the old silent cut), in two
+ * sizes: phones and small screens take the 720p file (≈ 11 MB),
  * larger screens the 1080p one. Nothing is downloaded before someone presses play.
  */
 export const FILM = {
-  sd: "/videos/spotihotel-film-720.mp4",
-  hd: "/videos/spotihotel-film.mp4",
+  sd: "/videos/spotihotel-film-720.mp4?v=2",
+  hd: "/videos/spotihotel-film.mp4?v=2",
   poster: "/videos/spotihotel-film.jpg",
 } as const;
 
