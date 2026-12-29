@@ -1739,14 +1739,14 @@ html [data-kind="hotel"] .sidebar-shade {
    written inside them. */
 .lp {
   color-scheme: dark;
-  --lp-ink: oklch(0.135 0.028 263);
+  --lp-ink: oklch(0.145 0.04 263);
   --lp-gold-a: oklch(0.94 0.06 90);
   --lp-gold-b: oklch(0.77 0.125 74);
   --lp-gold-text: oklch(0.86 0.09 82);
-  --bg: oklch(0.135 0.028 263);
-  --surface: oklch(0.185 0.032 263);
-  --surface-2: oklch(0.225 0.034 263);
-  --surface-3: oklch(0.27 0.035 263);
+  --bg: oklch(0.145 0.04 263);
+  --surface: oklch(0.195 0.045 262);
+  --surface-2: oklch(0.235 0.048 262);
+  --surface-3: oklch(0.28 0.05 262);
   --border: oklch(1 0 0 / 0.09);
   --border-strong: oklch(1 0 0 / 0.16);
   --fg: oklch(0.975 0.004 260);
@@ -1754,7 +1754,7 @@ html [data-kind="hotel"] .sidebar-shade {
   --fg-subtle: oklch(0.62 0.02 262);
   --ink: oklch(0.975 0.004 260);
   --ink-hover: oklch(0.87 0.007 255);
-  --ink-fg: oklch(0.135 0.028 263);
+  --ink-fg: oklch(0.145 0.04 263);
   --accent: oklch(0.7 0.11 258);
   --accent-hover: oklch(0.75 0.11 258);
   --accent-text: oklch(0.84 0.07 258);
@@ -1766,7 +1766,7 @@ html [data-kind="hotel"] .sidebar-shade {
 }
 /* Overscroll and the strip under the footer stay night blue. */
 html:has(.lp) {
-  background: oklch(0.135 0.028 263);
+  background: oklch(0.145 0.04 263);
 }
 
 /* Type: the UI faces (Estedad for Persian and Arabic, Inter for Latin), heavy and tight,
@@ -1794,7 +1794,7 @@ html:has(.lp) {
 /* White fading to a cool grey, top to bottom; the highlighted words in brass. */
 .lp-title {
   --lp-t-a: oklch(1 0 0);
-  --lp-t-b: oklch(0.8 0.03 262);
+  --lp-t-b: oklch(0.8 0.085 244);
   background-image: linear-gradient(180deg, var(--lp-t-a) 30%, var(--lp-t-b));
   -webkit-background-clip: text;
   background-clip: text;
@@ -1834,6 +1834,46 @@ html:has(.lp) {
 .lp-eyebrow {
   color: var(--lp-gold-text);
   font-weight: 700;
+}
+.lp-pill-blue {
+  color: oklch(0.86 0.07 236);
+  font-weight: 700;
+  box-shadow:
+    inset 0 0 0 1px oklch(0.72 0.12 245 / 0.35),
+    inset 0 1px 0 oklch(1 0 0 / 0.08);
+}
+.lp-dot.lp-dot-blue {
+  background: oklch(0.78 0.12 232);
+  box-shadow: 0 0 12px oklch(0.7 0.15 240 / 0.9);
+}
+/* Soft pools of blue behind the sections, each in another shade. */
+.lp-glow {
+  position: absolute;
+  z-index: -1;
+  width: min(46rem, 90vw);
+  height: 34rem;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--lp-gl), transparent);
+  filter: blur(70px);
+}
+.lp-glow[data-tone="sapphire"] {
+  --lp-gl: oklch(0.46 0.16 262 / 0.42);
+}
+.lp-glow[data-tone="azure"] {
+  --lp-gl: oklch(0.52 0.16 248 / 0.36);
+}
+.lp-glow[data-tone="sky"] {
+  --lp-gl: oklch(0.58 0.13 234 / 0.3);
+}
+.lp-glow[data-tone="cyan"] {
+  --lp-gl: oklch(0.6 0.12 214 / 0.26);
+}
+.lp-glow[data-tone="indigo"] {
+  --lp-gl: oklch(0.45 0.17 278 / 0.38);
+}
+.lp-glow[data-tone="periwinkle"] {
+  --lp-gl: oklch(0.55 0.14 292 / 0.28);
 }
 .lp-dot {
   position: relative;
@@ -1917,25 +1957,28 @@ html:has(.lp) {
 /* Hero: two glows behind the scene and the brass lattice; mirrored on right-to-left pages,
    where the scene stands on the left. */
 .lp-hero-bg {
-  --lp-h-1: oklch(0.46 0.14 262 / 0.5);
-  --lp-h-2: oklch(0.78 0.12 76 / 0.13);
-  --lp-h-3: oklch(0.32 0.08 262 / 0.55);
-  --lp-h-top: oklch(0.165 0.04 263);
+  --lp-h-1: oklch(0.5 0.16 252 / 0.55);
+  --lp-h-2: oklch(0.78 0.12 76 / 0.12);
+  --lp-h-3: oklch(0.36 0.12 278 / 0.55);
+  --lp-h-4: oklch(0.55 0.12 214 / 0.3);
+  --lp-h-top: oklch(0.18 0.055 264);
   position: absolute;
   inset: 0;
   z-index: -10;
   pointer-events: none;
   background-image:
     radial-gradient(46% 56% at 76% 42%, var(--lp-h-1), transparent 70%),
-    radial-gradient(30% 34% at 70% 78%, var(--lp-h-2), transparent 70%),
+    radial-gradient(30% 34% at 70% 80%, var(--lp-h-2), transparent 70%),
     radial-gradient(55% 45% at 8% 0%, var(--lp-h-3), transparent 70%),
+    radial-gradient(28% 32% at 92% 8%, var(--lp-h-4), transparent 70%),
     linear-gradient(180deg, var(--lp-h-top), var(--lp-ink) 88%);
 }
 [dir="rtl"] .lp-hero-bg {
   transform: scaleX(-1);
 }
 .lp-lattice {
-  opacity: 0.075;
+  --landing-lattice: oklch(0.72 0.12 248);
+  opacity: 0.09;
 }
 
 /* The 3D scene (components/site/device-scene.tsx) and its floating labels. */
@@ -2011,14 +2054,16 @@ html:has(.lp) {
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  background-image: linear-gradient(180deg, var(--lp-gold-a), var(--lp-gold-b));
+  --lp-st-a: oklch(0.96 0.035 230);
+  --lp-st-b: oklch(0.74 0.13 244);
+  background-image: linear-gradient(180deg, var(--lp-st-a), var(--lp-st-b));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .lp-card {
-  --lp-k-a: oklch(0.205 0.035 263 / 0.92);
-  --lp-k-b: oklch(0.16 0.03 263 / 0.92);
+  --lp-k-a: oklch(0.22 0.05 260 / 0.92);
+  --lp-k-b: oklch(0.17 0.042 264 / 0.92);
   position: relative;
   border-radius: 1.75rem;
   background-image: linear-gradient(180deg, var(--lp-k-a), var(--lp-k-b));
@@ -2031,7 +2076,7 @@ html:has(.lp) {
 .lp .tilt3d-glare {
   background: radial-gradient(
     30rem circle at var(--tilt-gx, 50%) var(--tilt-gy, 50%),
-    oklch(0.85 0.1 82 / 0.09),
+    oklch(0.8 0.1 240 / 0.12),
     transparent 45%
   );
 }
@@ -2053,16 +2098,16 @@ html:has(.lp) {
   position: relative;
   border-radius: 1.25rem;
   padding: 1.15rem;
-  background: oklch(1 0 0 / 0.03);
-  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.07);
+  background: oklch(0.6 0.1 250 / 0.06);
+  box-shadow: inset 0 0 0 1px oklch(0.8 0.08 245 / 0.1);
   transition:
     background-color 0.3s,
     box-shadow 0.3s,
     transform 0.3s;
 }
 .lp-tile:hover {
-  background: oklch(1 0 0 / 0.055);
-  box-shadow: inset 0 0 0 1px oklch(0.82 0.1 82 / 0.3);
+  background: oklch(0.6 0.12 250 / 0.1);
+  box-shadow: inset 0 0 0 1px oklch(0.75 0.12 245 / 0.35);
   transform: translateY(-3px);
 }
 .lp-tile-icon {
@@ -2081,6 +2126,117 @@ html:has(.lp) {
 .lp-tile:hover .lp-tile-icon {
   color: var(--lp-gold-text);
   background: oklch(0.82 0.1 82 / 0.13);
+}
+
+/* An icon on a glazed tile in the card's own blue (--h: an OKLCH hue, set on the card). */
+.lp-mod-icon {
+  --lp-m-a: oklch(0.76 0.13 var(--h, 248));
+  --lp-m-b: oklch(0.5 0.17 var(--h, 248));
+  --lp-m-sh: oklch(0.6 0.17 var(--h, 248) / 0.55);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: 0.95rem;
+  color: oklch(1 0 0);
+  background-image: linear-gradient(150deg, var(--lp-m-a), var(--lp-m-b));
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.4),
+    inset 0 -2px 0 oklch(0 0 0 / 0.18),
+    0 12px 26px -10px var(--lp-m-sh);
+  transition: transform 0.5s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.group:hover .lp-mod-icon {
+  transform: perspective(400px) rotateX(14deg) rotateY(-14deg) translateY(-2px) scale(1.05);
+}
+[dir="rtl"] .group:hover .lp-mod-icon {
+  transform: perspective(400px) rotateX(14deg) rotateY(14deg) translateY(-2px) scale(1.05);
+}
+
+/* Modules: cards washed in their own blue, a line of light on top, and a glow that follows the
+   pointer along the edges (components/site/spotlight-grid.tsx sets --mx / --my). */
+.lp-mod {
+  --lp-md-wash: oklch(0.58 0.16 var(--h, 248) / 0.16);
+  --lp-md-line: oklch(0.82 0.12 var(--h, 248) / 0.7);
+  --lp-md-glow: oklch(0.8 0.14 var(--h, 248) / 0.75);
+  --lp-md-fill: oklch(0.65 0.16 var(--h, 248) / 0.12);
+  --lp-md-sh: oklch(0.55 0.18 var(--h, 248) / 0.45);
+  --lp-md-a: oklch(0.22 0.05 260 / 0.9);
+  --lp-md-b: oklch(0.165 0.04 264 / 0.9);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  padding: 1.4rem 1.35rem 1.5rem;
+  background-image:
+    linear-gradient(90deg, transparent, var(--lp-md-line), transparent),
+    radial-gradient(120% 85% at 100% 0%, var(--lp-md-wash), transparent 62%),
+    linear-gradient(180deg, var(--lp-md-a), var(--lp-md-b));
+  background-size:
+    calc(100% - 2.5rem) 1px,
+    auto,
+    auto;
+  background-position:
+    50% 0,
+    0 0,
+    0 0;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 0 1px oklch(0.85 0.06 245 / 0.09),
+    0 30px 60px -40px oklch(0 0 0 / 0.9);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.75, 0.2, 1),
+    box-shadow 0.45s;
+}
+[dir="ltr"] .lp-mod {
+  background-image:
+    linear-gradient(90deg, transparent, var(--lp-md-line), transparent),
+    radial-gradient(120% 85% at 0% 0%, var(--lp-md-wash), transparent 62%),
+    linear-gradient(180deg, var(--lp-md-a), var(--lp-md-b));
+}
+.lp-mod::before,
+.lp-mod::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+/* The pointer's glow: a bright ring on the edge… */
+.lp-mod::before {
+  padding: 1px;
+  background: radial-gradient(
+    16rem circle at var(--mx, -40rem) var(--my, -40rem),
+    var(--lp-md-glow),
+    transparent 45%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+/* …and a soft light inside, under the text. */
+.lp-mod::after {
+  z-index: -1;
+  background: radial-gradient(
+    22rem circle at var(--mx, -40rem) var(--my, -40rem),
+    var(--lp-md-fill),
+    transparent 55%
+  );
+}
+.lp-mods:hover .lp-mod::after,
+.lp-mods:hover .lp-mod::before {
+  opacity: 1;
+}
+.lp-mod:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 0 0 1px oklch(0.85 0.08 245 / 0.14),
+    0 30px 60px -30px var(--lp-md-sh);
 }
 
 /* A screenshot in a thin dark bezel. */
@@ -2294,10 +2450,12 @@ html:has(.lp) {
 
 /* Made for Iran: a band across the page. */
 .lp-band {
-  --lp-bd-1: oklch(0.42 0.13 262 / 0.35);
-  --lp-bd-mid: oklch(0.165 0.036 263);
+  --lp-bd-1: oklch(0.46 0.15 250 / 0.38);
+  --lp-bd-2: oklch(0.5 0.12 214 / 0.18);
+  --lp-bd-mid: oklch(0.18 0.05 262);
   background-image:
     radial-gradient(55% 75% at 78% 50%, var(--lp-bd-1), transparent 70%),
+    radial-gradient(40% 60% at 15% 85%, var(--lp-bd-2), transparent 70%),
     linear-gradient(180deg, var(--lp-ink), var(--lp-bd-mid) 50%, var(--lp-ink));
   border-block: 1px solid oklch(1 0 0 / 0.06);
 }
@@ -2340,15 +2498,15 @@ html:has(.lp) {
 .lp-faq {
   border-radius: 1.25rem;
   padding: 1.25rem 1.5rem;
-  background: oklch(1 0 0 / 0.03);
-  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.07);
+  background: oklch(0.6 0.1 250 / 0.05);
+  box-shadow: inset 0 0 0 1px oklch(0.8 0.08 245 / 0.1);
   transition:
     background-color 0.3s,
     box-shadow 0.3s;
 }
 .lp-faq[open] {
-  background: oklch(1 0 0 / 0.05);
-  box-shadow: inset 0 0 0 1px oklch(0.82 0.1 82 / 0.28);
+  background: oklch(0.6 0.12 250 / 0.09);
+  box-shadow: inset 0 0 0 1px oklch(0.72 0.13 245 / 0.4);
 }
 .lp-faq summary::-webkit-details-marker {
   display: none;
@@ -2367,9 +2525,11 @@ html:has(.lp) {
     color 0.3s;
 }
 .lp-faq[open] .lp-faq-icon {
+  --lp-fq-a: oklch(0.74 0.13 240);
+  --lp-fq-b: oklch(0.55 0.17 258);
   transform: rotate(180deg);
-  color: oklch(0.22 0.045 68);
-  background: var(--lp-gold-text);
+  color: oklch(1 0 0);
+  background-image: linear-gradient(160deg, var(--lp-fq-a), var(--lp-fq-b));
 }
 
 /* Film. */
@@ -2386,11 +2546,15 @@ html:has(.lp) {
 
 /* Final call: a floor of brass light running toward the viewer, in perspective. */
 .lp-cta {
-  --lp-ct-1: oklch(0.44 0.13 262 / 0.6);
-  --lp-ct-a: oklch(0.2 0.045 263);
-  --lp-ct-b: oklch(0.14 0.03 263);
+  --lp-ct-1: oklch(0.48 0.15 252 / 0.6);
+  --lp-ct-2: oklch(0.42 0.14 282 / 0.45);
+  --lp-ct-3: oklch(0.55 0.12 214 / 0.3);
+  --lp-ct-a: oklch(0.21 0.06 263);
+  --lp-ct-b: oklch(0.15 0.04 263);
   background-image:
     radial-gradient(70% 90% at 50% 0%, var(--lp-ct-1), transparent 70%),
+    radial-gradient(45% 60% at 0% 100%, var(--lp-ct-2), transparent 70%),
+    radial-gradient(45% 60% at 100% 100%, var(--lp-ct-3), transparent 70%),
     linear-gradient(180deg, var(--lp-ct-a), var(--lp-ct-b));
   box-shadow:
     inset 0 0 0 1px oklch(1 0 0 / 0.1),

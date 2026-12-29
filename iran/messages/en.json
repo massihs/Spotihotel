@@ -197,6 +197,8 @@
       "all": "See all"
     },
     "platform": {
+      "modsTitle": "And every other part of the hotel, in the same account",
+      "modsCount": "{count} more modules",
       "eyebrow": "One platform, the whole hotel",
       "title": "Front office, revenue, services and accounting: one system",
       "subtitle": "From a small hotel to a large chain: switch on what you use, the rest stays hidden.",

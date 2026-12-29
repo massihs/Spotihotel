@@ -197,6 +197,8 @@
       "all": "Tout voir"
     },
     "platform": {
+      "modsTitle": "Et toutes les autres parties de l'hôtel, dans le même compte",
+      "modsCount": "{count} autres modules",
       "eyebrow": "Une plateforme, tout l'hôtel",
       "title": "Réception, revenus, services et comptabilité : un seul logiciel",
       "subtitle": "Du petit hôtel à la grande chaîne : activez les modules utiles, les autres restent masqués.",
