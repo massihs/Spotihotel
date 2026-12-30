@@ -16,12 +16,58 @@
   .addr { direction: ltr; unicode-bidi: isolate; font-weight: 800; font-size: 18px; }
   .printer { border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: end; }
   .printer label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-radius: 22px; color: #fff;
+    background: radial-gradient(70% 160% at 0% 0%, rgb(76 110 200 / 0.35), transparent 70%), radial-gradient(50% 160% at 100% 0%, rgb(201 169 106 / 0.2), transparent 70%), linear-gradient(180deg, #16264a, #0f1a31);
+    box-shadow: 0 18px 40px -24px rgb(15 26 49 / 0.8);
+  }
+  .top .who { display: flex; align-items: center; gap: 12px; }
+  .top .logo { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(160deg, #24365f, #121d36); box-shadow: inset 0 0 0 1px rgb(201 169 106 / 0.45); }
+  .top .logo svg { width: 26px; height: 26px; }
+  .top small { display: block; opacity: 0.7; font-size: 13px; margin-top: 2px; }
+  .top .btn { background: rgb(255 255 255 / 0.12); color: #fff; }
+  .switch { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-weight: 600; cursor: pointer; }
+  .switch input { appearance: none; flex: none; width: 44px; height: 26px; border-radius: 999px; background: #cfd4db; position: relative; cursor: pointer; transition: background 0.2s; margin: 0; }
+  .switch input::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); transition: inset-inline-start 0.2s; }
+  .switch input:checked { background: var(--accent); }
+  .switch input:checked::after { inset-inline-start: 21px; }
+  .sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .sizes button { height: 38px; min-width: 64px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; }
+  .sizes button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .keys { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; font-size: 14px; }
+  .keys dt { direction: ltr; unicode-bidi: isolate; text-align: end; }
+  .keys kbd { display: inline-block; min-width: 26px; padding: 2px 7px; border-radius: 7px; background: var(--surface-2); box-shadow: inset 0 -2px 0 #d5dae2, inset 0 0 0 1px #dfe3e9; font: 700 12.5px/1.6 system-ui, sans-serif; text-align: center; }
+  .keys dd { margin: 0; color: var(--muted); }
+  .uprow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .uprow .state { font-weight: 700; }
 </style>
 </head>
 <body>
 <main>
-  <div class="top"><h1 id="title"></h1><button class="btn" id="back"></button></div>
+  <div class="top">
+    <div class="who">
+      <span class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="#e2c487" stroke-linecap="round" aria-hidden="true"><path d="M10 25.5V14.5a6 6 0 0 1 12 0v11" stroke-width="2.4"/><path d="M8 25.5h16" stroke-width="2.4"/><circle cx="16" cy="17.2" r="1.8" fill="#e2c487" stroke="none"/><path d="M16 18.5v3" stroke-width="1.5"/></svg></span>
+      <div><h1 id="title"></h1><small id="subtitle"></small></div>
+    </div>
+    <button class="btn" id="back"></button>
+  </div>
+
+  <section class="card">
+    <h2 id="displayTitle"></h2>
+    <p class="muted" id="zoomLabel" style="margin: 8px 0 8px"></p>
+    <div class="sizes" id="sizes"></div>
+    <label class="switch" id="loginRow"><input type="checkbox" id="startAtLogin" /><span id="startAtLoginLabel"></span></label>
+    <label class="switch" id="bgRow"><input type="checkbox" id="background" /><span id="backgroundLabel"></span></label>
+  </section>
+
+  <section class="card">
+    <h2 id="updatesTitle"></h2>
+    <div class="uprow">
+      <span class="state" id="updateState"></span>
+      <button class="btn" id="checkUpdate"></button>
+      <button class="btn primary hidden" id="installUpdate"></button>
+    </div>
+  </section>
 
   <section class="card">
     <h2 id="serverTitle"></h2>
@@ -50,6 +96,11 @@
     <div id="printers" style="display: grid; gap: 10px"></div>
     <div class="row" style="margin-top: 12px"><button class="btn" id="addSystem"></button><button class="btn" id="addNetwork"></button><button class="btn dark" id="savePrinters"></button></div>
     <p class="muted" id="printerMsg" style="margin-top: 8px"></p>
+  </section>
+
+  <section class="card">
+    <h2 id="shortcutsTitle"></h2>
+    <dl class="keys" id="keys"></dl>
   </section>
 
   <section class="card">

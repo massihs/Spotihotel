@@ -26,6 +26,33 @@ Quand internet ou le site coupe, le PC continue de travailler :
   installée), encaissement espèces ou carte. Au retour d'internet, tout remonte sur le site, sans
   doublon, avec le numéro local (« H-12 ») conservé.
 
+## Confort de travail
+
+- **Barre du haut** : nom de l'hôtel, retour / avancer / actualiser, état de la connexion, bascule
+  *Site* ↔ *Réception hors ligne* (qui s'illumine quand internet revient), fine ligne de chargement.
+- **Raccourcis** (Windows) : F5 ou Ctrl+R actualiser, Alt+← / Alt+→ (et les boutons latéraux de la
+  souris) page précédente / suivante, Ctrl+plus / Ctrl+moins / Ctrl+0 taille du texte (aussi
+  Ctrl+molette), Ctrl+P imprimer, F11 plein écran. Sur Mac : menu *Présentation* (⌘R, ⌘[, ⌘], ⌘+,
+  ⌘−, ⌘0, ⌘P).
+- **Clic droit** : couper / copier / coller, corrections d'orthographe, ouvrir ou copier un lien,
+  copier ou enregistrer une image, précédent / suivant / actualiser, imprimer.
+- **Taille du texte** (80 à 150 %) et **place de la fenêtre** (écran, taille, plein écran) gardées
+  d'un lancement à l'autre ; la première fois, la fenêtre s'ouvre en grand.
+- **Arrière-plan** (Windows) : sur un PC activé, fermer la fenêtre la range près de l'horloge ; la
+  copie de la réception et les tablettes du restaurant restent à jour. Clic droit sur l'icône →
+  *Quitter*. Désactivable dans les réglages.
+- **Notifications** du système : internet coupé / revenu, nouvelle version.
+- **Fichiers du site** (exports, factures) : enregistrés directement dans Téléchargements, avec
+  *Ouvrir* / *Afficher dans le dossier* dans la barre.
+- **Mises à jour** : le logiciel demande au site la dernière version (`GET /api/v1/desktop/latest`)
+  au démarrage puis toutes les 6 heures. Un bouton *Nouvelle version · Installer* apparaît ; il
+  télécharge l'installateur depuis le site (copie sur le disque du site, accessible en Iran) et
+  l'ouvre. Windows : le logiciel se ferme pour laisser l'installateur le remplacer. Mac : glisser
+  Spotihotel dans Applications.
+- **Réglages du PC** : taille du texte, démarrage avec l'ordinateur, arrière-plan, recherche de
+  mise à jour, liste des raccourcis.
+- Une page qui plante se recharge toute seule.
+
 ## Données des clients
 
 La copie de la réception contient des données personnelles. Elle est :
@@ -56,6 +83,7 @@ Le PC apparaît dans **Réglages → Logiciel PC** ; *Retirer* le déconnecte im
 | Pièce | Rôle |
 | --- | --- |
 | `src/main.js` | fenêtre (barre d'état + site ou écrans locaux), activation, bascule automatique hors ligne (réception de secours pour un hôtel) |
+| `src/desktop.js` | raccourcis, menu du clic droit, place de la fenêtre, comparaison des versions, noms des fichiers téléchargés (testés sans Electron) |
 | `src/hub.js` | serveur local `:7420` : copie de la réception (ce PC seulement), commandes, appairage des appareils, flux temps réel |
 | `src/sync.js` | surveillance de la connexion, copie de la réception (2 min) et du menu (5 min), envoi des commandes hors ligne, file d'impression du site |
 | `src/store.js` | fichiers de données ; fichiers scellés (chiffrés) pour les données des clients |
@@ -68,6 +96,8 @@ Côté site :
 - `POST /api/v1/offline/devices` (activation, session gérant) ;
 - `GET /api/v1/offline/frontdesk` (copie de la réception, hôtels) ;
 - `GET /api/v1/offline/snapshot` et `POST /api/v1/offline/orders` (caisse) — jeton du PC.
+- `GET /api/v1/desktop/latest` (dernière version publiée) et `GET /api/v1/download/{windows|mac}`
+  (installateur) — publics.
 
 Chaque commande porte l'identifiant du PC qui l'a prise (`orders.offline_ref`, unique) : un
 renvoi après coupure ne crée jamais de doublon.
@@ -80,7 +110,7 @@ Windows, `~/Library/Application Support/Spotihotel/data` sous macOS).
 ```sh
 cd desktop
 npm install
-npm test            # serveur local, copie de la réception, prix, tickets, ESC/POS
+npm test            # serveur local, copie de la réception, prix, tickets, ESC/POS, raccourcis, menu, fenêtre
 npm start           # SPOTIHOTEL_URL=http://localhost:3000 npm start pour un site local
 ```
 

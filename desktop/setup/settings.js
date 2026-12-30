@@ -32,7 +32,44 @@ for (const [id, key] of Object.entries({
   syncTitle: "syncTitle",
   syncNow: "syncNow",
   unlink: "unlink",
+  displayTitle: "displayTitle",
+  zoomLabel: "zoom",
+  startAtLoginLabel: "startAtLogin",
+  backgroundLabel: "keepInBackground",
+  updatesTitle: "updatesTitle",
+  checkUpdate: "updateCheck",
+  shortcutsTitle: "shortcutsTitle",
 })) $(id).textContent = t(key);
+
+const lang = s.locale === "fa" ? "fa-IR" : s.locale;
+const pct = (z) => `${new Intl.NumberFormat(lang).format(Math.round(z * 100))}${isRtl(s.locale) ? "٪" : "%"}`;
+const ZOOMS = [0.8, 0.9, 1, 1.1, 1.25, 1.5];
+$("sizes").innerHTML = ZOOMS.map((z) => `<button data-z="${z}">${pct(z)}</button>`).join("");
+$("sizes").onclick = (e) => {
+  const z = e.target.dataset.z;
+  if (z) void api.action("setZoom", Number(z));
+};
+$("startAtLogin").onchange = (e) => api.action("setStartAtLogin", e.target.checked);
+$("background").onchange = (e) => api.action("setBackground", e.target.checked);
+$("checkUpdate").onclick = async () => {
+  $("updateState").textContent = t("updateChecking");
+  s = await api.action("checkUpdate");
+  renderState();
+};
+$("installUpdate").onclick = () => api.action("installUpdate");
+
+// The shortcuts, as this system writes them.
+const mac = s.platform === "darwin";
+const kbd = (...k) => k.map((x) => `<kbd>${x}</kbd>`).join(" + ");
+$("keys").innerHTML = [
+  [mac ? kbd("⌘", "R") : `${kbd("F5")} · ${kbd("Ctrl", "R")}`, t("scReload")],
+  [mac ? `${kbd("⌘", "[")} · ${kbd("⌘", "]")}` : `${kbd("Alt", "←")} · ${kbd("Alt", "→")}`, t("scHistory")],
+  [mac ? `${kbd("⌘", "+")} · ${kbd("⌘", "−")} · ${kbd("⌘", "0")}` : `${kbd("Ctrl", "+")} · ${kbd("Ctrl", "−")} · ${kbd("Ctrl", "0")}`, t("scZoom")],
+  [mac ? kbd("⌘", "P") : kbd("Ctrl", "P"), t("scPrint")],
+  [mac ? kbd("⌃", "⌘", "F") : kbd("F11"), t("scFullscreen")],
+]
+  .map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`)
+  .join("");
 
 function renderState() {
   $("pcName").value ||= s.deviceName;
@@ -46,6 +83,29 @@ function renderState() {
     .filter(Boolean)
     .join(" · ");
   $("version").textContent = `${t("version", { v: s.version })} · ${s.serverUrl}`;
+  $("subtitle").textContent = [s.restaurantName, t("version", { v: s.version })].filter(Boolean).join(" · ");
+  for (const b of $("sizes").children) b.setAttribute("aria-pressed", String(Math.abs(Number(b.dataset.z) - (s.zoom ?? 1)) < 0.001));
+  $("startAtLogin").checked = !!s.openAtLogin;
+  // Linux has no login items Electron can set; the tray exists on Windows and Linux only.
+  $("loginRow").classList.toggle("hidden", s.platform === "linux");
+  $("background").checked = !!s.background;
+  $("bgRow").classList.toggle("hidden", s.platform === "darwin" || !s.linked);
+  const up = s.update;
+  $("updateState").textContent = up
+    ? up.state === "downloading"
+      ? t("updateDownloading", { p: up.progress ?? 0 })
+      : up.state === "failed"
+        ? t("updateFailed")
+        : up.state === "opened"
+          ? t("updateOpened")
+          : t("updateAvailable", { v: up.version })
+    : s.updateCheck?.result === "latest"
+      ? `${t("updateLatest")} · ${t("version", { v: s.version })}`
+      : s.updateCheck?.result === "unknown"
+        ? t("updateUnknown")
+        : t("version", { v: s.version });
+  $("installUpdate").textContent = t("updateInstall");
+  $("installUpdate").classList.toggle("hidden", !up || up.state === "opened" || up.state === "downloading");
 }
 
 const esc = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
