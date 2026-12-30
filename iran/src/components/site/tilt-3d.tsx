@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -10,10 +10,12 @@ import { cn } from "@/lib/cn";
 export function Tilt3D({
   children,
   className,
+  style,
   max = 7,
 }: {
   children: ReactNode;
   className?: string;
+  style?: CSSProperties;
   /** Largest tilt, in degrees. */
   max?: number;
 }) {
@@ -24,6 +26,7 @@ export function Tilt3D({
   return (
     <div
       ref={ref}
+      style={style}
       className={cn("tilt3d relative", className)}
       onPointerMove={(e) => {
         const el = ref.current;

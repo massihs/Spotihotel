@@ -73,35 +73,45 @@ const STEPS = [
 ] as const;
 
 /**
- * The page's blues (OKLCH hues): sapphire, azure, sky, cyan, indigo, periwinkle. Icons and glows
- * take one each, so the night blue is never a single flat colour.
+ * The page's colours (OKLCH hues) on the night blue: blues, Persian turquoise, emerald, violet,
+ * rose and brass. Each section has its own mood, and icons, glows and figures take one each, so
+ * the page never reads as one flat colour.
  */
-const BLUE = { sapphire: 262, azure: 248, sky: 234, cyan: 214, indigo: 278, periwinkle: 292 } as const;
+const HUE = {
+  azure: 248,
+  lapis: 266,
+  sky: 232,
+  turquoise: 198,
+  emerald: 162,
+  violet: 295,
+  rose: 352,
+  amber: 72,
+} as const;
 const hue = (h: number) => ({ "--h": h }) as CSSProperties;
 
 /** Every module of the platform (the big four have their own cards above), each in its own blue. */
 const MODULES = [
-  { key: "booking", Icon: CalendarCheck, h: BLUE.azure },
-  { key: "revenue", Icon: TrendingUp, h: BLUE.cyan },
-  { key: "groups", Icon: UsersRound, h: BLUE.indigo },
-  { key: "channels", Icon: Globe, h: BLUE.sky },
-  { key: "precheckin", Icon: Smartphone, h: BLUE.periwinkle },
-  { key: "housekeeping", Icon: SprayCan, h: BLUE.sapphire },
-  { key: "wellness", Icon: Flower2, h: BLUE.cyan },
-  { key: "minibar", Icon: Wine, h: BLUE.indigo },
-  { key: "restaurant", Icon: UtensilsCrossed, h: BLUE.sky },
-  { key: "cheques", Icon: Landmark, h: BLUE.azure },
-  { key: "chain", Icon: Building2, h: BLUE.periwinkle },
-  { key: "offline", Icon: WifiOff, h: BLUE.sapphire },
+  { key: "booking", Icon: CalendarCheck, h: HUE.azure },
+  { key: "revenue", Icon: TrendingUp, h: HUE.emerald },
+  { key: "groups", Icon: UsersRound, h: HUE.violet },
+  { key: "channels", Icon: Globe, h: HUE.amber },
+  { key: "precheckin", Icon: Smartphone, h: HUE.turquoise },
+  { key: "housekeeping", Icon: SprayCan, h: HUE.lapis },
+  { key: "wellness", Icon: Flower2, h: HUE.rose },
+  { key: "minibar", Icon: Wine, h: HUE.violet },
+  { key: "restaurant", Icon: UtensilsCrossed, h: HUE.amber },
+  { key: "cheques", Icon: Landmark, h: HUE.emerald },
+  { key: "chain", Icon: Building2, h: HUE.azure },
+  { key: "offline", Icon: WifiOff, h: HUE.turquoise },
 ] as const;
 
 const MADE_FOR_IRAN = [
-  { key: "zarinpal", Icon: CreditCard, h: BLUE.azure },
-  { key: "invoice", Icon: ReceiptText, h: BLUE.indigo },
-  { key: "toman", Icon: Calculator, h: BLUE.cyan },
-  { key: "rtl", Icon: Languages, h: BLUE.periwinkle },
-  { key: "offline", Icon: WifiOff, h: BLUE.sky },
-  { key: "sms", Icon: MessageSquareText, h: BLUE.sapphire },
+  { key: "zarinpal", Icon: CreditCard, h: HUE.turquoise },
+  { key: "invoice", Icon: ReceiptText, h: HUE.lapis },
+  { key: "toman", Icon: Calculator, h: HUE.amber },
+  { key: "rtl", Icon: Languages, h: HUE.violet },
+  { key: "offline", Icon: WifiOff, h: HUE.emerald },
+  { key: "sms", Icon: MessageSquareText, h: HUE.azure },
 ] as const;
 
 /** Spotihotel next to a classic desktop hotel program, row by row. */
@@ -208,6 +218,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
               {STATS.map((k, i) => (
                 <div
                   key={k}
+                  style={hue([HUE.sky, HUE.turquoise, HUE.violet, HUE.amber][i % 4])}
                   className={cn(
                     "flex flex-col-reverse items-center px-4 py-6 text-center sm:py-8",
                     i % 2 === 1 && "border-s border-white/[0.07]",
@@ -225,8 +236,14 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 
         {/* ── The film ────────────────────────────────────── */}
         <section className="relative isolate mx-auto max-w-6xl px-5 pt-24 sm:px-8 sm:pt-36">
-          <span aria-hidden="true" className="lp-glow -start-[30%] top-0" data-tone="azure" />
-          <SectionHeading eyebrow={t("film.eyebrow")} title={t("film.title")} subtitle={t("film.subtitle")} />
+          <span aria-hidden="true" className="lp-glow -start-[30%] top-0" data-tone="violet" />
+          <span aria-hidden="true" className="lp-glow -end-[30%] top-[40%]" data-tone="rose" />
+          <SectionHeading
+            h={HUE.violet}
+            eyebrow={t("film.eyebrow")}
+            title={t("film.title")}
+            subtitle={t("film.subtitle")}
+          />
           <div className="reveal-3d relative mt-12 sm:mt-16">
             <span aria-hidden="true" className="lp-film-glow" />
             <FilmInline
@@ -247,17 +264,19 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           id="speed"
           className="relative isolate mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-36"
         >
-          <span aria-hidden="true" className="lp-glow -end-[25%] top-[30%]" data-tone="indigo" />
-          <span aria-hidden="true" className="lp-glow -start-[30%] top-[65%]" data-tone="cyan" />
+          <span aria-hidden="true" className="lp-glow -end-[25%] top-[30%]" data-tone="lapis" />
+          <span aria-hidden="true" className="lp-glow -start-[30%] top-[65%]" data-tone="emerald" />
           <SectionHeading
+            h={HUE.emerald}
             eyebrow={t("speed.eyebrow")}
             title={t("speed.title")}
             subtitle={t("speed.subtitle")}
           />
           <div className="mt-8 lg:mt-0">
             <SpeedStory
-              items={SPEED.map(({ key, shot }) => ({
+              items={SPEED.map(({ key, shot }, i) => ({
                 key,
+                hue: [HUE.azure, HUE.emerald, HUE.violet, HUE.amber][i % 4],
                 metric: t(`speed.items.${key}.metric`),
                 title: t(`speed.items.${key}.title`),
                 body: t(`speed.items.${key}.body`),
@@ -276,11 +295,13 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           <span
             aria-hidden="true"
             className="lp-glow start-1/2 top-0 -translate-x-1/2 rtl:translate-x-1/2"
-            data-tone="sapphire"
+            data-tone="azure"
           />
-          <span aria-hidden="true" className="lp-glow -end-[30%] bottom-[5%]" data-tone="cyan" />
-          <span aria-hidden="true" className="lp-glow -start-[30%] bottom-[30%]" data-tone="periwinkle" />
+          <span aria-hidden="true" className="lp-glow -end-[30%] bottom-[5%]" data-tone="turquoise" />
+          <span aria-hidden="true" className="lp-glow -start-[30%] bottom-[30%]" data-tone="violet" />
+          <span aria-hidden="true" className="lp-glow -end-[20%] top-[38%]" data-tone="amber" />
           <SectionHeading
+            h={HUE.sky}
             eyebrow={t("platform.eyebrow")}
             title={t("platform.title")}
             subtitle={t("platform.subtitle")}
@@ -289,7 +310,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             <Bento
               className="lg:col-span-2"
               Icon={KeyRound}
-              h={BLUE.azure}
+              h={HUE.azure}
               title={t("platform.planning.title")}
               body={t("platform.planning.body")}
             >
@@ -298,7 +319,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             <Bento
               className="lg:row-span-2"
               Icon={QrCode}
-              h={BLUE.cyan}
+              h={HUE.turquoise}
               title={t("platform.qr.title")}
               body={t("platform.qr.body")}
             >
@@ -317,17 +338,17 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             </Bento>
             <Bento
               Icon={BarChart3}
-              h={BLUE.indigo}
+              h={HUE.violet}
               title={t("platform.reports.title")}
               body={t("platform.reports.body")}
             >
               <Peek name="ledger" alt={t("platform.reports.title")} />
             </Bento>
-            <Bento Icon={ChefHat} h={BLUE.sky} title={t("platform.kds.title")} body={t("platform.kds.body")}>
+            <Bento Icon={ChefHat} h={HUE.amber} title={t("platform.kds.title")} body={t("platform.kds.body")}>
               <Peek name="pos" alt={t("platform.kds.title")} />
             </Bento>
           </div>
-          {/* ── Every other module, each in its own blue ── */}
+          {/* ── Every other module, each in its own colour ── */}
           <div className="reveal-3d mt-20 flex flex-wrap items-end justify-between gap-4 sm:mt-24">
             <h3 className="font-display lp-title max-w-xl text-[1.7rem] text-balance sm:text-[2.2rem]">
               {t("platform.modsTitle")}
@@ -361,12 +382,22 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           id="how"
           className="relative isolate mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-36"
         >
-          <span aria-hidden="true" className="lp-glow -start-[25%] top-[20%]" data-tone="sky" />
-          <SectionHeading eyebrow={t("howEyebrow")} title={t("howTitle")} subtitle={t("howSubtitle")} />
+          <span aria-hidden="true" className="lp-glow -start-[25%] top-[20%]" data-tone="violet" />
+          <span aria-hidden="true" className="lp-glow -end-[25%] top-[45%]" data-tone="amber" />
+          <SectionHeading
+            h={HUE.violet}
+            eyebrow={t("howEyebrow")}
+            title={t("howTitle")}
+            subtitle={t("howSubtitle")}
+          />
           <ol className="reveal-3d relative mt-12 grid gap-4 sm:mt-16 md:grid-cols-3 md:gap-5">
             <span aria-hidden="true" className="lp-how-line hidden md:block" />
             {STEPS.map(({ key, Icon }, i) => (
-              <li key={key} className="lp-card group relative overflow-hidden p-7 sm:p-8">
+              <li
+                key={key}
+                className="lp-card lp-card-tint group relative overflow-hidden p-7 sm:p-8"
+                style={hue([HUE.azure, HUE.violet, HUE.amber][i % 3])}
+              >
                 <span aria-hidden="true" className="lp-num">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -389,7 +420,12 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             />
             <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
               <div>
-                <SectionHeading align="start" eyebrow={t("iran.eyebrow")} title={t("iran.title")} />
+                <SectionHeading
+                  h={HUE.turquoise}
+                  align="start"
+                  eyebrow={t("iran.eyebrow")}
+                  title={t("iran.title")}
+                />
                 <ul className="reveal-3d mt-10 grid gap-3 sm:grid-cols-2">
                   {MADE_FOR_IRAN.map(({ key, Icon, h }) => (
                     <li key={key} className="lp-tile flex items-start gap-3.5" style={hue(h)}>
@@ -428,9 +464,10 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           <span
             aria-hidden="true"
             className="lp-glow start-1/2 top-[25%] -translate-x-1/2 rtl:translate-x-1/2"
-            data-tone="indigo"
+            data-tone="violet"
           />
-          <SectionHeading eyebrow={t("compare.eyebrow")} title={t("compare.title")} />
+          <span aria-hidden="true" className="lp-glow -start-[35%] top-[60%]" data-tone="rose" />
+          <SectionHeading h={HUE.rose} eyebrow={t("compare.eyebrow")} title={t("compare.title")} />
           {/* Phones: one card per row, both answers visible, instead of a table that scrolls sideways. */}
           <ul className="reveal-3d mt-10 space-y-2.5 md:hidden">
             {COMPARE.map((k) => (
@@ -514,10 +551,16 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           id="faq"
           className="relative isolate mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-36"
         >
-          <span aria-hidden="true" className="lp-glow -end-[25%] top-[15%]" data-tone="azure" />
+          <span aria-hidden="true" className="lp-glow -end-[25%] top-[15%]" data-tone="turquoise" />
+          <span aria-hidden="true" className="lp-glow -start-[30%] top-[55%]" data-tone="emerald" />
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <SectionHeading align="start" title={t("faqTitle")} subtitle={t("contact.subtitle")} />
+              <SectionHeading
+                h={HUE.turquoise}
+                align="start"
+                title={t("faqTitle")}
+                subtitle={t("contact.subtitle")}
+              />
               <a href="#contact" className="lp-btn-glass mt-8 max-lg:hidden">
                 <span className="grid size-8 place-items-center rounded-full bg-white/10">
                   <MessageSquareText className="size-4" aria-hidden="true" />
@@ -546,8 +589,9 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           id="contact"
           className="relative isolate mx-auto max-w-7xl scroll-mt-20 px-5 pt-24 sm:px-8 sm:pt-36"
         >
-          <span aria-hidden="true" className="lp-glow -start-[25%] top-0" data-tone="cyan" />
-          <SectionHeading title={t("contact.title")} />
+          <span aria-hidden="true" className="lp-glow -start-[25%] top-0" data-tone="azure" />
+          <span aria-hidden="true" className="lp-glow -end-[25%] top-[20%]" data-tone="violet" />
+          <SectionHeading h={HUE.sky} title={t("contact.title")} />
           <div className="reveal-3d mt-12 grid gap-4 sm:grid-cols-3">
             {[
               {
@@ -563,7 +607,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
               <div
                 key={key}
                 className="lp-tile flex items-start gap-4 p-5 sm:p-6"
-                style={hue([BLUE.azure, BLUE.cyan, BLUE.indigo][i])}
+                style={hue([HUE.azure, HUE.emerald, HUE.violet][i])}
               >
                 <span className="lp-mod-icon size-11 shrink-0 rounded-xl">
                   <Icon className="size-5" aria-hidden="true" />
@@ -618,14 +662,24 @@ function SectionHeading({
   title,
   subtitle,
   align = "center",
+  h,
 }: {
   eyebrow?: string;
   title: string;
   subtitle?: string;
   align?: "center" | "start";
+  /** The section's colour (OKLCH hue): the eyebrow and the end of the title's gradient. */
+  h?: number;
 }) {
   return (
-    <div className={cn("reveal-3d", align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-xl")}>
+    <div
+      style={h === undefined ? undefined : hue(h)}
+      className={cn(
+        "reveal-3d",
+        h !== undefined && "lp-tinted",
+        align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-xl",
+      )}
+    >
       {eyebrow ? <span className="lp-pill lp-eyebrow">{eyebrow}</span> : null}
       <h2 className={cn("font-display lp-h2 lp-title text-balance", eyebrow && "mt-6")}>{title}</h2>
       {subtitle ? (
@@ -653,14 +707,18 @@ function Bento({
   Icon: typeof Smartphone;
   title: string;
   body: string;
-  /** The card's blue (OKLCH hue). */
+  /** The card's colour (OKLCH hue). */
   h: number;
   className?: string;
   children?: ReactNode;
 }) {
   return (
-    <Tilt3D max={4} className={cn("lp-card group flex flex-col overflow-hidden p-6 sm:p-8", className)}>
-      <span className="lp-mod-icon" style={hue(h)}>
+    <Tilt3D
+      max={4}
+      style={hue(h)}
+      className={cn("lp-card lp-card-tint group flex flex-col overflow-hidden p-6 sm:p-8", className)}
+    >
+      <span className="lp-mod-icon">
         <Icon className="size-5" aria-hidden="true" />
       </span>
       <h3 className="mt-6 text-xl font-bold text-white sm:text-[1.4rem]">{title}</h3>

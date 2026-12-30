@@ -1761,7 +1761,23 @@ html [data-kind="hotel"] .sidebar-shade {
   --accent-soft: oklch(0.3 0.05 258);
   --accent-soft-2: oklch(0.36 0.06 258);
   --shadow-color: 0 0% 0%;
-  background: var(--bg);
+  /* The night drifts in colour down the page: blue, indigo and violet, blue again, Persian
+     turquoise around "made for Iran", violet near the comparison, teal at the FAQ, blue at the
+     foot. Very dark throughout; only the hue changes. */
+  background-color: var(--bg);
+  background-image: linear-gradient(
+    180deg,
+    oklch(0.145 0.04 263) 0%,
+    oklch(0.15 0.05 272) 12%,
+    oklch(0.152 0.055 290) 22%,
+    oklch(0.148 0.045 258) 34%,
+    oklch(0.15 0.05 245) 44%,
+    oklch(0.152 0.05 282) 52%,
+    oklch(0.155 0.045 210) 62%,
+    oklch(0.15 0.05 288) 74%,
+    oklch(0.152 0.04 200) 85%,
+    oklch(0.145 0.04 263) 100%
+  );
   color: var(--fg);
 }
 /* Overscroll and the strip under the footer stay night blue. */
@@ -1794,7 +1810,7 @@ html:has(.lp) {
 /* White fading to a cool grey, top to bottom; the highlighted words in brass. */
 .lp-title {
   --lp-t-a: oklch(1 0 0);
-  --lp-t-b: oklch(0.8 0.085 244);
+  --lp-t-b: oklch(0.82 0.095 var(--h, 244));
   background-image: linear-gradient(180deg, var(--lp-t-a) 30%, var(--lp-t-b));
   -webkit-background-clip: text;
   background-clip: text;
@@ -1835,6 +1851,18 @@ html:has(.lp) {
   color: var(--lp-gold-text);
   font-weight: 700;
 }
+/* A heading with its own colour (SectionHeading h): the eyebrow in that colour. */
+.lp-tinted .lp-eyebrow {
+  --lp-eb-c: oklch(0.86 0.1 var(--h));
+  --lp-eb-r: oklch(0.75 0.13 var(--h) / 0.4);
+  --lp-eb-a: oklch(0.6 0.12 var(--h) / 0.2);
+  --lp-eb-b: oklch(0.6 0.12 var(--h) / 0.06);
+  color: var(--lp-eb-c);
+  background-image: linear-gradient(180deg, var(--lp-eb-a), var(--lp-eb-b));
+  box-shadow:
+    inset 0 0 0 1px var(--lp-eb-r),
+    inset 0 1px 0 oklch(1 0 0 / 0.08);
+}
 .lp-pill-blue {
   color: oklch(0.86 0.07 236);
   font-weight: 700;
@@ -1871,6 +1899,24 @@ html:has(.lp) {
 }
 .lp-glow[data-tone="indigo"] {
   --lp-gl: oklch(0.45 0.17 278 / 0.38);
+}
+.lp-glow[data-tone="lapis"] {
+  --lp-gl: oklch(0.42 0.17 268 / 0.42);
+}
+.lp-glow[data-tone="turquoise"] {
+  --lp-gl: oklch(0.62 0.12 198 / 0.3);
+}
+.lp-glow[data-tone="emerald"] {
+  --lp-gl: oklch(0.58 0.13 162 / 0.24);
+}
+.lp-glow[data-tone="violet"] {
+  --lp-gl: oklch(0.5 0.19 298 / 0.34);
+}
+.lp-glow[data-tone="rose"] {
+  --lp-gl: oklch(0.55 0.17 352 / 0.22);
+}
+.lp-glow[data-tone="amber"] {
+  --lp-gl: oklch(0.72 0.14 72 / 0.16);
 }
 .lp-glow[data-tone="periwinkle"] {
   --lp-gl: oklch(0.55 0.14 292 / 0.28);
@@ -1961,7 +2007,8 @@ html:has(.lp) {
   --lp-h-1: oklch(0.5 0.16 252 / 0.55);
   --lp-h-2: oklch(0.78 0.12 76 / 0.12);
   --lp-h-3: oklch(0.36 0.12 278 / 0.55);
-  --lp-h-4: oklch(0.55 0.12 214 / 0.3);
+  --lp-h-4: oklch(0.58 0.12 200 / 0.3);
+  --lp-h-5: oklch(0.45 0.18 300 / 0.32);
   --lp-h-top: oklch(0.18 0.055 264);
   position: absolute;
   inset: 0;
@@ -1972,6 +2019,7 @@ html:has(.lp) {
     radial-gradient(30% 34% at 70% 80%, var(--lp-h-2), transparent 70%),
     radial-gradient(55% 45% at 8% 0%, var(--lp-h-3), transparent 70%),
     radial-gradient(28% 32% at 92% 8%, var(--lp-h-4), transparent 70%),
+    radial-gradient(34% 40% at 40% 95%, var(--lp-h-5), transparent 70%),
     linear-gradient(180deg, var(--lp-h-top), var(--lp-ink) 88%);
 }
 [dir="rtl"] .lp-hero-bg {
@@ -2055,8 +2103,8 @@ html:has(.lp) {
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  --lp-st-a: oklch(0.96 0.035 230);
-  --lp-st-b: oklch(0.74 0.13 244);
+  --lp-st-a: oklch(0.97 0.035 var(--h, 230));
+  --lp-st-b: oklch(0.76 0.14 var(--h, 244));
   background-image: linear-gradient(180deg, var(--lp-st-a), var(--lp-st-b));
   -webkit-background-clip: text;
   background-clip: text;
@@ -2072,6 +2120,30 @@ html:has(.lp) {
     inset 0 0 0 1px oklch(1 0 0 / 0.08),
     inset 0 1px 0 oklch(1 0 0 / 0.09),
     0 40px 80px -44px oklch(0 0 0 / 0.85);
+}
+/* A card washed in its own colour (--h) from its top corner, with a line of light on top. */
+.lp-card-tint {
+  --lp-ct-w: oklch(0.58 0.16 var(--h, 248) / 0.2);
+  --lp-ct-l: oklch(0.82 0.12 var(--h, 248) / 0.65);
+  background-image:
+    linear-gradient(90deg, transparent, var(--lp-ct-l), transparent),
+    radial-gradient(110% 80% at 0% 0%, var(--lp-ct-w), transparent 60%),
+    linear-gradient(180deg, var(--lp-k-a), var(--lp-k-b));
+  background-size:
+    calc(100% - 3rem) 1px,
+    auto,
+    auto;
+  background-position:
+    50% 0,
+    0 0,
+    0 0;
+  background-repeat: no-repeat;
+}
+[dir="rtl"] .lp-card-tint {
+  background-image:
+    linear-gradient(90deg, transparent, var(--lp-ct-l), transparent),
+    radial-gradient(110% 80% at 100% 0%, var(--lp-ct-w), transparent 60%),
+    linear-gradient(180deg, var(--lp-k-a), var(--lp-k-b));
 }
 /* The light following the pointer on tilting cards: brass, softer. */
 .lp .tilt3d-glare {
@@ -2096,19 +2168,23 @@ html:has(.lp) {
     0 12px 26px -14px oklch(0.78 0.13 76 / 0.55);
 }
 .lp-tile {
+  --lp-tl-bg: oklch(0.6 0.11 var(--h, 250) / 0.07);
+  --lp-tl-bd: oklch(0.8 0.09 var(--h, 245) / 0.12);
+  --lp-tl-bg-h: oklch(0.6 0.13 var(--h, 250) / 0.12);
+  --lp-tl-bd-h: oklch(0.75 0.13 var(--h, 245) / 0.4);
   position: relative;
   border-radius: 1.25rem;
   padding: 1.15rem;
-  background: oklch(0.6 0.1 250 / 0.06);
-  box-shadow: inset 0 0 0 1px oklch(0.8 0.08 245 / 0.1);
+  background: var(--lp-tl-bg);
+  box-shadow: inset 0 0 0 1px var(--lp-tl-bd);
   transition:
     background-color 0.3s,
     box-shadow 0.3s,
     transform 0.3s;
 }
 .lp-tile:hover {
-  background: oklch(0.6 0.12 250 / 0.1);
-  box-shadow: inset 0 0 0 1px oklch(0.75 0.12 245 / 0.35);
+  background: var(--lp-tl-bg-h);
+  box-shadow: inset 0 0 0 1px var(--lp-tl-bd-h);
   transform: translateY(-3px);
 }
 .lp-tile-icon {
@@ -2326,14 +2402,33 @@ html:has(.lp) {
 
 /* Speed story (components/site/speed-story.tsx): the sticky screen turns with each step. */
 .lp-metric {
+  --lp-mt-c: oklch(0.87 0.1 var(--h, 82));
+  --lp-mt-bg: oklch(0.7 0.12 var(--h, 82) / 0.13);
+  --lp-mt-bd: oklch(0.78 0.12 var(--h, 82) / 0.38);
   display: inline-flex;
   padding: 0.38rem 0.95rem;
   border-radius: 999px;
   font-size: 0.95rem;
   font-weight: 800;
-  color: var(--lp-gold-text);
-  background: oklch(0.82 0.1 82 / 0.1);
-  box-shadow: inset 0 0 0 1px oklch(0.82 0.1 82 / 0.3);
+  color: var(--lp-mt-c);
+  background: var(--lp-mt-bg);
+  box-shadow: inset 0 0 0 1px var(--lp-mt-bd);
+}
+/* The speed story's colour glides from one step's hue to the next. */
+@property --story-h {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 248;
+}
+.lp-story {
+  transition: --story-h 0.9s ease;
+}
+.lp-story-rail {
+  --lp-sr-a: oklch(0.88 0.1 var(--h, 82));
+  --lp-sr-b: oklch(0.66 0.16 var(--h, 82));
+  --lp-sr-g: oklch(0.72 0.16 var(--h, 82) / 0.7);
+  background-image: linear-gradient(180deg, var(--lp-sr-a), var(--lp-sr-b));
+  box-shadow: 0 0 24px var(--lp-sr-g);
 }
 .lp-story-stage {
   display: flex;
@@ -2354,13 +2449,17 @@ html:has(.lp) {
   position: absolute;
   inset: 6% 4% -8%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, oklch(0.52 0.15 262 / 0.5), transparent);
+  --lp-sg: oklch(0.55 0.16 var(--story-h) / 0.55);
+  background: radial-gradient(closest-side, var(--lp-sg), transparent);
   filter: blur(44px);
   transform: translateZ(-120px);
 }
 .lp-story-badge {
-  --lp-sb-a: oklch(0.27 0.04 262 / 0.85);
-  --lp-sb-b: oklch(0.18 0.035 262 / 0.85);
+  --lp-sb-a: oklch(0.29 0.06 var(--story-h) / 0.88);
+  --lp-sb-b: oklch(0.19 0.045 var(--story-h) / 0.88);
+  --lp-sb-c: oklch(0.88 0.1 var(--story-h));
+  --lp-sb-bd: oklch(0.78 0.12 var(--story-h) / 0.4);
+  --lp-sb-gl: oklch(0.72 0.15 var(--story-h) / 0.45);
   position: absolute;
   inset-inline-end: -1.5rem;
   bottom: -1.75rem;
@@ -2370,12 +2469,12 @@ html:has(.lp) {
   font-size: 1.55rem;
   font-weight: 800;
   white-space: nowrap;
-  color: var(--lp-gold-text);
+  color: var(--lp-sb-c);
   background-image: linear-gradient(180deg, var(--lp-sb-a), var(--lp-sb-b));
   box-shadow:
-    inset 0 0 0 1px oklch(0.82 0.1 82 / 0.3),
+    inset 0 0 0 1px var(--lp-sb-bd),
     0 30px 60px -20px oklch(0 0 0 / 0.8),
-    0 0 40px -10px oklch(0.8 0.13 78 / 0.4);
+    0 0 40px -10px var(--lp-sb-gl);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   transform: translateZ(110px);
@@ -2398,8 +2497,9 @@ html:has(.lp) {
     background-color 0.4s;
 }
 .lp-story-dots li[data-on] {
+  --lp-sd: oklch(0.84 0.11 var(--story-h));
   width: 1.6rem;
-  background: var(--lp-gold-text);
+  background: var(--lp-sd);
 }
 
 /* How it works: big outlined numbers, brass tiles standing in 3D, a line of light between. */
@@ -2411,26 +2511,34 @@ html:has(.lp) {
   font-weight: 800;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px oklch(0.82 0.1 82 / 0.35);
+  --lp-nm: oklch(0.82 0.11 var(--h, 82) / 0.4);
+  -webkit-text-stroke: 1px var(--lp-nm);
   pointer-events: none;
 }
 .lp-cube {
-  --lp-cu-a: oklch(0.93 0.075 88);
-  --lp-cu-b: oklch(0.74 0.12 72);
+  --lp-cu-a: oklch(0.92 0.08 var(--h, 88));
+  --lp-cu-b: oklch(0.7 0.14 var(--h, 72));
+  --lp-cu-1: oklch(0.62 0.13 var(--h, 70));
+  --lp-cu-2: oklch(0.58 0.125 var(--h, 68));
+  --lp-cu-3: oklch(0.54 0.12 var(--h, 66));
+  --lp-cu-4: oklch(0.5 0.115 var(--h, 64));
+  --lp-cu-5: oklch(0.46 0.11 var(--h, 62));
+  --lp-cu-g: oklch(0.72 0.15 var(--h, 76) / 0.6);
+  --lp-cu-fg: oklch(0.24 0.06 var(--h, 68));
   display: grid;
   place-items: center;
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 1rem;
-  color: oklch(0.22 0.045 68);
+  color: var(--lp-cu-fg);
   background-image: linear-gradient(160deg, var(--lp-cu-a), var(--lp-cu-b));
   box-shadow:
-    0 1px 0 oklch(0.66 0.11 70),
-    0 2px 0 oklch(0.62 0.105 68),
-    0 3px 0 oklch(0.58 0.1 66),
-    0 4px 0 oklch(0.54 0.095 64),
-    0 5px 0 oklch(0.5 0.09 62),
-    0 20px 34px -12px oklch(0.78 0.13 76 / 0.6);
+    0 1px 0 var(--lp-cu-1),
+    0 2px 0 var(--lp-cu-2),
+    0 3px 0 var(--lp-cu-3),
+    0 4px 0 var(--lp-cu-4),
+    0 5px 0 var(--lp-cu-5),
+    0 20px 34px -12px var(--lp-cu-g);
   transform: perspective(500px) rotateX(20deg) rotateY(-16deg);
   transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.2, 1);
 }
@@ -2445,23 +2553,38 @@ html:has(.lp) {
   inset-inline: 12%;
   top: 4.5rem;
   height: 1px;
-  background: linear-gradient(90deg, transparent, oklch(0.82 0.1 82 / 0.45), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    oklch(0.75 0.13 248 / 0.5) 20%,
+    oklch(0.72 0.16 295 / 0.5) 50%,
+    oklch(0.82 0.12 72 / 0.5) 80%,
+    transparent
+  );
   pointer-events: none;
 }
 
 /* Made for Iran: a band across the page. */
 .lp-band {
-  --lp-bd-1: oklch(0.46 0.15 250 / 0.38);
-  --lp-bd-2: oklch(0.5 0.12 214 / 0.18);
-  --lp-bd-mid: oklch(0.18 0.05 262);
+  --lp-bd-1: oklch(0.55 0.12 198 / 0.32);
+  --lp-bd-2: oklch(0.42 0.16 266 / 0.4);
+  --lp-bd-3: oklch(0.75 0.13 75 / 0.1);
+  --lp-bd-top: oklch(0.15 0.045 220);
+  --lp-bd-mid: oklch(0.19 0.055 215);
+  --lp-bd-line: oklch(0.75 0.12 198 / 0.25);
   background-image:
-    radial-gradient(55% 75% at 78% 50%, var(--lp-bd-1), transparent 70%),
-    radial-gradient(40% 60% at 15% 85%, var(--lp-bd-2), transparent 70%),
-    linear-gradient(180deg, var(--lp-ink), var(--lp-bd-mid) 50%, var(--lp-ink));
-  border-block: 1px solid oklch(1 0 0 / 0.06);
+    radial-gradient(55% 75% at 78% 45%, var(--lp-bd-1), transparent 70%),
+    radial-gradient(45% 65% at 12% 80%, var(--lp-bd-2), transparent 70%),
+    radial-gradient(30% 40% at 30% 15%, var(--lp-bd-3), transparent 70%),
+    linear-gradient(180deg, var(--lp-bd-top), var(--lp-bd-mid) 50%, var(--lp-bd-top));
+  border-block: 1px solid var(--lp-bd-line);
 }
 [dir="rtl"] .lp-band {
-  --lp-bd-1: oklch(0.42 0.13 262 / 0.3);
+  background-image:
+    radial-gradient(55% 75% at 22% 45%, var(--lp-bd-1), transparent 70%),
+    radial-gradient(45% 65% at 88% 80%, var(--lp-bd-2), transparent 70%),
+    radial-gradient(30% 40% at 70% 15%, var(--lp-bd-3), transparent 70%),
+    linear-gradient(180deg, var(--lp-bd-top), var(--lp-bd-mid) 50%, var(--lp-bd-top));
 }
 
 /* Compare: the Spotihotel column lit in brass. */
@@ -2506,8 +2629,8 @@ html:has(.lp) {
     box-shadow 0.3s;
 }
 .lp-faq[open] {
-  background: oklch(0.6 0.12 250 / 0.09);
-  box-shadow: inset 0 0 0 1px oklch(0.72 0.13 245 / 0.4);
+  background: oklch(0.6 0.11 198 / 0.1);
+  box-shadow: inset 0 0 0 1px oklch(0.74 0.12 198 / 0.42);
 }
 .lp-faq summary::-webkit-details-marker {
   display: none;
@@ -2526,8 +2649,8 @@ html:has(.lp) {
     color 0.3s;
 }
 .lp-faq[open] .lp-faq-icon {
-  --lp-fq-a: oklch(0.74 0.13 240);
-  --lp-fq-b: oklch(0.55 0.17 258);
+  --lp-fq-a: oklch(0.8 0.12 190);
+  --lp-fq-b: oklch(0.56 0.13 215);
   transform: rotate(180deg);
   color: oklch(1 0 0);
   background-image: linear-gradient(160deg, var(--lp-fq-a), var(--lp-fq-b));
@@ -2540,22 +2663,25 @@ html:has(.lp) {
   z-index: -1;
   border-radius: 50%;
   background:
-    radial-gradient(closest-side at 30% 50%, oklch(0.52 0.15 262 / 0.55), transparent),
-    radial-gradient(closest-side at 75% 60%, oklch(0.8 0.12 78 / 0.22), transparent);
+    radial-gradient(closest-side at 25% 45%, oklch(0.5 0.19 298 / 0.55), transparent),
+    radial-gradient(closest-side at 78% 60%, oklch(0.56 0.17 352 / 0.32), transparent),
+    radial-gradient(closest-side at 55% 20%, oklch(0.55 0.15 248 / 0.4), transparent);
   filter: blur(56px);
 }
 
 /* Final call: a floor of brass light running toward the viewer, in perspective. */
 .lp-cta {
-  --lp-ct-1: oklch(0.48 0.15 252 / 0.6);
-  --lp-ct-2: oklch(0.42 0.14 282 / 0.45);
-  --lp-ct-3: oklch(0.55 0.12 214 / 0.3);
-  --lp-ct-a: oklch(0.21 0.06 263);
-  --lp-ct-b: oklch(0.15 0.04 263);
+  --lp-ct-1: oklch(0.5 0.16 250 / 0.6);
+  --lp-ct-2: oklch(0.46 0.19 298 / 0.5);
+  --lp-ct-3: oklch(0.6 0.12 195 / 0.38);
+  --lp-ct-4: oklch(0.55 0.17 352 / 0.22);
+  --lp-ct-a: oklch(0.21 0.06 268);
+  --lp-ct-b: oklch(0.15 0.045 275);
   background-image:
     radial-gradient(70% 90% at 50% 0%, var(--lp-ct-1), transparent 70%),
     radial-gradient(45% 60% at 0% 100%, var(--lp-ct-2), transparent 70%),
     radial-gradient(45% 60% at 100% 100%, var(--lp-ct-3), transparent 70%),
+    radial-gradient(35% 45% at 80% 10%, var(--lp-ct-4), transparent 70%),
     linear-gradient(180deg, var(--lp-ct-a), var(--lp-ct-b));
   box-shadow:
     inset 0 0 0 1px oklch(1 0 0 / 0.1),

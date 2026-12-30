@@ -10,6 +10,8 @@ export type SpeedItem = {
   body: string;
   shot: string;
   alt: string;
+  /** The step's colour (OKLCH hue): its figure, its rail and the screen's glow. */
+  hue: number;
 };
 
 /** The screen's pose for each step: it turns a little each time the story moves on. */
@@ -23,7 +25,9 @@ const POSES = [
 /**
  * Four everyday tasks told while scrolling: the text goes by on one side, the software's screen
  * stays in place on the other (sticky), turning in 3D and changing to the screen of the step in
- * view. Phones: each step with its own screenshot, no sticky screen.
+ * view. Each step has its own colour, and the screen's light changes with it (--story-h is a
+ * registered property, so the colour glides from one step to the next). Phones: each step with
+ * its own screenshot, no sticky screen.
  */
 export function SpeedStory({ items }: { items: SpeedItem[] }) {
   const [active, setActive] = useState(0);
@@ -45,7 +49,10 @@ export function SpeedStory({ items }: { items: SpeedItem[] }) {
   const pose = POSES[active % POSES.length];
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+    <div
+      className="lp-story grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16"
+      style={{ "--story-h": items[active]?.hue ?? 248 } as CSSProperties}
+    >
       <ol className="relative">
         {/* The progress rail beside the steps (wide screens). */}
         <span
@@ -59,6 +66,7 @@ export function SpeedStory({ items }: { items: SpeedItem[] }) {
               refs.current[i] = n;
             }}
             data-step={i}
+            style={{ "--h": it.hue } as CSSProperties}
             className={cn(
               "relative flex flex-col justify-center py-8 transition-opacity duration-500 lg:min-h-[72vh] lg:ps-10",
               i === active ? "lg:opacity-100" : "lg:opacity-35",
@@ -67,10 +75,8 @@ export function SpeedStory({ items }: { items: SpeedItem[] }) {
             <span
               aria-hidden="true"
               className={cn(
-                "absolute start-[-3px] top-1/2 hidden h-16 w-[7px] -translate-y-1/2 rounded-full transition-all duration-500 lg:block",
-                i === active
-                  ? "bg-[image:var(--brass-gradient)] shadow-[0_0_24px_var(--brass-glow)]"
-                  : "bg-transparent",
+                "lp-story-rail absolute start-[-3px] top-1/2 hidden h-16 w-[7px] -translate-y-1/2 rounded-full transition-all duration-500 lg:block",
+                i === active ? "opacity-100" : "opacity-0",
               )}
             />
             <span className="lp-metric self-start">{it.metric}</span>
