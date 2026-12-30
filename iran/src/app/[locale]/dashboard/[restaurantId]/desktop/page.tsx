@@ -8,8 +8,9 @@ import { db } from "@/server/db/client";
 import { listDevices } from "@/server/modules/offline/service";
 import { can } from "@/server/tenancy";
 import { desktopDownloads } from "@/lib/desktop";
-import { warmMirror } from "@/server/modules/desktop/mirror";
+import { latestTag, mirrored, warmMirror } from "@/server/modules/desktop/mirror";
 import { DesktopPanel } from "../settings/desktop-panel";
+import { DownloadCards, type Installer } from "./download-cards";
 
 type Props = PageProps<"/[locale]/dashboard/[restaurantId]/desktop">;
 
@@ -23,20 +24,39 @@ export default function DesktopAppPage({ params }: Props) {
 
 const renderedAt = () => Date.now();
 
-/** The Windows / macOS app: download it, link the PCs, see what it looks like. */
+/** The Windows / macOS app: download it first, then link the PCs and see what it looks like. */
 async function DesktopApp({ params }: Pick<Props, "params">) {
   const { restaurantId } = await params;
   const ctx = await requireRestaurant(restaurantId, "restaurant.view");
-  const [t, devices] = await Promise.all([getTranslations("desktopApp"), listDevices(db, ctx)]);
+  const [t, devices, tag, winCopy, macCopy] = await Promise.all([
+    getTranslations("desktopApp"),
+    listDevices(db, ctx),
+    latestTag(),
+    mirrored("windows"),
+    mirrored("mac"),
+  ]);
   // The first visit starts copying the installers to the site's disk (Iran mirror).
   warmMirror();
+  const links = desktopDownloads();
+  const installers: Installer[] = [
+    links.windows ? { platform: "windows" as const, href: links.windows, size: winCopy?.size ?? null } : null,
+    links.mac ? { platform: "mac" as const, href: links.mac, size: macCopy?.size ?? null } : null,
+  ].filter((i) => i !== null);
   return (
     <>
       <PageHeader title={t("title")} description={t("subtitle")} />
       <Card>
-        <CardHeader title={t("getTitle")} description={t("requirements")} />
+        <CardHeader title={t("get.title")} description={t("requirements")} />
+        <div className="space-y-4 p-5 sm:p-6">
+          <DownloadCards installers={installers} version={tag?.replace(/^desktop-v/, "") ?? null} />
+          <p className="text-xs text-fg-muted">{t("get.direct")}</p>
+        </div>
+      </Card>
+      <Card className="mt-6">
+        <CardHeader title={t("linkTitle")} />
         <div className="p-5 sm:p-6">
           <DesktopPanel
+            showDownloads={false}
             restaurantId={ctx.restaurant.id}
             readOnly={!can(ctx, "restaurant.manage")}
             downloads={desktopDownloads()}

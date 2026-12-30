@@ -26,6 +26,7 @@ export function DesktopPanel({
   devices,
   downloads,
   now,
+  showDownloads = true,
 }: {
   restaurantId: string;
   readOnly: boolean;
@@ -33,6 +34,8 @@ export function DesktopPanel({
   downloads: { windows: string | null; mac: string | null };
   /** Server render time: the same "seen 5 min ago" on the server and in the browser. */
   now: number;
+  /** The Download page shows its own large download cards. */
+  showDownloads?: boolean;
 }) {
   const t = useTranslations("settings.desktop");
   const format = useFormatter();
@@ -53,7 +56,7 @@ export function DesktopPanel({
         ))}
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className={showDownloads ? "flex flex-wrap gap-2" : "hidden"}>
         {downloads.windows ? (
           <a
             href={downloads.windows}

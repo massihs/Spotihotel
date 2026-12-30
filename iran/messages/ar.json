@@ -655,7 +655,10 @@
     "support": "الدعم",
     "adminSupport": "الدعم",
     "adminTeam": "الفريق",
-    "desktop": "تطبيق ويندوز وماك"
+    "desktop": "تنزيل برنامج الحاسوب",
+    "desktopGet": "برنامج الحاسوب",
+    "desktopWindows": "ويندوز",
+    "desktopMac": "ماك"
   },
   "dashboard": {
     "welcome": "مرحبًا {name}",
@@ -2594,12 +2597,20 @@
       "weekly": {
         "name": "قائمة أسبوعية",
         "body": "A fresh playlist every Saturday.",
-        "features": ["30 new tracks every week", "No tiring repeats", "Plays on any device"]
+        "features": [
+          "30 new tracks every week",
+          "No tiring repeats",
+          "Plays on any device"
+        ]
       },
       "monthly": {
         "name": "قائمة شهرية",
         "body": "A fresh playlist every month.",
-        "features": ["30 new tracks every month", "Ideal for calm venues", "Plays on any device"]
+        "features": [
+          "30 new tracks every month",
+          "Ideal for calm venues",
+          "Plays on any device"
+        ]
       }
     },
     "status": {
@@ -6904,6 +6915,20 @@
       "till": "ماك",
       "police": "ويندوز",
       "planning": "ماك"
-    }
+    },
+    "get": {
+      "title": "تنزيل مباشر للبرنامج",
+      "windowsTitle": "ويندوز",
+      "windowsMeta": "ويندوز 10 و11 · 64 بت · ملف ‎.exe",
+      "macTitle": "macOS",
+      "macMeta": "إنتل وآبل سيليكون · ملف ‎.dmg",
+      "download": "تنزيل",
+      "yours": "حاسوبك",
+      "version": "الإصدار {v}",
+      "size": "{mb} ميغابايت",
+      "direct": "يأتي الملف مباشرة من spotihotel.ir، وإذا انقطع الاتصال يُستأنف التنزيل من حيث توقف. تُقترح الإصدارات التالية تلقائيًا داخل البرنامج.",
+      "soon": "ملفات التثبيت قريبًا."
+    },
+    "linkTitle": "ربط حواسيب الفندق"
   }
 }

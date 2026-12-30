@@ -655,7 +655,10 @@
     "support": "Support",
     "adminSupport": "Support",
     "adminTeam": "Équipe",
-    "desktop": "Logiciel Windows et Mac"
+    "desktop": "Télécharger le logiciel PC",
+    "desktopGet": "Logiciel PC",
+    "desktopWindows": "Windows",
+    "desktopMac": "Mac"
   },
   "dashboard": {
     "welcome": "Bonjour {name}",
@@ -6912,6 +6915,20 @@
       "till": "Mac",
       "police": "Windows",
       "planning": "Mac"
-    }
+    },
+    "get": {
+      "title": "Téléchargement direct du logiciel",
+      "windowsTitle": "Windows",
+      "windowsMeta": "Windows 10 et 11 · 64 bits · fichier .exe",
+      "macTitle": "macOS",
+      "macMeta": "Intel et Apple Silicon · fichier .dmg",
+      "download": "Télécharger",
+      "yours": "Votre ordinateur",
+      "version": "Version {v}",
+      "size": "{mb} Mo",
+      "direct": "Le fichier vient directement de spotihotel.ir ; si la connexion coupe, le téléchargement reprend où il s'était arrêté. Les versions suivantes sont proposées automatiquement dans le logiciel.",
+      "soon": "Les installateurs arrivent bientôt."
+    },
+    "linkTitle": "Relier vos ordinateurs"
   }
 }

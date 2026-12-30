@@ -6,6 +6,9 @@ import { sectionFilterOf } from "@/server/modules/team/sections";
 import { getTranslations } from "next-intl/server";
 import { AppShell, ShellSkeleton } from "@/components/dashboard/app-shell";
 import {
+  Apple,
+  Download,
+  Monitor,
   BookOpenCheck,
   Coins,
   Eye,
@@ -58,6 +61,7 @@ import {
 } from "@/components/icons";
 import { getDisabledModules, logoUrl } from "@/server/modules/restaurants/settings";
 import type { ModuleKey } from "@/lib/modules";
+import { desktopDownloads } from "@/lib/desktop";
 import type { NavItem } from "@/components/dashboard/sidebar-nav";
 import type { SearchEntry } from "@/components/dashboard/command-palette";
 import { can } from "@/server/tenancy";
@@ -191,6 +195,7 @@ async function RestaurantShell({
       })),
     );
   const base = `/dashboard/${ctx.restaurant.id}`;
+  const downloads = desktopDownloads();
 
   const hotel = ctx.restaurant.kind === "hotel";
   const [{ unread }, newOrders, lowStock, undeliveredCount, disabled, notice, openRequests, guestChats] =
@@ -669,19 +674,19 @@ async function RestaurantShell({
       },
       {
         show: can(ctx, "restaurant.view"),
-        href: `${base}/desktop`,
-        label: t("nav.desktop"),
-        icon: <Laptop />,
-        groupKey: "manage",
-        group: g.manage,
-      },
-      {
-        show: can(ctx, "restaurant.view"),
         href: `${base}/settings`,
         label: t("nav.settings"),
         icon: <Settings />,
         groupKey: "manage",
         group: g.manage,
+      },
+      // Its own category, always unfolded at the foot of the menu: download the PC software.
+      {
+        show: can(ctx, "restaurant.view"),
+        href: `${base}/desktop`,
+        label: t("nav.desktop"),
+        icon: <Laptop />,
+        groupKey: "download",
       },
     ] satisfies Item[]
   )
@@ -778,6 +783,33 @@ async function RestaurantShell({
         }
         footer={
           <div className="space-y-1">
+            {downloads.windows || downloads.mac ? (
+              <div className="mb-3 rounded-xl border border-[rgb(201_169_106/0.35)] bg-[linear-gradient(160deg,rgb(40_60_110/0.55),rgb(15_26_49/0.4))] p-3">
+                <p className="flex items-center gap-2 text-sm font-semibold">
+                  <Download className="size-4 text-[#e9cf95]" aria-hidden="true" />
+                  {t("nav.desktopGet")}
+                </p>
+                <div className="mt-2.5 grid grid-cols-2 gap-1.5">
+                  {(["windows", "mac"] as const).map((p) =>
+                    downloads[p] ? (
+                      <a
+                        key={p}
+                        href={downloads[p]}
+                        download
+                        className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[linear-gradient(180deg,#f3dca5,#c9a96a)] text-[13px] font-bold text-[#1c1609] hover:brightness-105"
+                      >
+                        {p === "mac" ? (
+                          <Apple className="size-3.5" aria-hidden="true" />
+                        ) : (
+                          <Monitor className="size-3.5" aria-hidden="true" />
+                        )}
+                        {t(p === "mac" ? "nav.desktopMac" : "nav.desktopWindows")}
+                      </a>
+                    ) : null,
+                  )}
+                </div>
+              </div>
+            ) : null}
             <Link
               href="/dashboard"
               className="flex h-10 items-center gap-3 rounded-lg px-3 text-sm text-fg-muted hover:bg-surface-2 hover:text-fg"

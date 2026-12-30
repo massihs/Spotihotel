@@ -655,7 +655,10 @@
     "support": "Support",
     "adminSupport": "Support",
     "adminTeam": "Team",
-    "desktop": "Windows & Mac app"
+    "desktop": "Download the PC software",
+    "desktopGet": "PC software",
+    "desktopWindows": "Windows",
+    "desktopMac": "Mac"
   },
   "dashboard": {
     "welcome": "Hello {name}",
@@ -2594,12 +2597,20 @@
       "weekly": {
         "name": "Weekly playlist",
         "body": "A fresh playlist every Saturday.",
-        "features": ["30 new tracks every week", "No tiring repeats", "Plays on any device"]
+        "features": [
+          "30 new tracks every week",
+          "No tiring repeats",
+          "Plays on any device"
+        ]
       },
       "monthly": {
         "name": "Monthly playlist",
         "body": "A fresh playlist every month.",
-        "features": ["30 new tracks every month", "Ideal for calm venues", "Plays on any device"]
+        "features": [
+          "30 new tracks every month",
+          "Ideal for calm venues",
+          "Plays on any device"
+        ]
       }
     },
     "status": {
@@ -6904,6 +6915,20 @@
       "till": "Mac",
       "police": "Windows",
       "planning": "Mac"
-    }
+    },
+    "get": {
+      "title": "Direct download",
+      "windowsTitle": "Windows",
+      "windowsMeta": "Windows 10 and 11 · 64-bit · .exe file",
+      "macTitle": "macOS",
+      "macMeta": "Intel and Apple Silicon · .dmg file",
+      "download": "Download",
+      "yours": "Your computer",
+      "version": "Version {v}",
+      "size": "{mb} MB",
+      "direct": "The file comes straight from spotihotel.ir; if the connection drops, the download resumes where it stopped. Later versions are offered automatically inside the software.",
+      "soon": "The installers are coming soon."
+    },
+    "linkTitle": "Link your computers"
   }
 }
